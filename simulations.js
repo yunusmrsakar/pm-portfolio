@@ -1,0 +1,1743 @@
+// simulations.js - The Animated High-Fidelity Process Engine
+
+const simData = {
+  // ==========================================
+  // YAPI KREDI (Banking)
+  // ==========================================
+  'proj-yk-data': {
+    device: 'desktop',
+    brandColor: '#0054a6',
+    html: `
+      <div class="sim-app-layout" style="background:#0f172a; padding:40px; display:flex; align-items:center; justify-content:center; perspective:1000px; overflow:hidden;">
+        
+        <!-- STEP 1: SQL EXTRACTION (0s - 3s) -->
+        <div class="sim-glass-panel anim-fade-out-step" style="position:absolute; width:80%; max-width:600px; background:#1e293b; border-color:#334155; box-shadow:0 20px 40px rgba(0,0,0,0.5);">
+           <div style="background:#0f172a; padding:12px 16px; border-bottom:1px solid #334155; display:flex; gap:8px;">
+             <div style="width:12px; height:12px; border-radius:50%; background:#ef4444;"></div>
+             <div style="width:12px; height:12px; border-radius:50%; background:#f59e0b;"></div>
+             <div style="width:12px; height:12px; border-radius:50%; background:#10b981;"></div>
+             <div style="margin-left:16px; font-size:12px; color:#cbd5e1; font-family:monospace;">query_extractor.sql</div>
+           </div>
+           <div style="padding:24px; font-family:monospace; font-size:14px; color:#e2e8f0; line-height:1.6;">
+              <span style="color:#c678dd;">SELECT</span> customer_id, <span style="color:#61afef;">SUM</span>(amount) as total_spend<br/>
+              <span style="color:#c678dd;">FROM</span> core_transactions<br/>
+              <span style="color:#c678dd;">WHERE</span> date >= <span style="color:#98c379;">'2024-01-01'</span><br/>
+              <span style="color:#c678dd;">GROUP BY</span> customer_id<br/>
+              <span style="color:#c678dd;">HAVING</span> total_spend > <span style="color:#d19a66;">10000</span>;
+              <div style="margin-top:16px;">
+                <span style="color:#56b6c2;">&gt;</span> <span class="anim-typing" style="display:inline-block; color:#abb2bf;">Executing query...</span>
+              </div>
+              <div class="anim-fade-in delay-5" style="margin-top:16px; color:#10b981; font-weight:bold;">
+                ✓ Query Successful: 1.2M rows extracted.
+              </div>
+           </div>
+        </div>
+
+        <!-- STEP 2: EXCEL ANALYSIS (3s - 6s) -->
+        <div class="sim-glass-panel anim-slide-up-step2 anim-fade-out-step2" style="position:absolute; width:90%; max-width:700px; background:#f8fafc; border-color:#10b981; box-shadow:0 0 40px rgba(16,185,129,0.2);">
+           <div style="background:#10b981; color:#fff; padding:12px 20px; font-weight:bold; display:flex; align-items:center; gap:12px;">
+             <div style="background:#fff; color:#10b981; padding:2px 6px; border-radius:4px; font-size:14px; font-weight:900;">X</div> Customer_Analysis_Q3.xlsx
+           </div>
+           
+           <div style="padding:24px; display:flex; gap:24px;">
+             <!-- Data Table -->
+             <div style="flex:1;">
+               <div style="display:grid; grid-template-columns:1fr 1fr; border-bottom:2px solid #cbd5e1; padding-bottom:8px; margin-bottom:12px; font-weight:bold; color:#475569; font-size:13px;">
+                 <span>Segment</span><span>Revenue Share</span>
+               </div>
+               <div style="display:grid; grid-template-columns:1fr 1fr; padding:8px 0; border-bottom:1px solid #e2e8f0; color:#0f172a; font-size:13px;"><span>VIP</span><span>45%</span></div>
+               <div style="display:grid; grid-template-columns:1fr 1fr; padding:8px 0; border-bottom:1px solid #e2e8f0; color:#0f172a; font-size:13px;"><span>Standard</span><span>30%</span></div>
+               <div style="display:grid; grid-template-columns:1fr 1fr; padding:8px 0; border-bottom:1px solid #e2e8f0; color:#0f172a; font-size:13px;"><span>Churn Risk</span><span>25%</span></div>
+             </div>
+             
+             <!-- Animated Chart -->
+             <div style="width:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#f1f5f9; border-radius:12px; padding:20px;">
+               <div class="sim-pie-chart"></div>
+               <div style="margin-top:16px; font-size:12px; font-weight:bold; color:#64748b; text-align:center;">Pivot Processing...</div>
+             </div>
+           </div>
+        </div>
+
+        <!-- STEP 3: POWERPOINT SLIDE (6s - 9s) -->
+        <div class="sim-glass-panel anim-scale-in-step3" style="position:absolute; width:95%; max-width:800px; height:450px; background:#fff; border-color:#ea4335; box-shadow:0 0 50px rgba(234,67,53,0.3); display:flex; flex-direction:column;">
+            <div style="background:#ea4335; color:#fff; padding:12px 20px; font-weight:bold; display:flex; align-items:center; gap:12px;">
+             <div style="background:#fff; color:#ea4335; padding:2px 6px; border-radius:4px; font-size:14px; font-weight:900;">P</div> Q3_Executive_Summary.pptx
+           </div>
+           
+           <div style="flex:1; padding:40px 60px; background:#f8fafc; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:relative;">
+              <h1 class="anim-slide-element" style="color:#0f172a; font-size:36px; margin:0 0 16px;">Q3 Customer Revenue Breakdown</h1>
+              <p class="anim-slide-element" style="color:#64748b; font-size:18px; margin:0 0 40px; animation-delay:7.2s;">VIP segment drives 45% of total volume based on latest core transaction extraction.</p>
+              
+              <div class="anim-slide-element" style="display:flex; justify-content:center; gap:40px; animation-delay:7.4s;">
+                 <!-- Final Presentation Pie Chart -->
+                 <div style="width:160px; height:160px; border-radius:50%; background:conic-gradient(#10b981 0% 45%, #3b82f6 45% 75%, #f59e0b 75% 100%); box-shadow:0 10px 25px rgba(0,0,0,0.1);"></div>
+                 <div style="display:flex; flex-direction:column; justify-content:center; gap:16px; text-align:left;">
+                    <div style="display:flex; align-items:center; gap:12px;"><div style="width:16px; height:16px; background:#10b981; border-radius:4px;"></div><span style="font-weight:bold; color:#0f172a;">VIP (45%)</span></div>
+                    <div style="display:flex; align-items:center; gap:12px;"><div style="width:16px; height:16px; background:#3b82f6; border-radius:4px;"></div><span style="font-weight:bold; color:#0f172a;">Standard (30%)</span></div>
+                    <div style="display:flex; align-items:center; gap:12px;"><div style="width:16px; height:16px; background:#f59e0b; border-radius:4px;"></div><span style="font-weight:bold; color:#0f172a;">Churn Risk (25%)</span></div>
+                 </div>
+              </div>
+           </div>
+        </div>
+
+      </div>
+    `
+  },
+  'proj-yk-atm': {
+    device: 'desktop',
+    brandColor: '#0054a6',
+    html: `
+      <div class="sim-app-layout" style="background:#0f172a; padding:40px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
+
+        <!-- STEP 1: MAP - Shared ATM Locations (0s - 3.5s) -->
+        <div class="sim-glass-panel anim-fade-out-step" style="position:absolute; width:92%; max-width:820px; background:#0f172a; border-color:#1e3a5f; box-shadow:0 24px 48px rgba(0,0,0,0.6);">
+          <!-- Map header bar -->
+          <div style="background:#1e293b; padding:10px 16px; border-bottom:1px solid #334155; display:flex; align-items:center; justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="background:#0054a6; color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:4px;">ATM GEO ANALYSIS</div>
+              <span style="color:#94a3b8; font-size:12px;">İstanbul İli — Q3 2019 Tarama</span>
+            </div>
+            <div style="display:flex; gap:16px; font-size:11px; color:#64748b;">
+              <span>🏦 Bizim ATM'ler: <strong style="color:#3b82f6;">142</strong></span>
+              <span>🔁 Ortaklaşa Bölge: <strong style="color:#f59e0b;">38</strong></span>
+            </div>
+          </div>
+
+          <!-- Map canvas -->
+          <div style="height:340px; background:linear-gradient(135deg,#0a1628 0%,#0e1f3d 100%); position:relative; overflow:hidden;">
+            <!-- Grid lines -->
+            <svg style="position:absolute; width:100%; height:100%; opacity:0.15;" xmlns="http://www.w3.org/2000/svg">
+              <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#3b82f6" stroke-width="0.5"/></pattern></defs>
+              <rect width="100%" height="100%" fill="url(#grid)"/>
+              <!-- Major roads -->
+              <line x1="0" y1="170" x2="820" y2="155" stroke="#1e40af" stroke-width="2" opacity="0.4"/>
+              <line x1="0" y1="230" x2="820" y2="210" stroke="#1e40af" stroke-width="1.5" opacity="0.3"/>
+              <line x1="200" y1="0" x2="220" y2="340" stroke="#1e40af" stroke-width="1.5" opacity="0.3"/>
+              <line x1="480" y1="0" x2="500" y2="340" stroke="#1e40af" stroke-width="2" opacity="0.4"/>
+            </svg>
+
+            <!-- Heat zones (shared areas) - pulsing -->
+            <div style="position:absolute; top:28%; left:22%; width:110px; height:90px; background:radial-gradient(circle, rgba(245,158,11,0.55) 0%, transparent 70%); border-radius:50%; animation:atmPulse 2s ease-in-out infinite;"></div>
+            <div style="position:absolute; top:45%; left:52%; width:130px; height:110px; background:radial-gradient(circle, rgba(245,158,11,0.6) 0%, transparent 70%); border-radius:50%; animation:atmPulse 2.4s ease-in-out infinite 0.3s;"></div>
+            <div style="position:absolute; top:15%; left:65%; width:90px; height:75px; background:radial-gradient(circle, rgba(239,68,68,0.5) 0%, transparent 70%); border-radius:50%; animation:atmPulse 1.8s ease-in-out infinite 0.6s;"></div>
+            <div style="position:absolute; top:60%; left:30%; width:80px; height:70px; background:radial-gradient(circle, rgba(245,158,11,0.4) 0%, transparent 70%); border-radius:50%; animation:atmPulse 2.2s ease-in-out infinite 0.9s;"></div>
+            <div style="position:absolute; top:55%; left:75%; width:70px; height:65px; background:radial-gradient(circle, rgba(245,158,11,0.45) 0%, transparent 70%); border-radius:50%; animation:atmPulse 2s ease-in-out infinite 1.2s;"></div>
+
+            <!-- Our ATM dots (blue) -->
+            <div style="position:absolute; top:30%; left:18%; width:10px; height:10px; background:#3b82f6; border-radius:50%; box-shadow:0 0 8px #3b82f6;"></div>
+            <div style="position:absolute; top:35%; left:24%; width:10px; height:10px; background:#3b82f6; border-radius:50%; box-shadow:0 0 8px #3b82f6;"></div>
+            <div style="position:absolute; top:25%; left:32%; width:8px; height:8px; background:#3b82f6; border-radius:50%; box-shadow:0 0 6px #3b82f6;"></div>
+            <div style="position:absolute; top:50%; left:48%; width:10px; height:10px; background:#3b82f6; border-radius:50%; box-shadow:0 0 8px #3b82f6;"></div>
+            <div style="position:absolute; top:55%; left:56%; width:10px; height:10px; background:#3b82f6; border-radius:50%; box-shadow:0 0 8px #3b82f6;"></div>
+            <div style="position:absolute; top:42%; left:68%; width:8px; height:8px; background:#3b82f6; border-radius:50%; box-shadow:0 0 6px #3b82f6;"></div>
+            <div style="position:absolute; top:20%; left:70%; width:10px; height:10px; background:#3b82f6; border-radius:50%; box-shadow:0 0 8px #3b82f6;"></div>
+            <div style="position:absolute; top:64%; left:78%; width:8px; height:8px; background:#3b82f6; border-radius:50%; box-shadow:0 0 6px #3b82f6;"></div>
+            <div style="position:absolute; top:70%; left:28%; width:8px; height:8px; background:#3b82f6; border-radius:50%; box-shadow:0 0 6px #3b82f6;"></div>
+
+            <!-- Rival ATM dots (red/orange) at overlap zones -->
+            <div class="anim-fade-in delay-1" style="position:absolute; top:27%; left:25%; width:9px; height:9px; background:#f59e0b; border-radius:50%; box-shadow:0 0 8px #f59e0b; border:2px solid #fff;"></div>
+            <div class="anim-fade-in delay-1" style="position:absolute; top:33%; left:21%; width:9px; height:9px; background:#f59e0b; border-radius:50%; box-shadow:0 0 8px #f59e0b; border:2px solid #fff;"></div>
+            <div class="anim-fade-in delay-2" style="position:absolute; top:48%; left:55%; width:9px; height:9px; background:#f59e0b; border-radius:50%; box-shadow:0 0 8px #f59e0b; border:2px solid #fff;"></div>
+            <div class="anim-fade-in delay-2" style="position:absolute; top:58%; left:52%; width:9px; height:9px; background:#ef4444; border-radius:50%; box-shadow:0 0 8px #ef4444; border:2px solid #fff;"></div>
+            <div class="anim-fade-in delay-1" style="position:absolute; top:17%; left:67%; width:9px; height:9px; background:#f59e0b; border-radius:50%; box-shadow:0 0 8px #f59e0b; border:2px solid #fff;"></div>
+            <div class="anim-fade-in delay-2" style="position:absolute; top:62%; left:76%; width:9px; height:9px; background:#f59e0b; border-radius:50%; box-shadow:0 0 8px #f59e0b; border:2px solid #fff;"></div>
+
+            <!-- Tooltip popup -->
+            <div class="sim-glass-panel anim-drop-down delay-3" style="position:absolute; top:12px; right:12px; width:210px; padding:14px; border-left:4px solid #f59e0b; background:rgba(15,23,42,0.95);">
+              <div style="font-size:11px; color:#f59e0b; font-weight:700; margin-bottom:6px;">⚠ YÜKSEK ÇAKIŞMA BÖLGE</div>
+              <div style="font-size:13px; font-weight:600; color:#f1f5f9; margin-bottom:4px;">Bağcılar — Merkez</div>
+              <div style="font-size:12px; color:#94a3b8;">3 banka · 500m yarıçap</div>
+              <div style="font-size:12px; color:#34d399; margin-top:6px;">💡 Ortak ATM fırsatı tespit edildi</div>
+            </div>
+
+            <!-- District labels -->
+            <div style="position:absolute; top:8%; left:16%; font-size:10px; color:#475569; font-weight:600; letter-spacing:1px;">BAĞCILAR</div>
+            <div style="position:absolute; top:38%; left:45%; font-size:10px; color:#475569; font-weight:600; letter-spacing:1px;">KADIKÖY</div>
+            <div style="position:absolute; top:8%; left:62%; font-size:10px; color:#475569; font-weight:600; letter-spacing:1px;">ŞĐŞLĐ</div>
+            <div style="position:absolute; top:58%; left:24%; font-size:10px; color:#475569; font-weight:600; letter-spacing:1px;">BAKIRKÖY</div>
+          </div>
+
+          <!-- Legend -->
+          <div style="padding:10px 16px; display:flex; gap:24px; background:#0f172a; border-top:1px solid #1e293b;">
+            <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#94a3b8;">
+              <div style="width:10px; height:10px; background:#3b82f6; border-radius:50%; box-shadow:0 0 6px #3b82f6;"></div> Kendi ATM'lerimiz
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#94a3b8;">
+              <div style="width:10px; height:10px; background:#f59e0b; border-radius:50%; box-shadow:0 0 6px #f59e0b; border:2px solid #fff;"></div> Rakip ATM (çakışma)
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#94a3b8;">
+              <div style="width:20px; height:10px; background:rgba(245,158,11,0.4); border-radius:4px;"></div> Ortaklaşa yoğun bölge
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: OVERLAP ANALYSIS TABLE (3.5s - 7s) -->
+        <div class="sim-glass-panel anim-slide-up-step2 anim-fade-out-step2" style="position:absolute; width:92%; max-width:820px; background:#f8fafc; border-color:#0054a6; box-shadow:0 0 50px rgba(0,84,166,0.25);">
+          <div style="background:#0054a6; color:#fff; padding:12px 20px; display:flex; align-items:center; justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="background:#fff; color:#0054a6; padding:2px 8px; border-radius:4px; font-size:13px; font-weight:900;">X</div>
+              <span style="font-weight:600;">ATM_Overlap_Analysis_Q3_2019.xlsx</span>
+            </div>
+            <span style="font-size:12px; opacity:0.8;">38 ortak konum · 4 banka karşılaştırması</span>
+          </div>
+
+          <div style="padding:20px 24px;">
+            <!-- Section title -->
+            <div style="font-size:13px; font-weight:700; color:#0f172a; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+              📊 Rakip Banka / Bölge Çakışma Matrisi
+              <span style="font-size:11px; color:#64748b; font-weight:400;">(İstanbul ilçeleri bazında)</span>
+            </div>
+
+            <!-- Table -->
+            <div style="overflow:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:12px;">
+                <thead>
+                  <tr style="background:#e2e8f0; color:#475569; font-weight:700;">
+                    <th style="padding:8px 12px; text-align:left; border:1px solid #cbd5e1;">Bölge</th>
+                    <th style="padding:8px 12px; text-align:center; border:1px solid #cbd5e1;">Bizim ATM</th>
+                    <th style="padding:8px 12px; text-align:center; border:1px solid #cbd5e1; color:#dc2626;">Banka X</th>
+                    <th style="padding:8px 12px; text-align:center; border:1px solid #cbd5e1; color:#7c3aed;">Banka Y</th>
+                    <th style="padding:8px 12px; text-align:center; border:1px solid #cbd5e1; color:#d97706;">Banka Z</th>
+                    <th style="padding:8px 12px; text-align:center; border:1px solid #cbd5e1;">Çakışma Skoru</th>
+                    <th style="padding:8px 12px; text-align:center; border:1px solid #cbd5e1;">Strateji</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="anim-fade-in" style="background:#fff;">
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; font-weight:600; color:#0f172a;">Bağcılar</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#3b82f6; font-weight:700;">8</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#dc2626; font-weight:600;">6</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#7c3aed; font-weight:600;">4</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#d97706; font-weight:600;">3</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center;"><span style="background:#fee2e2; color:#dc2626; padding:2px 8px; border-radius:12px; font-weight:700;">🔴 Yüksek</span></td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-size:11px; color:#059669; font-weight:600;">Ortak ATM → Banka X</td>
+                  </tr>
+                  <tr class="anim-fade-in delay-1" style="background:#f8fafc;">
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; font-weight:600; color:#0f172a;">Kadıköy</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#3b82f6; font-weight:700;">12</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#dc2626; font-weight:600;">5</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#7c3aed; font-weight:600;">7</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#d97706; font-weight:600;">4</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center;"><span style="background:#fee2e2; color:#dc2626; padding:2px 8px; border-radius:12px; font-weight:700;">🔴 Yüksek</span></td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-size:11px; color:#059669; font-weight:600;">Ortak ATM → Banka Y</td>
+                  </tr>
+                  <tr class="anim-fade-in delay-2" style="background:#fff;">
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; font-weight:600; color:#0f172a;">Şişli</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#3b82f6; font-weight:700;">9</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#dc2626; font-weight:600;">3</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#7c3aed; font-weight:600;">5</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#d97706; font-weight:600;">2</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center;"><span style="background:#fef3c7; color:#d97706; padding:2px 8px; border-radius:12px; font-weight:700;">🟡 Orta</span></td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-size:11px; color:#0054a6; font-weight:600;">İzle / Bekle</td>
+                  </tr>
+                  <tr class="anim-fade-in delay-3" style="background:#f8fafc;">
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; font-weight:600; color:#0f172a;">Bakırköy</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#3b82f6; font-weight:700;">7</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#dc2626; font-weight:600;">2</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#7c3aed; font-weight:600;">3</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; color:#d97706; font-weight:600;">5</td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center;"><span style="background:#fef3c7; color:#d97706; padding:2px 8px; border-radius:12px; font-weight:700;">🟡 Orta</span></td>
+                    <td style="padding:8px 12px; border:1px solid #e2e8f0; text-align:center; font-size:11px; color:#059669; font-weight:600;">Ortak ATM → Banka Z</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Summary bar -->
+            <div class="anim-fade-in delay-4" style="margin-top:16px; background:#dbeafe; border:1px solid #93c5fd; border-radius:8px; padding:10px 16px; display:flex; justify-content:space-between; align-items:center;">
+              <div style="font-size:12px; color:#1e40af; font-weight:600;">💡 Sonuç: 2 yüksek öncelikli ortaklık bölgesi, tahmini %18 işlem artışı potansiyeli</div>
+              <div style="font-size:11px; color:#3b82f6; font-weight:700;">Strateji belirleniyor →</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: PARTNERSHIP STRATEGY DOCUMENT (7s - end) -->
+        <div class="sim-glass-panel anim-scale-in-step3" style="position:absolute; width:92%; max-width:820px; min-height:380px; background:#fff; border-color:#0054a6; box-shadow:0 0 60px rgba(0,84,166,0.3); display:flex; flex-direction:column;">
+          <!-- Word-like header -->
+          <div style="background:#0054a6; color:#fff; padding:10px 20px; display:flex; align-items:center; gap:12px;">
+            <div style="background:#fff; color:#0054a6; padding:1px 6px; border-radius:3px; font-size:13px; font-weight:900;">W</div>
+            <span style="font-weight:600; font-size:14px;">ATM_Partnership_Strategy_Final.docx</span>
+            <span style="margin-left:auto; font-size:11px; opacity:0.7;">Son güncelleme: Q3 2019</span>
+          </div>
+
+          <div style="padding:28px 40px; flex:1; display:flex; gap:32px;">
+            <!-- Left: strategy doc -->
+            <div style="flex:2;">
+              <div class="anim-slide-element" style="font-size:20px; font-weight:800; color:#0f172a; margin-bottom:6px;">ATM Ortaklık Strateji Raporu</div>
+              <div class="anim-slide-element" style="font-size:12px; color:#64748b; margin-bottom:20px; font-style:italic; animation-delay:7.2s;">Stratejik Planlama Birimi · Yapı Kredi Bankası</div>
+
+              <div class="anim-slide-element" style="margin-bottom:16px; animation-delay:7.4s;">
+                <div style="font-size:12px; font-weight:700; color:#0054a6; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">YÖNETİCİ ÖZETİ</div>
+                <div style="font-size:12px; color:#475569; line-height:1.7;">38 yüksek çakışma noktasındaki analiz sonucunda <strong>2 öncelikli ortaklık fırsatı</strong> tespit edilmiştir. Bölge A ve Bölge B'de Banka X ve Banka Y ile ortak ATM yerleşimi, tahminen <strong>%18 işlem artışı</strong> ve <strong>₺2.4M yıllık maliyet tasarrufu</strong> sağlayacaktır.</div>
+              </div>
+
+              <div class="anim-slide-element" style="margin-bottom:14px; animation-delay:7.6s;">
+                <div style="font-size:12px; font-weight:700; color:#0054a6; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">ORTAKLIK KOŞULLARı (Taslak)</div>
+                <div style="background:#f1f5f9; border-radius:6px; padding:12px 14px; font-size:12px; color:#334155; line-height:1.8;">
+                  <div>📍 <strong>Lokasyon:</strong> Bağcılar Merkez (3 nokta), Kadıköy Moda (4 nokta)</div>
+                  <div>💰 <strong>Maliyet paylaşımı:</strong> %50/50 bakım + elektrik giderleri</div>
+                  <div>🔄 <strong>İşlem ücreti:</strong> Kendi müşterimize ücretsiz, rakip müşteri ₺3.50</div>
+                  <div>📅 <strong>Süre:</strong> 3 yıllık pilot, 2 yıl opsiyonlu uzatma</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: KPIs + Sign-off -->
+            <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+              <!-- KPI boxes -->
+              <div class="anim-slide-element" style="animation-delay:7.4s;">
+                <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">Beklenen Kazanımlar</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="background:#dbeafe; border-radius:8px; padding:10px 14px;">
+                    <div style="font-size:10px; color:#1e40af; font-weight:600;">İŞLEM ARTIŞI</div>
+                    <div style="font-size:22px; font-weight:800; color:#0054a6;">+18%</div>
+                  </div>
+                  <div style="background:#dcfce7; border-radius:8px; padding:10px 14px;">
+                    <div style="font-size:10px; color:#166534; font-weight:600;">MALİYET TASARRUFU</div>
+                    <div style="font-size:22px; font-weight:800; color:#16a34a;">₺2.4M</div>
+                  </div>
+                  <div style="background:#fef3c7; border-radius:8px; padding:10px 14px;">
+                    <div style="font-size:10px; color:#92400e; font-weight:600;">KAPSAMA GENİŞLEMESİ</div>
+                    <div style="font-size:22px; font-weight:800; color:#d97706;">+7 nokta</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sign-off chips -->
+              <div class="anim-fade-in delay-5" style="margin-top:auto; padding-top:12px; border-top:1px dashed #e2e8f0;">
+                <div style="font-size:10px; color:#94a3b8; margin-bottom:6px;">ONAY STATÜSÜ</div>
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                  <div style="display:flex; align-items:center; gap:6px; font-size:11px;"><span style="color:#10b981;">✓</span> <span style="color:#475569;">Stratejik Planlama</span></div>
+                  <div style="display:flex; align-items:center; gap:6px; font-size:11px;"><span style="color:#10b981;">✓</span> <span style="color:#475569;">Hukuk Birimi (taslak)</span></div>
+                  <div style="display:flex; align-items:center; gap:6px; font-size:11px;"><span style="color:#f59e0b;">⏳</span> <span style="color:#475569;">Genel Müdürlük onayı</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <style>
+          @keyframes atmPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.15); opacity: 1; }
+          }
+        </style>
+      </div>
+    `
+  },
+  'proj-yk-payroll': {
+    device: 'desktop',
+    brandColor: '#0054a6',
+    html: `
+      <div class="sim-app-layout" style="background:#0f172a; padding:40px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative;">
+
+        <!-- STEP 1: COMPANY PROFILE INPUT (0s - 4s) -->
+        <div class="sim-glass-panel anim-fade-out-step" style="position:absolute; width:92%; max-width:820px; background:#0f172a; border-color:#1e3a5f;">
+          <!-- Header -->
+          <div style="background:#1e293b; padding:10px 20px; border-bottom:1px solid #334155; display:flex; align-items:center; justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="background:#0054a6; color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:4px;">PAYROLL PROMO ALGO</div>
+              <span style="color:#94a3b8; font-size:12px;">Kurumsal Maaş Teklif Motoru — v2.4</span>
+            </div>
+            <span style="font-size:11px; color:#475569;">Yeni Şirket Analizi</span>
+          </div>
+
+          <div style="padding:24px 28px; display:flex; gap:24px;">
+            <!-- Left: Form fields -->
+            <div style="flex:1.4;">
+              <div style="font-size:13px; font-weight:600; color:#e2e8f0; margin-bottom:16px;">📋 Şirket Profili</div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                <!-- Field 1 -->
+                <div>
+                  <div style="font-size:11px; color:#64748b; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Şirket Adı</div>
+                  <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:9px 12px; border-radius:6px; font-size:13px; color:#e2e8f0;">Teknoloji A.Ş.</div>
+                </div>
+                <!-- Field 2 -->
+                <div>
+                  <div style="font-size:11px; color:#64748b; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Sektör</div>
+                  <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:9px 12px; border-radius:6px; font-size:13px; color:#a78bfa;">Teknoloji / Yazılım</div>
+                </div>
+                <!-- Field 3 -->
+                <div>
+                  <div style="font-size:11px; color:#64748b; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Çalışan Sayısı</div>
+                  <div style="background:rgba(255,255,255,0.05); border:1px solid #3b82f6; padding:9px 12px; border-radius:6px; font-size:13px; color:#93c5fd; font-weight:700;">1.240 kişi</div>
+                </div>
+                <!-- Field 4 -->
+                <div>
+                  <div style="font-size:11px; color:#64748b; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Ort. Maaş</div>
+                  <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:9px 12px; border-radius:6px; font-size:13px; color:#34d399; font-weight:700;">₺52.000</div>
+                </div>
+                <!-- Field 5 -->
+                <div>
+                  <div style="font-size:11px; color:#64748b; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Aylık Maaş Kitlesi</div>
+                  <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:9px 12px; border-radius:6px; font-size:13px; color:#fbbf24; font-weight:700;">₺64.5M</div>
+                </div>
+                <!-- Field 6 -->
+                <div>
+                  <div style="font-size:11px; color:#64748b; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Mevcut Banka</div>
+                  <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:9px 12px; border-radius:6px; font-size:13px; color:#94a3b8;">Rakip Banka (sözleşme bitiş: Q2)</div>
+                </div>
+                <!-- Field 7 -->
+                <div>
+                  <div style="font-size:11px; color:#64748b; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Mevduat Durma Oranı</div>
+                  <div style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); padding:9px 12px; border-radius:6px; font-size:13px; color:#34d399;">Yüksek — %38 gece yatar</div>
+                </div>
+                <!-- Field 8 -->
+                <div>
+                  <div style="font-size:11px; color:#64748b; margin-bottom:5px; text-transform:uppercase; letter-spacing:0.5px;">Mevduat Hacmi (tahmini)</div>
+                  <div style="background:rgba(255,255,255,0.05); border:1px solid #10b981; padding:9px 12px; border-radius:6px; font-size:13px; color:#10b981; font-weight:700;">~₺24.5M / ay</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Score preview + button -->
+            <div style="flex:0.8; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="font-size:13px; font-weight:600; color:#e2e8f0; margin-bottom:14px;">🎯 Ön Değerlendirme</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                    <span style="color:#94a3b8;">Segment</span>
+                    <span style="background:#1d4ed8; color:#93c5fd; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">KURUMSAL A+</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                    <span style="color:#94a3b8;">Öncelik</span>
+                    <span style="background:#dc2626; color:#fca5a5; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">🔥 ACİL</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+                    <span style="color:#94a3b8;">Tahmini Getiri</span>
+                    <span style="color:#34d399; font-weight:700;">₺2.8M / yıl</span>
+                  </div>
+                </div>
+
+                <div style="margin-top:16px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); border-radius:8px; padding:12px;">
+                  <div style="font-size:11px; color:#93c5fd; font-weight:600; margin-bottom:6px;">📌 Notlar</div>
+                  <div style="font-size:11px; color:#7dd3fc; line-height:1.6;">Mevcut sözleşme Q2'de bitiyor. Rakip fiyatı henüz bilinmiyor. Hızlı aksiyon kritik.</div>
+                </div>
+              </div>
+
+              <div class="anim-highlight delay-2" style="margin-top:20px; background:linear-gradient(135deg, #0054a6, #1d4ed8); color:#fff; padding:12px 20px; border-radius:8px; text-align:center; font-weight:700; font-size:13px; cursor:pointer; box-shadow:0 4px 15px rgba(0,84,166,0.4);">
+                ⚡ Algoritmayı Çalıştır
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: ALGORITHM BREAKDOWN (4s - 8s) -->
+        <div class="sim-glass-panel anim-slide-up-step2 anim-fade-out-step2" style="position:absolute; width:92%; max-width:820px; background:#0f172a; border-color:#1d4ed8; box-shadow:0 0 50px rgba(29,78,216,0.3);">
+          <div style="background:linear-gradient(90deg, #0054a6, #1d4ed8); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:12px;">
+            <div style="font-size:14px;">⚙</div>
+            <span style="font-weight:700; font-size:13px;">Algoritma Hesaplaması — Teknoloji A.Ş.</span>
+            <span style="margin-left:auto; font-size:11px; opacity:0.8;">6 parametre analiz ediliyor...</span>
+          </div>
+
+          <div style="padding:20px 24px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px;">
+
+              <!-- Param 1: Çalışan Sayısı -->
+              <div class="anim-fade-in" style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:12px; color:#94a3b8;">👥 Çalışan Sayısı (1.240)</span>
+                  <span style="font-size:13px; font-weight:700; color:#3b82f6;">+28 puan</span>
+                </div>
+                <div style="background:#1e293b; border-radius:4px; height:6px; overflow:hidden;">
+                  <div style="height:100%; background:#3b82f6; width:85%; animation:barGrow 1.5s ease forwards;"></div>
+                </div>
+                <div style="font-size:10px; color:#475569; margin-top:5px;">1.000+ çalışan → "Büyük Segment" katsayısı uygulandı</div>
+              </div>
+
+              <!-- Param 2: Mevduat Durma -->
+              <div class="anim-fade-in delay-1" style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:12px; color:#94a3b8;">🏦 Mevduat Durma Oranı (%38)</span>
+                  <span style="font-size:13px; font-weight:700; color:#10b981;">+22 puan</span>
+                </div>
+                <div style="background:#1e293b; border-radius:4px; height:6px; overflow:hidden;">
+                  <div style="height:100%; background:#10b981; width:72%; animation:barGrow 1.5s ease 0.2s forwards;"></div>
+                </div>
+                <div style="font-size:10px; color:#475569; margin-top:5px;">Gece mevduat → bankanın likidite katkısı yüksek</div>
+              </div>
+
+              <!-- Param 3: Maaş Kitlesi -->
+              <div class="anim-fade-in delay-1" style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:12px; color:#94a3b8;">💸 Maaş Kitlesi (₺64.5M)</span>
+                  <span style="font-size:13px; font-weight:700; color:#f59e0b;">+35 puan</span>
+                </div>
+                <div style="background:#1e293b; border-radius:4px; height:6px; overflow:hidden;">
+                  <div style="height:100%; background:#f59e0b; width:95%; animation:barGrow 1.5s ease 0.3s forwards;"></div>
+                </div>
+                <div style="font-size:10px; color:#475569; margin-top:5px;">₺50M+ eşiği → en yüksek promosyon bandı</div>
+              </div>
+
+              <!-- Param 4: Sektör Riski -->
+              <div class="anim-fade-in delay-2" style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:12px; color:#94a3b8;">🏭 Sektör (Teknoloji)</span>
+                  <span style="font-size:13px; font-weight:700; color:#a78bfa;">+12 puan</span>
+                </div>
+                <div style="background:#1e293b; border-radius:4px; height:6px; overflow:hidden;">
+                  <div style="height:100%; background:#a78bfa; width:45%; animation:barGrow 1.5s ease 0.4s forwards;"></div>
+                </div>
+                <div style="font-size:10px; color:#475569; margin-top:5px;">Büyüme sektörü → düşük churn riski, uzun LTV</div>
+              </div>
+
+              <!-- Param 5: Rekabet -->
+              <div class="anim-fade-in delay-2" style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:12px; color:#94a3b8;">⚔ Rakip Baskısı</span>
+                  <span style="font-size:13px; font-weight:700; color:#ef4444;">+8 puan</span>
+                </div>
+                <div style="background:#1e293b; border-radius:4px; height:6px; overflow:hidden;">
+                  <div style="height:100%; background:#ef4444; width:30%; animation:barGrow 1.5s ease 0.5s forwards;"></div>
+                </div>
+                <div style="font-size:10px; color:#475569; margin-top:5px;">Q2 sözleşme bitimi → acil kapma fırsatı</div>
+              </div>
+
+              <!-- Param 6: Cross-sell -->
+              <div class="anim-fade-in delay-3" style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <span style="font-size:12px; color:#94a3b8;">📈 Cross-sell Potansiyeli</span>
+                  <span style="font-size:13px; font-weight:700; color:#34d399;">+15 puan</span>
+                </div>
+                <div style="background:#1e293b; border-radius:4px; height:6px; overflow:hidden;">
+                  <div style="height:100%; background:#34d399; width:55%; animation:barGrow 1.5s ease 0.6s forwards;"></div>
+                </div>
+                <div style="font-size:10px; color:#475569; margin-top:5px;">Kredi kartı + konut kredisi upsell beklentisi</div>
+              </div>
+            </div>
+
+            <!-- Total score bar -->
+            <div class="anim-fade-in delay-4" style="background:linear-gradient(90deg, rgba(0,84,166,0.2), rgba(16,185,129,0.15)); border:1px solid #1d4ed8; border-radius:8px; padding:14px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:11px; color:#93c5fd; margin-bottom:3px;">ALGORİTMA TOPLAM SKORU</div>
+                <div style="font-size:28px; font-weight:800; color:#fff;">120 <span style="font-size:16px; color:#94a3b8;">/ 140</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:11px; color:#94a3b8; margin-bottom:3px;">Promosyon Bandı</div>
+                <div style="font-size:18px; font-weight:700; color:#34d399;">BAND A — ÜST LİMİT</div>
+                <div style="font-size:11px; color:#475569; margin-top:2px;">Teklif oluşturuluyor →</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: PROPOSAL OUTPUT (8s - end) -->
+        <div class="sim-glass-panel anim-scale-in-step3" style="position:absolute; width:92%; max-width:820px; background:#fff; border-color:#0054a6; box-shadow:0 0 60px rgba(0,84,166,0.35); display:flex; flex-direction:column;">
+          <!-- Word-like header -->
+          <div style="background:linear-gradient(90deg, #0054a6, #1d4ed8); color:#fff; padding:10px 20px; display:flex; align-items:center; gap:12px;">
+            <div style="background:#fff; color:#0054a6; padding:1px 6px; border-radius:3px; font-size:13px; font-weight:900;">W</div>
+            <span style="font-weight:600; font-size:14px;">Payroll_Promo_Teklif_TeknolojAS.docx</span>
+            <div style="margin-left:auto; background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:10px; font-size:11px; font-weight:700;">✓ ONAYA HAZIR</div>
+          </div>
+
+          <div style="padding:24px 32px; display:flex; gap:28px;">
+            <!-- Left: Proposal -->
+            <div style="flex:2;">
+              <div class="anim-slide-element" style="font-size:18px; font-weight:800; color:#0f172a; margin-bottom:4px;">Maaş Ödemesi Promosyon Teklifi</div>
+              <div class="anim-slide-element" style="font-size:12px; color:#64748b; margin-bottom:18px; animation-delay:8.2s;">Kurumsal Bankacılık · Teknoloji A.Ş. · Hazırlanma: Mart 2024</div>
+
+              <!-- Offer details table -->
+              <div class="anim-slide-element" style="margin-bottom:16px; animation-delay:8.3s;">
+                <div style="font-size:11px; font-weight:700; color:#0054a6; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">Teklif Detayları</div>
+                <div style="border:1px solid #e2e8f0; border-radius:8px; overflow:hidden;">
+                  <div style="display:grid; grid-template-columns:1.5fr 1fr; background:#f1f5f9; padding:8px 14px; font-size:11px; font-weight:700; color:#475569; text-transform:uppercase;">
+                    <span>Kalem</span><span style="text-align:right;">Değer</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1.5fr 1fr; padding:9px 14px; background:#fff; border-top:1px solid #e2e8f0; font-size:12px;">
+                    <span style="color:#475569;">Kişi başı promosyon (nakit / çalışan)</span>
+                    <span style="text-align:right; font-weight:700; color:#0054a6; font-size:14px;">₺14.500</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1.5fr 1fr; padding:9px 14px; background:#f8fafc; border-top:1px solid #e2e8f0; font-size:12px;">
+                    <span style="color:#475569;">Toplam promosyon (1.240 çalışan)</span>
+                    <span style="text-align:right; font-weight:700; color:#0f172a;">₺17.98M</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1.5fr 1fr; padding:9px 14px; background:#fff; border-top:1px solid #e2e8f0; font-size:12px;">
+                    <span style="color:#475569;">Ödeme zamanlaması</span>
+                    <span style="text-align:right; color:#475569;">İlk transfer → anında</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1.5fr 1fr; padding:9px 14px; background:#f8fafc; border-top:1px solid #e2e8f0; font-size:12px;">
+                    <span style="color:#475569;">Sözleşme süresi</span>
+                    <span style="text-align:right; color:#475569;">2 yıl + 1 yıl opsiyon</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1.5fr 1fr; padding:9px 14px; background:#fff; border-top:1px solid #e2e8f0; font-size:12px;">
+                    <span style="color:#475569;">Tahmini yıllık banka getirisi</span>
+                    <span style="text-align:right; font-weight:700; color:#10b981;">₺2.8M net</span>
+                  </div>
+                  <div style="display:grid; grid-template-columns:1.5fr 1fr; padding:9px 14px; background:#dbeafe; border-top:2px solid #0054a6; font-size:12px;">
+                    <span style="color:#1e40af; font-weight:700;">Kazanma Olasılığı (algo skoru)</span>
+                    <span style="text-align:right; font-weight:800; color:#1e40af; font-size:15px;">%87</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: KPI summary + approval -->
+            <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+              <div class="anim-slide-element" style="animation-delay:8.3s;">
+                <div style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">Özet</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <div style="background:#dbeafe; border-radius:8px; padding:10px 14px; text-align:center;">
+                    <div style="font-size:10px; color:#1e40af; font-weight:600; margin-bottom:2px;">KİŞİ BAŞI PROMO</div>
+                    <div style="font-size:24px; font-weight:800; color:#0054a6;">₺14.5K</div>
+                  </div>
+                  <div style="background:#dcfce7; border-radius:8px; padding:10px 14px; text-align:center;">
+                    <div style="font-size:10px; color:#166534; font-weight:600; margin-bottom:2px;">TOPLAM TEKLIF</div>
+                    <div style="font-size:20px; font-weight:800; color:#16a34a;">₺17.98M</div>
+                  </div>
+                  <div style="background:#fef3c7; border-radius:8px; padding:10px 14px; text-align:center;">
+                    <div style="font-size:10px; color:#92400e; font-weight:600; margin-bottom:2px;">KAZANMA İHTİMALİ</div>
+                    <div style="font-size:24px; font-weight:800; color:#d97706;">%87</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Approval chain -->
+              <div class="anim-fade-in delay-5" style="margin-top:auto; padding-top:10px; border-top:1px dashed #e2e8f0;">
+                <div style="font-size:10px; color:#94a3b8; margin-bottom:6px;">ONAY AKIŞI</div>
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                  <div style="display:flex; align-items:center; gap:6px; font-size:11px;"><span style="color:#10b981; font-weight:700;">✓</span> <span style="color:#475569;">Algo Motoru onayladı</span></div>
+                  <div style="display:flex; align-items:center; gap:6px; font-size:11px;"><span style="color:#10b981; font-weight:700;">✓</span> <span style="color:#475569;">Risk limiti dahilinde</span></div>
+                  <div style="display:flex; align-items:center; gap:6px; font-size:11px;"><span style="color:#f59e0b;">⏳</span> <span style="color:#475569;">Bölge Müdürü onayı</span></div>
+                  <div style="display:flex; align-items:center; gap:6px; font-size:11px;"><span style="color:#d1d5db;">○</span> <span style="color:#9ca3af;">Müşteriye Gönderim</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <style>
+          @keyframes barGrow { from { width: 0; } }
+        </style>
+      </div>
+    `
+  },
+
+
+  // ==========================================
+  // GETIR (Quick Commerce)
+  // ==========================================
+  'proj-getir-warehouse-web': {
+    device: 'desktop',
+    brandColor: '#5d3ebc',
+    html: `
+      <div style="width:100%; height:100%; background:#0f172a; display:flex; flex-direction:column; font-family:'Inter',sans-serif; overflow:hidden; position:relative;">
+
+        <!-- TOP NAV BAR -->
+        <div style="background:#1e293b; border-bottom:1px solid #334155; padding:0 20px; display:flex; align-items:center; gap:0; flex-shrink:0;">
+          <div style="font-size:13px; font-weight:800; color:#a78bfa; padding:12px 16px 12px 0; border-right:1px solid #334155; margin-right:4px; letter-spacing:-0.3px;">🏭 WMS Panel</div>
+          <div class="anim-tab-active" style="font-size:12px; color:#fff; padding:12px 14px; border-bottom:2px solid #a78bfa; cursor:pointer; font-weight:600;">📦 Siparişler</div>
+          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;">🚴 Kuryeler</div>
+          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;">🔢 Sayım</div>
+          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;">⚠️ SKT</div>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:12px;">
+            <div style="font-size:11px; color:#34d399; display:flex; align-items:center; gap:5px;"><div style="width:6px;height:6px;background:#34d399;border-radius:50%;"></div>CANLI</div>
+            <div style="font-size:11px; color:#94a3b8;">Depo: Kadıköy-1</div>
+          </div>
+        </div>
+
+        <!-- STEP 1: SİPARİŞ LİSTESİ (0-4s) -->
+        <div class="anim-fade-out-step" style="position:absolute; top:43px; left:0; right:0; bottom:0; display:flex; flex-direction:column; overflow:hidden;">
+
+          <!-- KPI Bar -->
+          <div style="display:flex; gap:1px; background:#334155; flex-shrink:0;">
+            <div style="flex:1; background:#0f172a; padding:10px 16px; display:flex; align-items:center; gap:10px;">
+              <div>
+                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Bekleyen</div>
+                <div style="font-size:22px; font-weight:800; color:#f59e0b;">47</div>
+              </div>
+            </div>
+            <div style="flex:1; background:#0f172a; padding:10px 16px; display:flex; align-items:center; gap:10px;">
+              <div>
+                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Hazırlanıyor</div>
+                <div style="font-size:22px; font-weight:800; color:#3b82f6;">23</div>
+              </div>
+            </div>
+            <div style="flex:1; background:#0f172a; padding:10px 16px; display:flex; align-items:center; gap:10px;">
+              <div>
+                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Kuryede</div>
+                <div style="font-size:22px; font-weight:800; color:#a78bfa;">31</div>
+              </div>
+            </div>
+            <div style="flex:1; background:#0f172a; padding:10px 16px; display:flex; align-items:center; gap:10px;">
+              <div>
+                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">⚠ Sorunlu</div>
+                <div class="anim-swap-text" style="font-size:22px; font-weight:800; color:#ef4444; --new-text:'4';">5</div>
+              </div>
+            </div>
+            <div style="flex:1; background:#0f172a; padding:10px 16px; display:flex; align-items:center; gap:10px;">
+              <div>
+                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Ort. Hazırlık</div>
+                <div style="font-size:22px; font-weight:800; color:#34d399;">4m 12s</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table header -->
+          <div style="display:grid; grid-template-columns:90px 80px 1fr 90px 110px 110px 110px; gap:0; background:#1e293b; padding:8px 16px; font-size:10px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.5px; border-bottom:1px solid #334155; flex-shrink:0;">
+            <span>Sipariş No</span>
+            <span>Müşteri</span>
+            <span>Ürünler</span>
+            <span style="text-align:center;">Aktif Süre</span>
+            <span style="text-align:center;">Picker</span>
+            <span style="text-align:center;">Durum</span>
+            <span style="text-align:center;">Öncelik</span>
+          </div>
+
+          <!-- Order rows -->
+          <div style="overflow-y:auto; flex:1;">
+
+            <!-- SORUNLU: Gecikmiş -->
+            <div style="display:grid; grid-template-columns:90px 80px 1fr 90px 110px 110px 110px; gap:0; padding:9px 16px; border-bottom:1px solid #1e293b; background:rgba(239,68,68,0.08); border-left:3px solid #ef4444; align-items:center;">
+              <span style="font-size:12px; color:#fca5a5; font-weight:700;">#D-9921</span>
+              <span style="font-size:11px; color:#94a3b8;">Ayşe K.</span>
+              <span style="font-size:11px; color:#e2e8f0;">Süt 2L × 2, Ekmek × 1, Deterjan × 1</span>
+              <span style="text-align:center;"><span style="background:#dc2626; color:#fff; padding:2px 7px; border-radius:10px; font-size:11px; font-weight:700;">⏱ 18:42</span></span>
+              <span style="text-align:center; font-size:11px; color:#94a3b8;">Mehmet A.</span>
+              <span style="text-align:center;"><span style="background:rgba(239,68,68,0.2); color:#fca5a5; padding:2px 8px; border-radius:8px; font-size:11px;">❌ Sorunlu</span></span>
+              <span style="text-align:center;"><span style="background:#dc2626; color:#fff; padding:2px 7px; border-radius:8px; font-size:10px; font-weight:700;">ACİL</span></span>
+            </div>
+
+            <!-- Normal: Hazırlanıyor -->
+            <div style="display:grid; grid-template-columns:90px 80px 1fr 90px 110px 110px 110px; gap:0; padding:9px 16px; border-bottom:1px solid #1e293b; align-items:center;">
+              <span style="font-size:12px; color:#e2e8f0; font-weight:600;">#D-9922</span>
+              <span style="font-size:11px; color:#94a3b8;">Can B.</span>
+              <span style="font-size:11px; color:#e2e8f0;">Domates 1kg, Biber, Limon × 3, Yoğurt</span>
+              <span style="text-align:center;"><span style="background:#1d4ed8; color:#93c5fd; padding:2px 7px; border-radius:10px; font-size:11px; font-weight:600;">⏱ 03:15</span></span>
+              <span style="text-align:center; font-size:11px; color:#94a3b8;">Fatma S.</span>
+              <span style="text-align:center;" class="anim-swap-text" style="--new-text:'✅ Hazır'"><span style="background:rgba(59,130,246,0.15); color:#93c5fd; padding:2px 8px; border-radius:8px; font-size:11px;">🔄 Toplanıyor</span></span>
+              <span style="text-align:center;"><span style="background:rgba(99,102,241,0.15); color:#a5b4fc; padding:2px 7px; border-radius:8px; font-size:10px;">Normal</span></span>
+            </div>
+
+            <!-- Sorunlu: Eksik ürün -->
+            <div style="display:grid; grid-template-columns:90px 80px 1fr 90px 110px 110px 110px; gap:0; padding:9px 16px; border-bottom:1px solid #1e293b; background:rgba(245,158,11,0.06); border-left:3px solid #f59e0b; align-items:center;">
+              <span style="font-size:12px; color:#fcd34d; font-weight:700;">#D-9923</span>
+              <span style="font-size:11px; color:#94a3b8;">Selin M.</span>
+              <span style="font-size:11px; color:#e2e8f0;">Stokta yok: <span style="color:#f59e0b; font-weight:600;">Zeytinyağı 1L</span> — ikameli teklif bekliyor</span>
+              <span style="text-align:center;"><span style="background:#92400e; color:#fcd34d; padding:2px 7px; border-radius:10px; font-size:11px; font-weight:600;">⏱ 09:07</span></span>
+              <span style="text-align:center; font-size:11px; color:#94a3b8;">—</span>
+              <span style="text-align:center;"><span style="background:rgba(245,158,11,0.2); color:#fcd34d; padding:2px 8px; border-radius:8px; font-size:11px;">⚠ Eksik Ürün</span></span>
+              <span style="text-align:center;"><span style="background:#92400e; color:#fcd34d; padding:2px 7px; border-radius:8px; font-size:10px; font-weight:700;">YÜK.</span></span>
+            </div>
+
+            <!-- Kuryede -->
+            <div style="display:grid; grid-template-columns:90px 80px 1fr 90px 110px 110px 110px; gap:0; padding:9px 16px; border-bottom:1px solid #1e293b; align-items:center;">
+              <span style="font-size:12px; color:#e2e8f0; font-weight:600;">#D-9919</span>
+              <span style="font-size:11px; color:#94a3b8;">Ali T.</span>
+              <span style="font-size:11px; color:#94a3b8;">Su 19L, Makarna × 4, Hazır yemek</span>
+              <span style="text-align:center;"><span style="background:rgba(167,139,250,0.2); color:#c4b5fd; padding:2px 7px; border-radius:10px; font-size:11px; font-weight:600;">⏱ 11:30</span></span>
+              <span style="text-align:center; font-size:11px; color:#94a3b8;">Kurye: Emre</span>
+              <span style="text-align:center;"><span style="background:rgba(167,139,250,0.2); color:#c4b5fd; padding:2px 8px; border-radius:8px; font-size:11px;">🚴 Yolda</span></span>
+              <span style="text-align:center;"><span style="background:rgba(99,102,241,0.15); color:#a5b4fc; padding:2px 7px; border-radius:8px; font-size:10px;">Normal</span></span>
+            </div>
+
+            <!-- Normal: Bekleyen -->
+            <div style="display:grid; grid-template-columns:90px 80px 1fr 90px 110px 110px 110px; gap:0; padding:9px 16px; border-bottom:1px solid #1e293b; align-items:center; opacity:0.75;">
+              <span style="font-size:12px; color:#e2e8f0; font-weight:600;">#D-9924</span>
+              <span style="font-size:11px; color:#94a3b8;">Hande Y.</span>
+              <span style="font-size:11px; color:#94a3b8;">Yumurta × 30, Peynir, Tereyağı</span>
+              <span style="text-align:center;"><span style="background:rgba(100,116,139,0.2); color:#94a3b8; padding:2px 7px; border-radius:10px; font-size:11px;">⏱ 00:45</span></span>
+              <span style="text-align:center; font-size:11px; color:#94a3b8;">—</span>
+              <span style="text-align:center;"><span style="background:rgba(100,116,139,0.15); color:#94a3b8; padding:2px 8px; border-radius:8px; font-size:11px;">📋 Bekliyor</span></span>
+              <span style="text-align:center;"><span style="background:rgba(99,102,241,0.15); color:#a5b4fc; padding:2px 7px; border-radius:8px; font-size:10px;">Normal</span></span>
+            </div>
+
+            <!-- Sorunlu: Adres bulunamadı -->
+            <div style="display:grid; grid-template-columns:90px 80px 1fr 90px 110px 110px 110px; gap:0; padding:9px 16px; border-bottom:1px solid #1e293b; background:rgba(239,68,68,0.06); border-left:3px solid #ef4444; align-items:center;">
+              <span style="font-size:12px; color:#fca5a5; font-weight:700;">#D-9918</span>
+              <span style="font-size:11px; color:#94a3b8;">Kerem Ö.</span>
+              <span style="font-size:11px; color:#e2e8f0;">Teslimat sorunu: <span style="color:#ef4444;">Adres bulunamadı</span>, müşteri aranamıyor</span>
+              <span style="text-align:center;"><span style="background:#dc2626; color:#fff; padding:2px 7px; border-radius:10px; font-size:11px; font-weight:700;">⏱ 22:11</span></span>
+              <span style="text-align:center; font-size:11px; color:#94a3b8;">Kurye: Burak</span>
+              <span style="text-align:center;"><span style="background:rgba(239,68,68,0.2); color:#fca5a5; padding:2px 8px; border-radius:8px; font-size:11px;">❌ Sorunlu</span></span>
+              <span style="text-align:center;"><span style="background:#dc2626; color:#fff; padding:2px 7px; border-radius:8px; font-size:10px; font-weight:700;">ACİL</span></span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- STEP 2: KURYE TAKİP + SAYIM (4-8s) -->
+        <div class="anim-slide-up-step2 anim-fade-out-step2" style="position:absolute; top:43px; left:0; right:0; bottom:0; display:flex; gap:0; overflow:hidden;">
+
+          <!-- Left: Courier map -->
+          <div style="flex:1.3; background:#0a1628; border-right:1px solid #1e293b; display:flex; flex-direction:column;">
+            <div style="padding:10px 16px; border-bottom:1px solid #1e293b; font-size:12px; font-weight:700; color:#a78bfa;">🚴 Kurye Takip Haritası — Kadıköy Bölgesi</div>
+            <!-- Pseudo-map -->
+            <div style="flex:1; position:relative; margin:12px; background:#0f2040; border-radius:8px; overflow:hidden; border:1px solid #1e3a5f;">
+              <!-- Grid lines (streets) -->
+              <div style="position:absolute;inset:0; background: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(30,58,95,0.4) 40px, rgba(30,58,95,0.4) 41px), repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(30,58,95,0.4) 60px, rgba(30,58,95,0.4) 61px);"></div>
+              <!-- Street labels -->
+              <div style="position:absolute;top:8px;left:12px;font-size:9px;color:#334155;font-weight:600;">BAĞDAT CAD.</div>
+              <div style="position:absolute;top:88px;left:12px;font-size:9px;color:#334155;font-weight:600;">MODA CAD.</div>
+
+              <!-- Courier dots -->
+              <div style="position:absolute;top:25%;left:30%;">
+                <div style="width:14px;height:14px;background:#34d399;border-radius:50%;border:2px solid #fff;box-shadow:0 0 10px #34d399;animation:pulseDot 1.5s ease-in-out infinite;"></div>
+                <div style="position:absolute;top:-18px;left:-10px;background:#0f172a;border:1px solid #34d399;color:#34d399;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;white-space:nowrap;">Emre 🛵 #D-9919</div>
+              </div>
+              <div style="position:absolute;top:55%;left:60%;">
+                <div style="width:14px;height:14px;background:#ef4444;border-radius:50%;border:2px solid #fff;box-shadow:0 0 10px #ef4444;animation:pulseDot 1.5s ease-in-out infinite 0.3s;"></div>
+                <div style="position:absolute;top:-18px;left:-10px;background:#0f172a;border:1px solid #ef4444;color:#fca5a5;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;white-space:nowrap;">Burak ⚠ #D-9918</div>
+              </div>
+              <div style="position:absolute;top:40%;left:70%;">
+                <div style="width:14px;height:14px;background:#a78bfa;border-radius:50%;border:2px solid #fff;box-shadow:0 0 10px #a78bfa;animation:pulseDot 1.5s ease-in-out infinite 0.6s;"></div>
+                <div style="position:absolute;top:-18px;left:-10px;background:#0f172a;border:1px solid #a78bfa;color:#c4b5fd;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;white-space:nowrap;">Serkan 🛵 Boşta</div>
+              </div>
+              <div style="position:absolute;top:70%;left:20%;">
+                <div style="width:14px;height:14px;background:#f59e0b;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px #f59e0b;animation:pulseDot 1.5s ease-in-out infinite 0.9s;"></div>
+                <div style="position:absolute;top:-18px;left:-10px;background:#0f172a;border:1px solid #f59e0b;color:#fcd34d;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;white-space:nowrap;">Mert 🛵 #D-9916</div>
+              </div>
+
+              <!-- Legend -->
+              <div style="position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,0.9);border:1px solid #1e293b;border-radius:6px;padding:6px 8px;font-size:9px;">
+                <div style="display:flex;align-items:center;gap:4px;color:#e2e8f0;margin-bottom:3px;"><div style="width:8px;height:8px;background:#34d399;border-radius:50%;"></div> Teslimat yolunda</div>
+                <div style="display:flex;align-items:center;gap:4px;color:#e2e8f0;margin-bottom:3px;"><div style="width:8px;height:8px;background:#ef4444;border-radius:50%;"></div> Sorunlu kurye</div>
+                <div style="display:flex;align-items:center;gap:4px;color:#e2e8f0;"><div style="width:8px;height:8px;background:#a78bfa;border-radius:50%;"></div> Boşta</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sayım Paneli -->
+          <div style="flex:1; display:flex; flex-direction:column; overflow:hidden;">
+            <div style="padding:10px 16px; border-bottom:1px solid #1e293b; font-size:12px; font-weight:700; color:#a78bfa;">🔢 Aktif Sayım Görevleri</div>
+            <div style="padding:12px 14px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:10px;">
+
+              <!-- Count task 1: Completed -->
+              <div style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:12px; border-left:3px solid #34d399;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:12px;font-weight:700;color:#e2e8f0;">SKU-4421 · Süt 1L (Ulker)</span>
+                  <span style="background:#064e3b;color:#34d399;font-size:10px;padding:2px 7px;border-radius:8px;font-weight:700;">✓ Tamamlandı</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:11px;">
+                  <div style="text-align:center;"><div style="color:#64748b;margin-bottom:2px;">Sistem</div><div style="font-size:18px;font-weight:800;color:#3b82f6;">48</div></div>
+                  <div style="text-align:center;"><div style="color:#64748b;margin-bottom:2px;">Fizik</div><div style="font-size:18px;font-weight:800;color:#34d399;">46</div></div>
+                  <div style="text-align:center;"><div style="color:#64748b;margin-bottom:2px;">Fark</div><div style="font-size:18px;font-weight:800;color:#ef4444;">−2</div></div>
+                </div>
+                <div style="font-size:10px;color:#475569;margin-top:6px;">Lokasyon: A-3-12 · Sayımcı: Fatma H. · 14:32</div>
+              </div>
+
+              <!-- Count task 2: In progress -->
+              <div style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:12px; border-left:3px solid #f59e0b;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:12px;font-weight:700;color:#e2e8f0;">SKU-2287 · Yoğurt 500g (SEK)</span>
+                  <span style="background:#431407;color:#fcd34d;font-size:10px;padding:2px 7px;border-radius:8px;font-weight:700;">⏳ Devam ediyor</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:11px;">
+                  <div style="text-align:center;"><div style="color:#64748b;margin-bottom:2px;">Sistem</div><div style="font-size:18px;font-weight:800;color:#3b82f6;">120</div></div>
+                  <div style="text-align:center;"><div style="color:#64748b;margin-bottom:2px;">Fizik</div><div style="font-size:18px;font-weight:800;color:#f59e0b;">—</div></div>
+                  <div style="text-align:center;"><div style="color:#64748b;margin-bottom:2px;">Fark</div><div style="font-size:18px;font-weight:800;color:#475569;">?</div></div>
+                </div>
+                <div style="font-size:10px;color:#475569;margin-top:6px;">Lokasyon: B-1-04 · Sayımcı: Ali K. · Başlangıç: 14:45</div>
+              </div>
+
+              <!-- Count task 3: Pending -->
+              <div style="background:#0f2040; border:1px solid #1e3a5f; border-radius:8px; padding:12px; border-left:3px solid #334155; opacity:0.7;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="font-size:12px;font-weight:700;color:#94a3b8;">SKU-3390 · Meyve Suyu 1L (Cappy)</span>
+                  <span style="background:#1e293b;color:#64748b;font-size:10px;padding:2px 7px;border-radius:8px;">📋 Bekliyor</span>
+                </div>
+                <div style="font-size:10px;color:#475569;">Lokasyon: C-2-08 · Atanmadı</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: SKT GEÇMİŞ ÜRÜNLER (8s-end) -->
+        <div class="anim-scale-in-step3" style="position:absolute; top:43px; left:0; right:0; bottom:0; display:flex; flex-direction:column; overflow:hidden;">
+          <div style="padding:10px 16px; border-bottom:1px solid #334155; background:#1e293b; display:flex; align-items:center; gap:10px; flex-shrink:0;">
+            <span style="font-size:12px; font-weight:700; color:#ef4444;">⚠️ Son Kullanma Tarihi Uyarıları</span>
+            <span style="background:#dc2626; color:#fff; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px;">12 ürün kritik</span>
+            <span style="margin-left:auto; font-size:11px; color:#64748b;">Otomatik tarama: 22:15'te çalıştı</span>
+          </div>
+
+          <!-- Filter tabs -->
+          <div style="display:flex; gap:0; background:#0f172a; border-bottom:1px solid #1e293b; flex-shrink:0;">
+            <div style="font-size:11px; font-weight:700; color:#ef4444; padding:8px 14px; border-bottom:2px solid #ef4444; cursor:pointer;">🔴 Geçmiş (12)</div>
+            <div style="font-size:11px; color:#64748b; padding:8px 14px; cursor:pointer;">🟡 Bu hafta biter (27)</div>
+            <div style="font-size:11px; color:#64748b; padding:8px 14px; cursor:pointer;">🟢 Normal</div>
+          </div>
+
+          <!-- Table header -->
+          <div style="display:grid; grid-template-columns:60px 1fr 80px 100px 90px 90px 100px; gap:0; padding:7px 16px; font-size:10px; font-weight:700; color:#475569; text-transform:uppercase; background:#1e293b; border-bottom:1px solid #334155; flex-shrink:0;">
+            <span>SKU</span><span>Ürün Adı</span><span style="text-align:center;">Miktar</span><span style="text-align:center;">Lokasyon</span><span style="text-align:center;">Lot No</span><span style="text-align:center;">SKT</span><span style="text-align:center;">İşlem</span>
+          </div>
+
+          <!-- Items -->
+          <div style="overflow-y:auto; flex:1;">
+            <div class="anim-fade-in" style="display:grid; grid-template-columns:60px 1fr 80px 100px 90px 90px 100px; gap:0; padding:8px 16px; border-bottom:1px solid #1e293b; background:rgba(239,68,68,0.08); border-left:3px solid #ef4444; align-items:center;">
+              <span style="font-size:11px;color:#94a3b8;">1142</span>
+              <span style="font-size:12px;font-weight:600;color:#e2e8f0;">Labne Peynir 400g</span>
+              <span style="text-align:center;font-size:12px;color:#fca5a5;font-weight:700;">× 18</span>
+              <span style="text-align:center;"><span style="background:#1e293b;color:#a78bfa;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:600;">A-02-14</span></span>
+              <span style="text-align:center;font-size:11px;color:#94a3b8;">L240305</span>
+              <span style="text-align:center;"><span style="background:#dc2626;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700;">08.03.2026</span></span>
+              <span style="text-align:center;"><span style="background:rgba(239,68,68,0.2);color:#fca5a5;font-size:10px;padding:2px 7px;border-radius:6px;cursor:pointer;">🗑 İmha</span></span>
+            </div>
+            <div class="anim-fade-in delay-1" style="display:grid; grid-template-columns:60px 1fr 80px 100px 90px 90px 100px; gap:0; padding:8px 16px; border-bottom:1px solid #1e293b; background:rgba(239,68,68,0.06); border-left:3px solid #ef4444; align-items:center;">
+              <span style="font-size:11px;color:#94a3b8;">2891</span>
+              <span style="font-size:12px;font-weight:600;color:#e2e8f0;">Taze Köfte 250g</span>
+              <span style="text-align:center;font-size:12px;color:#fca5a5;font-weight:700;">× 6</span>
+              <span style="text-align:center;"><span style="background:#1e293b;color:#a78bfa;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:600;">B-01-03</span></span>
+              <span style="text-align:center;font-size:11px;color:#94a3b8;">L240307</span>
+              <span style="text-align:center;"><span style="background:#dc2626;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700;">10.03.2026</span></span>
+              <span style="text-align:center;"><span style="background:rgba(239,68,68,0.2);color:#fca5a5;font-size:10px;padding:2px 7px;border-radius:6px;cursor:pointer;">🗑 İmha</span></span>
+            </div>
+            <div class="anim-fade-in delay-1" style="display:grid; grid-template-columns:60px 1fr 80px 100px 90px 90px 100px; gap:0; padding:8px 16px; border-bottom:1px solid #1e293b; background:rgba(239,68,68,0.04); border-left:3px solid #ef4444; align-items:center;">
+              <span style="font-size:11px;color:#94a3b8;">0774</span>
+              <span style="font-size:12px;font-weight:600;color:#e2e8f0;">Ayran 500ml (12'li koli)</span>
+              <span style="text-align:center;font-size:12px;color:#fca5a5;font-weight:700;">× 2 koli</span>
+              <span style="text-align:center;"><span style="background:#1e293b;color:#a78bfa;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:600;">A-04-07</span></span>
+              <span style="text-align:center;font-size:11px;color:#94a3b8;">L240301</span>
+              <span style="text-align:center;"><span style="background:#dc2626;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700;">11.03.2026</span></span>
+              <span style="text-align:center;"><span style="background:rgba(239,68,68,0.2);color:#fca5a5;font-size:10px;padding:2px 7px;border-radius:6px;cursor:pointer;">🗑 İmha</span></span>
+            </div>
+            <div class="anim-fade-in delay-2" style="display:grid; grid-template-columns:60px 1fr 80px 100px 90px 90px 100px; gap:0; padding:8px 16px; border-bottom:1px solid #1e293b; align-items:center; opacity:0.85;">
+              <span style="font-size:11px;color:#94a3b8;">3312</span>
+              <span style="font-size:12px;font-weight:600;color:#e2e8f0;">Meze Karışık 200g</span>
+              <span style="text-align:center;font-size:12px;color:#fca5a5;font-weight:700;">× 9</span>
+              <span style="text-align:center;"><span style="background:#1e293b;color:#a78bfa;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:600;">C-03-11</span></span>
+              <span style="text-align:center;font-size:11px;color:#94a3b8;">L240302</span>
+              <span style="text-align:center;"><span style="background:#dc2626;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700;">09.03.2026</span></span>
+              <span style="text-align:center;"><span style="background:rgba(239,68,68,0.2);color:#fca5a5;font-size:10px;padding:2px 7px;border-radius:6px;cursor:pointer;">🗑 İmha</span></span>
+            </div>
+            <div class="anim-fade-in delay-2" style="display:grid; grid-template-columns:60px 1fr 80px 100px 90px 90px 100px; gap:0; padding:8px 16px; border-bottom:1px solid #1e293b; align-items:center; opacity:0.75;">
+              <span style="font-size:11px;color:#94a3b8;">5503</span>
+              <span style="font-size:12px;font-weight:600;color:#e2e8f0;">Krema 200ml</span>
+              <span style="text-align:center;font-size:12px;color:#fca5a5;font-weight:700;">× 14</span>
+              <span style="text-align:center;"><span style="background:#1e293b;color:#a78bfa;font-size:11px;padding:2px 6px;border-radius:4px;font-weight:600;">B-02-09</span></span>
+              <span style="text-align:center;font-size:11px;color:#94a3b8;">L240228</span>
+              <span style="text-align:center;"><span style="background:#dc2626;color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:700;">07.03.2026</span></span>
+              <span style="text-align:center;"><span style="background:rgba(239,68,68,0.2);color:#fca5a5;font-size:10px;padding:2px 7px;border-radius:6px;cursor:pointer;">🗑 İmha</span></span>
+            </div>
+          </div>
+
+          <!-- Summary bar -->
+          <div class="anim-fade-in delay-5" style="background:#1e293b; border-top:1px solid #334155; padding:10px 16px; display:flex; align-items:center; gap:20px; flex-shrink:0;">
+            <span style="font-size:11px;color:#ef4444;font-weight:700;">🔴 12 ürün SKT geçmiş — İmha onayı gerekiyor</span>
+            <span style="font-size:11px;color:#94a3b8;">Tahmini kayıp: <strong style="color:#fca5a5;">₺4.280</strong></span>
+            <div style="margin-left:auto; background:#dc2626; color:#fff; font-size:11px; font-weight:700; padding:5px 14px; border-radius:6px; cursor:pointer;">📋 Tamamını Onaya Gönder</div>
+          </div>
+        </div>
+
+        <style>
+          @keyframes pulseDot { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.6; transform:scale(1.3); } }
+        </style>
+      </div>
+    `
+  },
+  'proj-getir-warehouse-mobile': {
+    device: 'mobile',
+    brandColor: '#5d3ebc',
+    html: `
+      <div style="width:100%; height:100%; background:#0f172a; display:flex; flex-direction:column; font-family:'Inter',sans-serif; overflow:hidden; position:relative;">
+
+        <!-- STATUS BAR -->
+        <div style="background:#1e293b; padding:6px 14px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0; border-bottom:1px solid #334155;">
+          <div style="font-size:10px; font-weight:800; color:#a78bfa; letter-spacing:-0.3px;">📱 DEPO TERMİNAL</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div style="font-size:9px; color:#34d399; display:flex; align-items:center; gap:3px;"><div style="width:5px;height:5px;background:#34d399;border-radius:50%;"></div>Kadıköy-1</div>
+            <div style="font-size:9px; color:#94a3b8;">Mehmet A.</div>
+          </div>
+        </div>
+
+        <!-- ======= SCREEN 1: ANA MENÜ (0-2s) ======= -->
+        <div class="wms-screen wms-s1" style="padding:12px; gap:8px;">
+          <div style="font-size:13px; font-weight:700; color:#e2e8f0; margin-bottom:4px;">Görev Seç</div>
+
+          <!-- Task 1: Order Picking -->
+          <div style="background:linear-gradient(135deg, #1e1b4b, #312e81); border:1px solid #4f46e5; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; background:#4f46e5; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">📦</div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Sipariş Toplama</div>
+              <div style="font-size:10px; color:#818cf8; margin-top:1px;">3 aktif sipariş bekliyor</div>
+            </div>
+            <div style="background:#4f46e5; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">3</div>
+          </div>
+
+          <!-- Task 2: Sayım -->
+          <div style="background:linear-gradient(135deg, #0c2a1e, #064e3b); border:1px solid #059669; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; background:#059669; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">🔢</div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Stok Sayımı</div>
+              <div style="font-size:10px; color:#34d399; margin-top:1px;">2 sayım görevi</div>
+            </div>
+            <div style="background:#059669; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">2</div>
+          </div>
+
+          <!-- Task 3: Atığa Ayırma -->
+          <div style="background:linear-gradient(135deg, #2d1515, #7f1d1d); border:1px solid #dc2626; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; background:#dc2626; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">🗑️</div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Atığa Ayırma</div>
+              <div style="font-size:10px; color:#fca5a5; margin-top:1px;">12 SKT geçmiş ürün</div>
+            </div>
+            <div style="background:#dc2626; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">12</div>
+          </div>
+
+          <!-- Task 4: Ürün Kabulü -->
+          <div style="background:linear-gradient(135deg, #0c1a2e, #1e3a5f); border:1px solid #3b82f6; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; background:#3b82f6; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">🚛</div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Ürün Kabulü</div>
+              <div style="font-size:10px; color:#93c5fd; margin-top:1px;">1 TIR bekleniyor</div>
+            </div>
+            <div style="background:#3b82f6; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">1</div>
+          </div>
+
+          <!-- Task 5: Eksik Ürün -->
+          <div style="background:linear-gradient(135deg, #1c1507, #431a00); border:1px solid #f59e0b; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
+            <div style="width:36px; height:36px; background:#f59e0b; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">⚠️</div>
+            <div style="flex:1;">
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Eksik Ürün Bildirimi</div>
+              <div style="font-size:10px; color:#fcd34d; margin-top:1px;">Hızlı bildirim</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= SCREEN 2: ORDER PICKING (2-5s) ======= -->
+        <div class="wms-screen wms-s2">
+
+          <!-- Header -->
+          <div style="background:#1e1b4b; padding:10px 14px; display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <div style="font-size:10px; color:#818cf8;">← Geri</div>
+            <div style="flex:1; text-align:center;">
+              <div style="font-size:12px; font-weight:700; color:#e2e8f0;">📦 Sipariş Toplama</div>
+              <div style="font-size:10px; color:#818cf8;">#D-9922 · Can B.</div>
+            </div>
+            <div style="font-size:10px; color:#34d399; font-weight:700;">3/7</div>
+          </div>
+
+          <!-- Scanner area -->
+          <div style="background:#0a0f1e; margin:10px 12px 6px; border-radius:10px; padding:10px; border:1px dashed #334155; display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <div style="font-size:20px;">📷</div>
+            <div>
+              <div style="font-size:11px; font-weight:600; color:#a78bfa;">Barkod Taranıyor...</div>
+              <div style="font-size:10px; color:#475569;">Kamera aktif · A-04 rafı</div>
+            </div>
+            <div style="margin-left:auto; background:#4f46e5; color:#fff; font-size:10px; padding:4px 10px; border-radius:6px; font-weight:600;">TARA</div>
+          </div>
+
+          <!-- Current item being picked -->
+          <div style="margin:0 12px 8px; background:#1e1b4b; border:1px solid #4f46e5; border-radius:10px; padding:12px; flex-shrink:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div style="font-size:11px; color:#818cf8; font-weight:600;">Sıradaki Ürün</div>
+              <div style="background:#4f46e5; color:#fff; font-size:9px; padding:2px 6px; border-radius:6px;">A-04-07 rafı</div>
+            </div>
+            <div style="font-size:14px; font-weight:700; color:#e2e8f0; margin-bottom:4px;">Domates 1kg</div>
+            <div style="font-size:11px; color:#94a3b8;">SKU: 2201 · Adet: <strong style="color:#a78bfa;">2</strong></div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <div style="flex:1; background:#064e3b; color:#34d399; font-size:12px; font-weight:700; padding:8px; border-radius:8px; text-align:center;">✓ Toplandı</div>
+              <div style="flex:1; background:#1e293b; color:#94a3b8; font-size:12px; padding:8px; border-radius:8px; text-align:center;">✗ Yok</div>
+            </div>
+          </div>
+
+          <!-- Item checklist -->
+          <div style="flex:1; overflow-y:auto; margin:0 12px; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; align-items:center; gap:8px; background:#0a1628; border-radius:8px; padding:8px 10px;">
+              <div style="width:18px; height:18px; background:#064e3b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:#34d399; flex-shrink:0;">✓</div>
+              <div style="flex:1; font-size:11px; color:#94a3b8; text-decoration:line-through;">Biber × 1</div>
+              <div style="font-size:10px; color:#34d399; font-weight:600;">A-04</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:#0a1628; border-radius:8px; padding:8px 10px;">
+              <div style="width:18px; height:18px; background:#064e3b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:#34d399; flex-shrink:0;">✓</div>
+              <div style="flex:1; font-size:11px; color:#94a3b8; text-decoration:line-through;">Limon × 3</div>
+              <div style="font-size:10px; color:#34d399; font-weight:600;">A-04</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:#0a1628; border-radius:8px; padding:8px 10px;">
+              <div style="width:18px; height:18px; background:#064e3b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:#34d399; flex-shrink:0;">✓</div>
+              <div style="flex:1; font-size:11px; color:#94a3b8; text-decoration:line-through;">Domates 1kg × 2</div>
+              <div style="font-size:10px; color:#34d399; font-weight:600;">A-04</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:#1e1b4b; border:1px solid #4f46e5; border-radius:8px; padding:8px 10px;">
+              <div style="width:18px; height:18px; border:2px solid #4f46e5; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; color:#818cf8; flex-shrink:0;">→</div>
+              <div style="flex:1; font-size:11px; color:#e2e8f0; font-weight:600;">Yoğurt 500g</div>
+              <div style="font-size:10px; color:#818cf8; font-weight:600;">B-01</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; background:#0a1628; border-radius:8px; padding:8px 10px; opacity:0.5;">
+              <div style="width:18px; height:18px; border:1px solid #334155; border-radius:50%; flex-shrink:0;"></div>
+              <div style="flex:1; font-size:11px; color:#64748b;">Süt 1L × 2</div>
+              <div style="font-size:10px; color:#334155;">C-02</div>
+            </div>
+          </div>
+
+          <!-- Bottom progress -->
+          <div style="background:#1e293b; padding:8px 14px; border-top:1px solid #334155; flex-shrink:0;">
+            <div style="display:flex; justify-content:space-between; font-size:10px; color:#94a3b8; margin-bottom:4px;"><span>İlerleme</span><span style="color:#a78bfa; font-weight:700;">3/7 ürün</span></div>
+            <div style="background:#0f172a; border-radius:4px; height:4px; overflow:hidden;"><div style="height:100%; width:43%; background:linear-gradient(90deg,#4f46e5,#818cf8);"></div></div>
+          </div>
+        </div>
+
+        <!-- ======= SCREEN 3: STOK SAYIMI (5-8s) ======= -->
+        <div class="wms-screen wms-s3">
+
+          <!-- Header -->
+          <div style="background:#064e3b; padding:10px 14px; display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <div style="font-size:10px; color:#6ee7b7;">← Geri</div>
+            <div style="flex:1; text-align:center;">
+              <div style="font-size:12px; font-weight:700; color:#e2e8f0;">🔢 Stok Sayımı</div>
+              <div style="font-size:10px; color:#6ee7b7;">Lokasyon: B-01-04 · Yoğurt rafı</div>
+            </div>
+          </div>
+
+          <!-- SKU card -->
+          <div style="margin:10px 12px 6px; background:#0c2a1e; border:1px solid #059669; border-radius:10px; padding:12px; flex-shrink:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div style="font-size:10px; color:#6ee7b7; font-weight:600;">SKU-2287</div>
+              <div style="font-size:10px; color:#94a3b8;">Lot: L240307</div>
+            </div>
+            <div style="font-size:15px; font-weight:700; color:#e2e8f0; margin-bottom:2px;">Yoğurt 500g (SEK)</div>
+            <div style="font-size:10px; color:#94a3b8;">SKT: 14.03.2026 · Raf: B-01-04</div>
+          </div>
+
+          <!-- Count comparison -->
+          <div style="margin:0 12px 8px; display:grid; grid-template-columns:1fr 1fr; gap:8px; flex-shrink:0;">
+            <div style="background:#0a1628; border:1px solid #1e3a5f; border-radius:10px; padding:12px; text-align:center;">
+              <div style="font-size:10px; color:#64748b; margin-bottom:4px;">SİSTEM</div>
+              <div style="font-size:28px; font-weight:800; color:#3b82f6;">120</div>
+              <div style="font-size:9px; color:#475569;">adet (kayıt)</div>
+            </div>
+            <div style="background:#0c2a1e; border:2px solid #059669; border-radius:10px; padding:12px; text-align:center;">
+              <div style="font-size:10px; color:#6ee7b7; margin-bottom:4px;">FİZİKSEL</div>
+              <div style="font-size:28px; font-weight:800; color:#34d399;" class="anim-swap-text" style="--new-text:'117';">—</div>
+              <div style="font-size:9px; color:#6ee7b7;">elle sayım</div>
+            </div>
+          </div>
+
+          <!-- Number input pad -->
+          <div style="margin:0 12px 8px; flex-shrink:0;">
+            <div style="background:#0a1628; border:1px solid #334155; border-radius:8px; padding:10px 14px; font-size:22px; font-weight:800; color:#e2e8f0; text-align:center; letter-spacing:4px; margin-bottom:6px;">117</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px;">
+              <div style="background:#1e293b; color:#e2e8f0; font-size:14px; font-weight:600; padding:8px; border-radius:6px; text-align:center;">1</div>
+              <div style="background:#1e293b; color:#e2e8f0; font-size:14px; font-weight:600; padding:8px; border-radius:6px; text-align:center;">2</div>
+              <div style="background:#1e293b; color:#e2e8f0; font-size:14px; font-weight:600; padding:8px; border-radius:6px; text-align:center;">3</div>
+              <div style="background:#1e293b; color:#e2e8f0; font-size:14px; font-weight:600; padding:8px; border-radius:6px; text-align:center;">4</div>
+              <div style="background:#1e293b; color:#e2e8f0; font-size:14px; font-weight:600; padding:8px; border-radius:6px; text-align:center;">5</div>
+              <div style="background:#1e293b; color:#e2e8f0; font-size:14px; font-weight:600; padding:8px; border-radius:6px; text-align:center;">6</div>
+            </div>
+          </div>
+
+          <!-- Difference badge -->
+          <div style="margin:0 12px 8px; background:rgba(239,68,68,0.1); border:1px solid #ef4444; border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <div style="font-size:14px;">⚠️</div>
+            <div style="font-size:11px; color:#fca5a5; font-weight:600;">Fark: −3 adet tespit edildi → Yöneticiye bildir</div>
+          </div>
+
+          <div style="margin:0 12px; background:#059669; color:#fff; font-size:12px; font-weight:700; padding:10px; border-radius:8px; text-align:center; flex-shrink:0;">✓ Sayımı Kaydet</div>
+        </div>
+
+        <!-- ======= SCREEN 4: ATIĞA AYIRMA (8-11s) ======= -->
+        <div class="wms-screen wms-s4">
+
+          <!-- Header -->
+          <div style="background:#7f1d1d; padding:10px 14px; display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <div style="font-size:10px; color:#fca5a5;">← Geri</div>
+            <div style="flex:1; text-align:center;">
+              <div style="font-size:12px; font-weight:700; color:#fff;">🗑️ Atığa Ayırma</div>
+              <div style="font-size:10px; color:#fca5a5;">SKT geçmiş ürün imhası</div>
+            </div>
+          </div>
+
+          <!-- Item list to dispose -->
+          <div style="flex:1; overflow-y:auto; padding:10px 12px; display:flex; flex-direction:column; gap:6px;">
+            <div style="font-size:10px; font-weight:700; color:#fca5a5; margin-bottom:2px;">📋 İmha Edilecek (12/12)</div>
+
+            <!-- Item 1: confirmed -->
+            <div style="background:rgba(239,68,68,0.1); border:1px solid #ef4444; border-radius:8px; padding:10px 12px; display:flex; align-items:center; gap:8px;">
+              <div style="width:22px; height:22px; background:#dc2626; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#fff; flex-shrink:0;">✓</div>
+              <div style="flex:1;">
+                <div style="font-size:12px; font-weight:600; color:#e2e8f0;">Labne Peynir 400g</div>
+                <div style="font-size:9px; color:#94a3b8;">A-02-14 · × 18 adet · SKT: 08.03</div>
+              </div>
+              <div style="font-size:9px; color:#fca5a5; font-weight:700;">ONAYLANDI</div>
+            </div>
+
+            <!-- Item 2: confirmed -->
+            <div style="background:rgba(239,68,68,0.1); border:1px solid #ef4444; border-radius:8px; padding:10px 12px; display:flex; align-items:center; gap:8px;">
+              <div style="width:22px; height:22px; background:#dc2626; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#fff; flex-shrink:0;">✓</div>
+              <div style="flex:1;">
+                <div style="font-size:12px; font-weight:600; color:#e2e8f0;">Taze Köfte 250g</div>
+                <div style="font-size:9px; color:#94a3b8;">B-01-03 · × 6 adet · SKT: 10.03</div>
+              </div>
+              <div style="font-size:9px; color:#fca5a5; font-weight:700;">ONAYLANDI</div>
+            </div>
+
+            <!-- Item 3: pending action -->
+            <div style="background:#1c0a0a; border:2px solid #dc2626; border-radius:8px; padding:10px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <div style="width:22px; height:22px; border:2px solid #dc2626; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#fca5a5; flex-shrink:0;">→</div>
+                <div style="flex:1;">
+                  <div style="font-size:12px; font-weight:700; color:#fff;">Ayran 500ml (× 24)</div>
+                  <div style="font-size:9px; color:#94a3b8;">A-04-07 · SKT: 11.03.2026</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <div style="flex:1; background:#7f1d1d; color:#fca5a5; font-size:11px; font-weight:700; padding:7px; border-radius:6px; text-align:center;">🗑 İmha Et</div>
+                <div style="flex:1; background:#1e293b; color:#94a3b8; font-size:11px; padding:7px; border-radius:6px; text-align:center;">İptal</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom: imha location -->
+          <div style="background:#1e293b; border-top:1px solid #334155; padding:10px 14px; flex-shrink:0;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="font-size:10px; color:#94a3b8;">İmha lokasyonu: <strong style="color:#fca5a5;">Z-00 (Atık Bölgesi)</strong></div>
+              <div style="margin-left:auto; background:#dc2626; color:#fff; font-size:10px; font-weight:700; padding:5px 12px; border-radius:6px;">Tamamla</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======= SCREEN 5: ÜRÜN KABULÜ (11-15s) ======= -->
+        <div class="wms-screen wms-s5">
+
+          <!-- Header -->
+          <div style="background:#1e3a5f; padding:10px 14px; display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <div style="font-size:10px; color:#93c5fd;">← Geri</div>
+            <div style="flex:1; text-align:center;">
+              <div style="font-size:12px; font-weight:700; color:#e2e8f0;">🚛 Ürün Kabulü</div>
+              <div style="font-size:10px; color:#93c5fd;">İrsaliye: FRT-2024-0312</div>
+            </div>
+            <div style="background:#3b82f6; color:#fff; font-size:9px; font-weight:700; padding:2px 7px; border-radius:10px;">AKTIF</div>
+          </div>
+
+          <!-- Truck info -->
+          <div style="margin:10px 12px 6px; background:#0c1a2e; border:1px solid #3b82f6; border-radius:10px; padding:10px 14px; display:flex; align-items:center; gap:10px; flex-shrink:0;">
+            <div style="font-size:24px;">🚛</div>
+            <div>
+              <div style="font-size:12px; font-weight:700; color:#e2e8f0;">TIR Plaka: 34 ABC 123</div>
+              <div style="font-size:10px; color:#93c5fd;">Tedarikçi: Ulker Gıda A.Ş.</div>
+              <div style="font-size:10px; color:#94a3b8;">Beklenen: 47 SKU · 12 palet</div>
+            </div>
+          </div>
+
+          <!-- Acceptance list -->
+          <div style="flex:1; overflow-y:auto; padding:0 12px; display:flex; flex-direction:column; gap:6px;">
+            <div style="font-size:10px; font-weight:700; color:#93c5fd; margin-bottom:2px;">📝 Kabul Listesi</div>
+
+            <div style="background:#0c1a2e; border:1px solid #1e3a5f; border-radius:8px; padding:10px 12px; display:flex; align-items:center; gap:8px;">
+              <div style="width:22px; height:22px; background:#064e3b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#34d399; flex-shrink:0;">✓</div>
+              <div style="flex:1;">
+                <div style="font-size:11px; font-weight:600; color:#e2e8f0;">Süt 1L (× 240 adet)</div>
+                <div style="font-size:9px; color:#94a3b8;">SKU-4421 · 3 koli kabul edildi</div>
+              </div>
+              <div style="font-size:9px; color:#34d399; font-weight:600;">✓ Tamam</div>
+            </div>
+
+            <div style="background:#0c1a2e; border:1px solid #1e3a5f; border-radius:8px; padding:10px 12px; display:flex; align-items:center; gap:8px;">
+              <div style="width:22px; height:22px; background:#064e3b; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#34d399; flex-shrink:0;">✓</div>
+              <div style="flex:1;">
+                <div style="font-size:11px; font-weight:600; color:#e2e8f0;">Yoğurt 500g (× 120 adet)</div>
+                <div style="font-size:9px; color:#94a3b8;">SKU-2287 · B-01 rafına yerleştirildi</div>
+              </div>
+              <div style="font-size:9px; color:#34d399; font-weight:600;">✓ Tamam</div>
+            </div>
+
+            <!-- Active item being checked -->
+            <div style="background:#0c1a2e; border:2px solid #3b82f6; border-radius:8px; padding:10px 12px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <div style="width:22px; height:22px; border:2px solid #3b82f6; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; color:#93c5fd; flex-shrink:0;">→</div>
+                <div style="flex:1;">
+                  <div style="font-size:11px; font-weight:700; color:#fff;">Zeytinyağı 1L (bekl. 48)</div>
+                  <div style="font-size:9px; color:#94a3b8;">SKU-0882 · Hasarlı ambalaj kontrolü</div>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <div style="background:#0a2a4a; color:#93c5fd; font-size:11px; font-weight:700; padding:7px; border-radius:6px; text-align:center;">✓ Kabul Et</div>
+                <div style="background:#350000; color:#fca5a5; font-size:11px; font-weight:600; padding:7px; border-radius:6px; text-align:center;">✗ Ret Et</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin:8px 12px 10px; background:#3b82f6; color:#fff; font-size:11px; font-weight:700; padding:10px; border-radius:8px; text-align:center;">İrsaliyeyi Onayla & Kapat</div>
+        </div>
+
+        <!-- ======= SCREEN 6: EKSİK ÜRÜN BİLDİRİMİ (15s+) ======= -->
+        <div class="wms-screen wms-s6">
+
+          <!-- Header -->
+          <div style="background:#431a00; padding:10px 14px; display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <div style="font-size:10px; color:#fcd34d;">← Geri</div>
+            <div style="flex:1; text-align:center;">
+              <div style="font-size:12px; font-weight:700; color:#fff;">⚠️ Eksik Ürün Bildirimi</div>
+              <div style="font-size:10px; color:#fcd34d;">#D-9923 · Selin M.</div>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div style="flex:1; overflow-y:auto; padding:10px 12px; display:flex; flex-direction:column; gap:8px;">
+
+            <!-- Missing product info -->
+            <div style="background:#1c1507; border:1px solid #f59e0b; border-radius:10px; padding:12px;">
+              <div style="font-size:10px; color:#fcd34d; font-weight:600; margin-bottom:6px;">Eksik Ürün</div>
+              <div style="font-size:14px; font-weight:700; color:#fff; margin-bottom:4px;">Zeytinyağı 1L</div>
+              <div style="font-size:10px; color:#94a3b8;">SKU-0882 · Sipariş miktarı: 1 adet</div>
+              <div style="font-size:10px; color:#94a3b8; margin-top:2px;">Raf: C-01-09 → <span style="color:#ef4444; font-weight:600;">Stok: 0</span></div>
+            </div>
+
+            <!-- Reason selection -->
+            <div>
+              <div style="font-size:10px; font-weight:700; color:#fcd34d; margin-bottom:6px;">📋 Neden Seci</div>
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <div style="background:#1e293b; border:1px solid #f59e0b; border-radius:6px; padding:8px 12px; font-size:11px; color:#fcd34d; font-weight:600;">✓ Stok Tükendi</div>
+                <div style="background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px 12px; font-size:11px; color:#64748b;">Hasarlı Ürün</div>
+                <div style="background:#0f172a; border:1px solid #334155; border-radius:6px; padding:8px 12px; font-size:11px; color:#64748b;">SKT Geçmiş</div>
+              </div>
+            </div>
+
+            <!-- Alternative product -->
+            <div style="background:#0c1a2e; border:1px solid #3b82f6; border-radius:10px; padding:12px;">
+              <div style="font-size:10px; color:#93c5fd; font-weight:600; margin-bottom:6px;">🔄 Alternatif Öneri</div>
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <div style="font-size:12px; font-weight:600; color:#e2e8f0; flex:1;">Mardin Zeytinyağı 1L</div>
+                <div style="font-size:10px; color:#94a3b8;">SKU-0884</div>
+              </div>
+              <div style="font-size:10px; color:#94a3b8; margin-bottom:8px;">Stok: 24 adet · C-01-11 rafı · aynı fiyat</div>
+              <div style="display:flex; gap:6px;">
+                <div style="flex:2; background:#1e3a5f; color:#93c5fd; font-size:11px; font-weight:700; padding:7px; border-radius:6px; text-align:center;">↔ İkame Öner</div>
+                <div style="flex:1; background:#1e293b; color:#94a3b8; font-size:11px; padding:7px; border-radius:6px; text-align:center;">İptal</div>
+              </div>
+            </div>
+
+            <!-- Send button -->
+            <div style="background:#f59e0b; color:#0f172a; font-size:12px; font-weight:800; padding:11px; border-radius:8px; text-align:center;">📤 Müşteriye & Yöneticiye Bildir</div>
+
+          </div>
+        </div>
+
+        <style>
+          .wms-screen { position:absolute; top:33px; left:0; right:0; bottom:0; display:flex; flex-direction:column; overflow:hidden; }
+          .wms-s1 { animation: wmsFadeOut 0.5s ease 2.5s forwards; }
+          .wms-s2 { animation: wmsFadeIn 0.4s ease 2.5s both, wmsFadeOut 0.5s ease 5.5s forwards; }
+          .wms-s3 { animation: wmsSlideIn 0.4s ease 5.5s both, wmsFadeOut 0.5s ease 9s forwards; }
+          .wms-s4 { animation: wmsSlideRight 0.4s ease 9s both, wmsFadeOut 0.5s ease 13s forwards; }
+          .wms-s5 { animation: wmsFadeIn 0.4s ease 13s both, wmsFadeOut 0.5s ease 17s forwards; }
+          .wms-s6 { animation: wmsScaleIn 0.4s ease 17s both; }
+          @keyframes wmsFadeOut { to { opacity:0; pointer-events:none; } }
+          @keyframes wmsFadeIn { from { opacity:0; } to { opacity:1; } }
+          @keyframes wmsSlideIn { from { transform:translateY(20px); opacity:0; } to { transform:translateY(0); opacity:1; } }
+          @keyframes wmsSlideRight { from { transform:translateX(60px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+          @keyframes wmsScaleIn { from { transform:scale(0.96); opacity:0; } to { transform:scale(1); opacity:1; } }
+        </style>
+      </div>
+    `
+  },
+  'proj-getir-courier': {
+    device: 'mobile',
+    brandColor: '#5d3ebc',
+    html: `
+      <div class="sim-mobile-layout" style="padding-top:0;">
+        <div class="sim-m-map-bg">
+           <!-- Moving Vehicle -->
+           <div class="sim-m-route-line"></div>
+           <div class="sim-m-vehicle anim-move-vehicle"></div>
+           
+           <!-- Notification -->
+           <div class="sim-m-notification anim-drop-down delay-2">
+             <div class="sim-m-notif-icon" style="background:#5d3ebc;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 12l5 5L20 7"></path></svg></div>
+             <div class="sim-m-notif-text"><strong>Arrived at Destination</strong><span>Customer notified.</span></div>
+           </div>
+        </div>
+        <div class="sim-m-bottom-sheet anim-slide-up">
+           <div class="sim-m-status" style="color:#a78bfa;">Delivering #G-8842</div>
+           <div style="color:#fff; opacity:0.7; margin-bottom:20px;">Distance: 50m remaining</div>
+           <button class="sim-m-btn anim-highlight delay-3" id="sim-target-btn" style="background:#5d3ebc;">Slide to Complete</button>
+        </div>
+      </div>
+    `
+  },
+
+  // ==========================================
+  // FEEDAPP
+  // ==========================================
+  'proj-feedapp-admin': {
+    device: 'desktop',
+    brandColor: '#e94e1b',
+    html: `
+      <div class="sim-app-layout">
+        <div class="sim-sidebar">
+          <div class="sim-sidebar-logo" style="color:#e94e1b;">FeedApp Admin</div>
+          <div class="sim-sidebar-item active"><div class="sim-sidebar-item-icon"></div> Campaigns</div>
+          <div class="sim-sidebar-item"><div class="sim-sidebar-item-icon"></div> Vendors</div>
+        </div>
+        <div class="sim-main">
+          <div class="sim-header"><h2>Campaign Manager: Summer Flash</h2></div>
+          <div class="sim-content-pad">
+            <div class="sim-metrics-grid anim-fade-in">
+              <div class="sim-glass-panel" style="padding:20px;">
+                <div class="sim-metric-lbl">Total Redemptions</div>
+                <div class="sim-metric-val anim-swap-text" style="--new-text:'12,450'; color:#e94e1b;">12,400</div>
+              </div>
+              <div class="sim-glass-panel" style="padding:20px;">
+                <div class="sim-metric-lbl">Budget Used</div>
+                <div class="sim-metric-val">84%</div>
+                <!-- Progress bar -->
+                <div style="height:4px; background:rgba(255,255,255,0.1); margin-top:12px; border-radius:2px; overflow:hidden;">
+                   <div class="anim-progress-bar" style="background:#e94e1b;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="sim-glass-panel anim-slide-up delay-1" style="margin-top:20px; padding:24px;">
+              <h3 style="margin-top:0;">Campaign Status</h3>
+              <p style="color:#94a3b8; font-size:14px; margin-bottom:20px;">The algorithm has detected budget drain. Do you want to pause vendor auto-bidding?</p>
+              <button class="sim-m-btn" id="sim-target-btn" style="width:auto; padding:10px 24px; background:#e94e1b; margin:0;">Pause Auto-Bidding</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  'proj-feedapp-vendor': {
+    device: 'mobile',
+    brandColor: '#e94e1b',
+    html: `
+      <div class="sim-mobile-layout bg-dark">
+        <div class="sim-m-header" style="color:#fb923c;">Vendor Portal</div>
+        
+        <!-- Animated New Order Drops in -->
+        <div class="anim-slide-up" style="padding:20px;">
+          <div class="sim-glass-panel" style="padding:20px; border-left:4px solid #e94e1b;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+              <strong style="font-size:18px;">New Order #442</strong>
+              <span class="sim-status-badge sim-status-success" style="background:#e94e1b; color:#fff;">Just In</span>
+            </div>
+            <ul style="color:#cbd5e1; padding-left:20px; font-size:14px; margin-bottom:20px;">
+              <li>2x Spicy Burger Meal</li>
+              <li>1x Large Fries</li>
+            </ul>
+            <button class="sim-m-btn anim-highlight delay-1" id="sim-target-btn" style="background:#e94e1b; margin-top:0;">Accept & Print Ticket</button>
+          </div>
+        </div>
+        
+        <div class="sim-m-feed-list anim-fade-in delay-1" style="opacity:0.5;">
+           <div class="sim-m-feed-item" style="background:rgba(255,255,255,0.05); border:none; color:#fff;">
+             <strong>Order #441</strong><small>Preparing (3 mins ago)</small>
+           </div>
+        </div>
+      </div>
+    `
+  },
+  'proj-feedapp-eco-web': {
+    device: 'desktop',
+    brandColor: '#e94e1b',
+    html: `
+      <div class="sim-app-layout layout-top" style="background:#fff; color:#000;">
+        <div class="sim-header" style="background:#fff; border-bottom:1px solid #e2e8f0;">
+          <h2 style="color:#e94e1b; font-weight:800; font-size:24px;">FeedApp</h2>
+          <div class="sim-nav-links"><span style="color:#000;">Restaurants</span><span style="color:#000;">Groceries</span><span style="background:#e94e1b; color:#fff; padding:6px 16px; border-radius:20px; font-size:13px;">Cart (1)</span></div>
+        </div>
+        <div class="sim-content-pad" style="align-items:center;">
+          <div class="anim-slide-up" style="width:100%; max-width:800px; height:200px; background:linear-gradient(135deg, #e94e1b, #fb923c); border-radius:16px; display:flex; align-items:center; justify-content:center; color:#fff; margin-bottom:32px;">
+            <h1 style="font-size:36px; margin:0;">30% Off Selected Meals</h1>
+          </div>
+          
+          <div style="display:flex; gap:20px; width:100%; max-width:800px;">
+            <!-- Product Cards -->
+            <div class="anim-fade-in delay-1" style="flex:1; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden;">
+               <div style="height:140px; background:#f1f5f9;"></div>
+               <div style="padding:16px;">
+                 <h4 style="margin:0 0 8px;">Burger Joint</h4>
+                 <div style="color:#e94e1b; font-weight:bold;">$12.99 <span style="text-decoration:line-through; color:#94a3b8; font-size:12px;">$18.55</span></div>
+                 <button class="sim-m-btn" id="sim-target-btn" style="background:#0f172a; padding:10px; margin-top:16px;">Add to Cart</button>
+               </div>
+            </div>
+            <div class="anim-fade-in delay-2" style="flex:1; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden;">
+               <div style="height:140px; background:#f1f5f9;"></div>
+               <div style="padding:16px;">
+                 <h4 style="margin:0 0 8px;">Pizza Station</h4>
+                 <div style="color:#0f172a; font-weight:bold;">$15.00</div>
+                 <button class="sim-m-btn" style="background:#f8fafc; color:#0f172a; border:1px solid #e2e8f0; padding:10px; margin-top:16px;">Add to Cart</button>
+               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  'proj-feedapp-courier': {
+    device: 'mobile',
+    brandColor: '#e94e1b',
+    html: `
+      <div class="sim-mobile-layout" style="background:#0f172a;">
+        <div class="sim-m-d-header">
+           <div>
+             <div style="color:#fb923c; font-weight:bold; font-size:14px; letter-spacing:1px; text-transform:uppercase;">Shift Started</div>
+             <div class="sim-m-d-title" style="color:#fff;">Waiting...</div>
+           </div>
+        </div>
+        
+        <!-- Radar Ping Animation -->
+        <div style="position:relative; height:200px; display:flex; align-items:center; justify-content:center; margin:40px 0;">
+           <div class="anim-scale-in" style="width:60px; height:60px; background:#e94e1b; border-radius:50%; z-index:2; display:flex; align-items:center; justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></div>
+           <div style="position:absolute; width:150px; height:150px; border:2px solid #e94e1b; border-radius:50%; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; opacity:0;"></div>
+        </div>
+        
+        <style>@keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }</style>
+        
+        <div class="anim-slide-up delay-1" style="padding:20px;">
+           <div class="sim-glass-panel" style="padding:20px; text-align:center;">
+             <p style="color:#cbd5e1; margin-top:0;">Algorithm is searching for the best route near your location.</p>
+             <button class="sim-m-btn" id="sim-target-btn" style="background:#e94e1b; margin-bottom:0;">Go Offline</button>
+           </div>
+        </div>
+      </div>
+    `
+  },
+
+  // ==========================================
+  // FREELANCE
+  // ==========================================
+  'proj-free-expat': {
+    device: 'mobile',
+    brandColor: '#ff4b4b',
+    html: `
+      <div class="sim-mobile-layout bg-dark">
+        <div class="sim-m-d-header" style="padding-top:40px;">
+           <div>
+             <div style="color:#ff4b4b; font-size:14px;">Welcome to Germany</div>
+             <div class="sim-m-d-title">Yunus</div>
+           </div>
+           <div style="width:40px; height:40px; background:#1e293b; border-radius:50%; display:flex; align-items:center; justify-content:center;">🇩🇪</div>
+        </div>
+        
+        <div class="sim-m-grid anim-fade-in delay-1">
+          <div class="sim-m-card" style="align-items:center; text-align:center;">
+             <div class="sim-m-card-icon" style="background:rgba(255,75,75,0.2); color:#ff4b4b;">📄</div>
+             <span style="color:#fff;">Visa Guide</span>
+          </div>
+          <div class="sim-m-card" style="align-items:center; text-align:center;">
+             <div class="sim-m-card-icon" style="background:rgba(255,75,75,0.2); color:#ff4b4b;">🏠</div>
+             <span style="color:#fff;">Housing</span>
+          </div>
+        </div>
+        
+        <div style="padding:0 20px; margin-top:10px;">
+          <h3 style="font-size:16px; color:#94a3b8; margin-bottom:12px;">Community Feed</h3>
+          <div class="sim-glass-panel anim-slide-up delay-2" style="padding:16px;">
+            <div style="display:flex; gap:12px;">
+              <div style="width:40px; height:40px; border-radius:50%; background:#334155;"></div>
+              <div>
+                <strong style="color:#fff; display:block;">Tech Meetup Berlin</strong>
+                <span style="color:#94a3b8; font-size:13px;">Anyone going to the JS conf?</span>
+                <button class="sim-m-btn" id="sim-target-btn" style="background:#ff4b4b; padding:8px 16px; font-size:13px; margin-top:12px; border-radius:8px;">Join Discussion</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  'proj-free-nav': {
+    device: 'mobile',
+    brandColor: '#10b981',
+    html: `
+      <div class="sim-mobile-layout" style="padding-top:0;">
+        <div class="sim-m-map-bg">
+           <div class="sim-m-route-line" style="background:#10b981; box-shadow: 0 0 10px #10b981;"></div>
+           <div class="sim-m-vehicle anim-move-vehicle" style="border-color:#10b981;"></div>
+           
+           <!-- Turn Instructions -->
+           <div class="sim-m-notification" style="top:20px; background:rgba(15,23,42,0.9);">
+             <div class="sim-m-notif-icon" style="background:#10b981;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M9 5l7 7-7 7"></path></svg></div>
+             <div class="sim-m-notif-text"><strong style="font-size:18px;">Turn Right</strong><span>in <span class="anim-swap-text" style="--new-text:'150m';">400m</span></span></div>
+           </div>
+        </div>
+        <div class="sim-m-bottom-sheet anim-slide-up">
+           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+             <div style="text-align:left;">
+               <div style="font-size:24px; font-weight:700; color:#10b981;">18 min</div>
+               <div style="color:#fff; opacity:0.7;">14 km • ETA 18:45</div>
+             </div>
+             <button class="sim-m-btn" id="sim-target-btn" style="background:#ef4444; width:auto; border-radius:50%; width:50px; height:50px; padding:0; display:flex; align-items:center; justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+           </div>
+        </div>
+      </div>
+    `
+  },
+  'proj-free-lang': {
+    device: 'desktop',
+    brandColor: '#f59e0b',
+    html: `
+      <div class="sim-app-layout layout-top" style="background:#fff; color:#0f172a;">
+        <div class="sim-header" style="background:#fff; border-bottom:1px solid #e2e8f0;">
+          <h2 style="color:#f59e0b; font-weight:800; font-size:22px;">deutschtalk.cafe</h2>
+          <div class="sim-nav-links"><span style="color:#000;">Tutors</span><span style="color:#000;">Classes</span><span style="background:#0f172a; color:#fff; padding:6px 16px; border-radius:6px; font-size:13px;">Login</span></div>
+        </div>
+        <div class="sim-content-pad" style="align-items:center;">
+          <div class="anim-fade-in" style="width:100%; max-width:800px; text-align:center; padding:40px 0;">
+            <h1 style="font-size:48px; margin:0 0 16px;">Master German Faster</h1>
+            <p style="font-size:18px; color:#64748b; max-width:500px; margin:0 auto 32px;">Practice 1-on-1 with native certified tutors.</p>
+            <button class="sim-m-btn" id="sim-target-btn" style="background:#f59e0b; color:#fff; width:200px; margin:0 auto;">Book Trial Class</button>
+          </div>
+          
+          <div class="anim-slide-up delay-1" style="width:100%; max-width:800px; padding-top:20px;">
+             <h3 style="margin-bottom:16px;">Available Tutors</h3>
+             <div style="display:flex; gap:16px;">
+               <div style="flex:1; border:1px solid #e2e8f0; border-radius:12px; padding:16px; display:flex; align-items:center; gap:16px;">
+                 <div style="width:60px; height:60px; background:#f1f5f9; border-radius:50%;"></div>
+                 <div>
+                   <strong style="display:block; font-size:16px;">Julia S.</strong>
+                   <span style="color:#64748b; font-size:13px;">Native • A1-C1</span>
+                 </div>
+               </div>
+               <div style="flex:1; border:1px solid #e2e8f0; border-radius:12px; padding:16px; display:flex; align-items:center; gap:16px;">
+                 <div style="width:60px; height:60px; background:#f1f5f9; border-radius:50%;"></div>
+                 <div>
+                   <strong style="display:block; font-size:16px;">Max M.</strong>
+                   <span style="color:#64748b; font-size:13px;">Native • B2-C1</span>
+                 </div>
+               </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  'proj-free-logistics': {
+    device: 'desktop',
+    brandColor: '#3b82f6',
+    html: `
+      <div class="sim-app-layout">
+        <div class="sim-sidebar">
+          <div class="sim-sidebar-logo" style="color:#3b82f6;">LogiFlow B2B</div>
+          <div class="sim-sidebar-item"><div class="sim-sidebar-item-icon"></div> Dashboard</div>
+          <div class="sim-sidebar-item active"><div class="sim-sidebar-item-icon"></div> Live Tracking</div>
+          <div class="sim-sidebar-item"><div class="sim-sidebar-item-icon"></div> Fleet</div>
+        </div>
+        <div class="sim-main">
+          <div class="sim-header"><h2>Live Fleet Tracking</h2></div>
+          <div class="sim-content-pad">
+            <div class="sim-glass-panel anim-fade-in" style="height:400px; background:#1e293b; position:relative; overflow:hidden; border-radius:16px;">
+              <div style="position:absolute; width:100%; height:100%; background:linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px); background-size:30px 30px;"></div>
+              
+              <!-- Map routes and dots -->
+              <div style="position:absolute; top:40%; left:20%; width:30%; height:2px; background:rgba(59,130,246,0.5); transform:rotate(15deg);"></div>
+              <div class="anim-move-vehicle" style="position:absolute; width:16px; height:16px; background:#3b82f6; border-radius:50%; box-shadow: 0 0 10px #3b82f6;"></div>
+              
+              <!-- Info Card -->
+              <div class="sim-glass-panel anim-drop-down delay-2" style="position:absolute; top:20px; left:20px; width:250px; padding:20px;">
+                <h3 style="margin:0 0 10px; font-size:16px;">Truck #TX-82</h3>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px;">
+                  <span style="color:#94a3b8;">Driver:</span><span style="color:#fff;">Hasan K.</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:13px;">
+                  <span style="color:#94a3b8;">Status:</span><span style="color:#34d399;">On Route</span>
+                </div>
+                <button class="sim-m-btn" id="sim-target-btn" style="background:#3b82f6; padding:8px; margin:0;">Contact Driver</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  }
+};
+
+let simTimeoutId = null;
+
+function openSimulation(simId) {
+  const data = simData[simId];
+  if (!data) return;
+
+  const modal = document.getElementById('sim-modal');
+  const container = document.getElementById('sim-container');
+  if (!modal || !container) return;
+
+  // Clear previous state and timers
+  container.innerHTML = '';
+  if (simTimeoutId) clearTimeout(simTimeoutId);
+
+  // Build Device Frame
+  const frame = document.createElement('div');
+  frame.style.setProperty('--brand', data.brandColor);
+  frame.style.setProperty('--brand-rgb', hexToRgb(data.brandColor));
+
+  // Device Hardware specifics
+  if (data.device === 'mobile') {
+    frame.className = 'sim-mobile';
+    frame.innerHTML = '<div class="sim-notch"></div><div class="sim-screen" id="sim-screen"></div><div class="sim-home-btn"></div>';
+  } else {
+    frame.className = 'sim-desktop';
+    frame.innerHTML = '<div class="sim-browser-bar"><span class="mac-btn close"></span><span class="mac-btn min"></span><span class="mac-btn max"></span><div class="sim-url">app.product.com</div></div><div class="sim-screen" id="sim-screen"></div>';
+  }
+
+  container.appendChild(frame);
+
+  // Render HTML inside screen
+  const screen = document.getElementById('sim-screen');
+  screen.innerHTML = data.html;
+
+  // Apply Automated Process Animation
+  applyAutomatedProcess(data.device, frame);
+
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSimulation() {
+  const modal = document.getElementById('sim-modal');
+  if (modal) modal.classList.remove('active');
+  document.body.style.overflow = '';
+
+  // Clear HTML after transition finishes to restart animations next time
+  setTimeout(() => {
+    const container = document.getElementById('sim-container');
+    if (container) container.innerHTML = '';
+    if (simTimeoutId) clearTimeout(simTimeoutId);
+  }, 300);
+}
+
+// Global window listener mapped in script.js (or globally)
+function setupModalListener() {
+  window.addEventListener('click', (e) => {
+    const modal = document.getElementById('sim-modal');
+    const closeBtn = document.querySelector('.sim-close-btn');
+
+    // Close if clicking the backdrop or the close button
+    if (e.target === modal || (closeBtn && closeBtn.contains(e.target))) {
+      closeSimulation();
+    }
+  });
+}
+setupModalListener(); // Auto-setup
+
+// The Engine: Mocks a user interacting with the UI
+function applyAutomatedProcess(device, frame) {
+  const targetBtn = frame.querySelector('#sim-target-btn');
+
+  if (device === 'desktop') {
+    const cursor = document.createElement('div');
+    cursor.className = 'sim-cursor anim-click-sequence';
+    frame.appendChild(cursor);
+
+    // Mock button click effect at halfway point of cursor animation (~2s)
+    if (targetBtn) {
+      simTimeoutId = setTimeout(() => {
+        targetBtn.style.opacity = '0.7';
+        setTimeout(() => targetBtn.style.opacity = '1', 200);
+      }, 2000);
+    }
+  } else {
+    const tap = document.createElement('div');
+    tap.className = 'sim-tap anim-tap-sequence';
+
+    // Position tap roughly where the bottom action button is in mobile
+    tap.style.bottom = '40px';
+    tap.style.left = '50%';
+    tap.style.marginLeft = '-20px';
+    frame.appendChild(tap);
+
+    if (targetBtn) {
+      simTimeoutId = setTimeout(() => {
+        targetBtn.style.opacity = '0.7';
+        setTimeout(() => targetBtn.style.opacity = '1', 200);
+      }, 2240); // 56% of 4s
+    }
+  }
+}
+
+// Helper to pass CSS vars
+function hexToRgb(hex) {
+  let result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result ?
+    parseInt(result[1], 16) + ', ' + parseInt(result[2], 16) + ', ' + parseInt(result[3], 16) : null;
+}

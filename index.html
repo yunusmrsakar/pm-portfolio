@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yunus Emre Sakar — Product Manager</title>
+  <meta name="description"
+    content="Yunus Emre Sakar — Senior Product Manager. Quick commerce, fintech, SaaS ve mobil uygulama alanlarında 5+ yıllık deneyim. Getir, Yapı Kredi gibi sektör liderlerinde çalıştı." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="sim-styles.css" />
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">YES<span class="logo-dot">.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link" id="nav-about">About</a></li>
+        <li><a href="#experience" class="nav-link" id="nav-experience">Experience</a></li>
+        <li><a href="#projects" class="nav-link" id="nav-projects">Projects</a></li>
+        <li><a href="#skills" class="nav-link" id="nav-skills">Skills</a></li>
+        <li><a href="#contact" class="nav-link nav-cta" id="nav-contact">Contact</a></li>
+      </ul>
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="en" title="English">EN</button>
+        <button class="lang-btn" data-lang="tr" title="Türkçe">TR</button>
+        <button class="lang-btn" data-lang="de" title="Deutsch">DE</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-lang-switcher">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="tr">TR</button>
+      <button class="lang-btn" data-lang="de">DE</button>
+    </div>
+    <ul>
+      <li><a href="#about" class="mobile-link" id="mob-about">About</a></li>
+      <li><a href="#experience" class="mobile-link" id="mob-experience">Experience</a></li>
+      <li><a href="#projects" class="mobile-link" id="mob-projects">Projects</a></li>
+      <li><a href="#skills" class="mobile-link" id="mob-skills">Skills</a></li>
+      <li><a href="#contact" class="mobile-link" id="mob-contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        <span id="hero-badge-text">Open to new opportunities</span>
+      </div>
+      <h1 class="hero-title reveal">
+        <span id="hero-greeting">Hi, I'm</span>
+        <span class="hero-name">Yunus Emre<br />Sakar</span>
+      </h1>
+      <p class="hero-subtitle reveal">
+        <span class="typed-text" id="typedText"></span><span class="cursor">|</span>
+      </p>
+      <p class="hero-description reveal" id="hero-desc">
+        With 5+ years of experience across banking, e-commerce, quick commerce, SaaS and mobile apps,
+        I build user-centric products. I combine data, empathy and strategy to create measurable business value.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#projects" class="btn btn-primary" id="btn-projects">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path
+              d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+            </path>
+          </svg>
+          <span>View Projects</span>
+        </a>
+        <a href="#contact" class="btn btn-secondary" id="btn-contact">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,12 2,6"></polyline>
+          </svg>
+          <span>Get in Touch</span>
+        </a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <span class="stat-number" data-target="5">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-label" id="stat-years">Years Experience</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="10">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-label" id="stat-projects">Projects Completed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="4">0</span>
+          <span class="stat-plus"></span>
+          <span class="stat-label" id="stat-sectors">Sectors</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span id="hero-scroll">Scroll down</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Hakkımda</span>
+        <h2 class="section-title">Ürünü insanla buluşturan köprü</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Bankacılık sektöründe <strong>Stratejik Planlama Uzmanı</strong> olarak başladığım kariyerimde,
+            veriye dayalı karar alma ve kurumsal strateji geliştirme konularında sağlam bir temel oluşturdum.
+          </p>
+          <p>
+            Bu deneyimi e-ticaret, quick commerce, SaaS ve mobil uygulama alanlarında product management
+            ile birleştirerek; kullanıcı ihtiyaçlarını iş hedefleriyle hizalayan, ölçülebilir sonuçlar
+            yaratan ürünler çıkardım.
+          </p>
+          <p>
+            Temel felsefem: <em>"İyi bir ürün, doğru problemi çözer — kullanıcının istediği değil,
+              ihtiyacı olan şeyi."</em>
+          </p>
+          <div class="about-values">
+            <div class="value-item">
+              <div class="value-icon">📊</div>
+              <div>
+                <strong>Veri Odaklı</strong>
+                <span>Her kararın arkasında metrik ve analiz</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🎯</div>
+              <div>
+                <strong>Kullanıcı Merkezli</strong>
+                <span>Empati haritaları, user interviews, usability tests</span>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🚀</div>
+              <div>
+                <strong>Hız & Kalite</strong>
+                <span>Agile/Scrum ile iteratif ve sürekli iyileşme</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="profile-card">
+            <div class="profile-avatar">
+              <div class="avatar-initials">YES</div>
+              <div class="avatar-ring"></div>
+            </div>
+            <h3>Yunus Emre Sakar</h3>
+            <p class="profile-title">Senior Product Manager</p>
+            <div class="profile-tags">
+              <span class="tag">Bankacılık</span>
+              <span class="tag">E-ticaret</span>
+              <span class="tag">Quick Commerce</span>
+              <span class="tag">SaaS</span>
+              <span class="tag">Mobil</span>
+            </div>
+            <div class="profile-links">
+              <a href="https://linkedin.com/in/yunusemresakar" target="_blank" rel="noopener noreferrer"
+                class="profile-link" id="linkedin-about">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                LinkedIn
+              </a>
+              <a href="mailto:skrynsmr@gmail.com" class="profile-link" id="email-about">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,12 2,6"></polyline>
+                </svg>
+                E-posta
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="experience section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Deneyim</span>
+        <h2 class="section-title">Kariyer Yolculuğum</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal" id="exp-consultant">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Product Management Consultant</h3>
+                <p class="timeline-company">Bağımsız Danışman — Remote</p>
+              </div>
+              <span class="timeline-period">05/2024 — Günümüz</span>
+            </div>
+            <p class="timeline-desc">
+              Farklı sektörlerden müşterilere end-to-end ürün danışmanlığı sunuyorum; dijital dönüşümü iş hedefleriyle
+              hizalayan stratejik ortak olarak görev yapıyorum. Bir expat yaşam uygulaması, bir navigasyon uygulaması
+              ve bir e-ticaret lojistik platformu olmak üzere üç ürünü sıfırdan hayata geçirdim.
+            </p>
+            <ul class="timeline-achievements">
+              <li>Expat uygulaması: yurt dışında yaşayan Türkler için günlük hayatı kolaylaştıran mobil uygulama —
+                discovery'den lansmana kadar tüm süreç</li>
+              <li>Navigasyon uygulaması: özgün rotasyon algoritması ve harita entegrasyonu içeren mobil navigasyon ürünü
+              </li>
+              <li>E-ticaret lojistik platformu: tedarik zinciri optimizasyonuna odaklanan, müşteri ağrı noktalarını
+                veriyle çözen özel lojistik uygulaması</li>
+              <li>Producman Podcast'i kurarak ürün kültürü ve market trendlerini Türkçe konuşan PM topluluğuyla
+                paylaşıyorum</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>0-to-1</span><span>Mobile</span><span>Lojistik</span><span>Danışmanlık</span><span>Podcast</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" id="exp-feedapp">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Senior Product Manager</h3>
+                <p class="timeline-company">Series A ($25M) Quick Commerce Scale-up — San Francisco / Remote</p>
+              </div>
+              <span class="timeline-period">09/2021 — 05/2024</span>
+            </div>
+            <p class="timeline-desc">
+              $25M Series A almış, San Francisco merkezli bir quick commerce scale-up'ında sıfırdan ürün yönetim
+              altyapısını kurdum. Discovery, delivery ve roadmap süreçlerini tanımlayarak şirketin ölçeklenme
+              kapasitesini oluşturdum.
+            </p>
+            <ul class="timeline-achievements">
+              <li>Web platformu stratejisini liderlik ederek satışlarda <strong>%35 artış</strong> ve SEO ile
+                keşfedilirlikte <strong>%50 iyileşme</strong> sağladım</li>
+              <li>B2B vendor portalı sıfırdan tasarlayıp hayata geçirdim: satıcılar ürün kataloğunu yönetebiliyor,
+                performans takibi yapabiliyor, kazançlarını ve anlık stok durumunu görebiliyordu</li>
+              <li>Özel ERP sistemi implementasyonunu end-to-end yönettim: gereksinim analizi, süreç modelleme, tasarım
+                ekibi koordinasyonu, geliştirici briefingi, test ve release — teslimat hızında <strong>%30
+                  artış</strong></li>
+              <li>Dış satıcıları platforma entegre eden B2B SaaS vendor app'ini lansmanladım, şirketin pazar erişimini
+                genişletti</li>
+            </ul>
+            <div class="timeline-tags">
+              <span>B2B SaaS</span><span>E-commerce</span><span>ERP</span><span>SEO</span><span>Vendor
+                Portal</span><span>Roadmap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" id="exp-getir">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Product Manager</h3>
+                <p class="timeline-company">Türkiye'nin Öncü Quick Commerce Unicorn'u (Decacorn) — İstanbul</p>
+              </div>
+              <span class="timeline-period">09/2020 — 09/2021</span>
+            </div>
+            <p class="timeline-desc">
+              Günlük 1,2 milyon siparişi işleyen yüksek hacimli operasyonda Warehouse Management System'in
+              (WMS) neredeyse tüm özelliklerinden sorumlu product manager olarak görev yaptım. Ürün katkılarımın
+              etkisi nedeniyle ekipteki ilk terfi alan kişi oldum.
+            </p>
+            <ul class="timeline-achievements">
+              <li>WMS'in tüm temel modüllerini geliştirdim: stok yönetimi, depo içi süreçler ve sipariş hazırlama
+                akışları — <strong>günlük 1,2M sipariş</strong> kararlılığını destekledi</li>
+              <li>Kurye Uygulaması v2'yi hayata geçirdim; "missing item" senaryosunda kuryenin süreç tamamlanana kadar
+                bloklandığı sorunu, kurye atama mekanizması yeniden tasarlanarak çözüldü — çözüm süresi <strong>%60
+                  kısaldı</strong>, saha şikayetleri <strong>%50 azaldı</strong></li>
+              <li>Yüksek etki katkıları nedeniyle ürün ekibinde <strong>ilk terfi alan kişi</strong> olarak tanındım
+              </li>
+            </ul>
+            <div class="timeline-tags">
+              <span>WMS</span><span>Quick Commerce</span><span>Courier
+                App</span><span>Scale</span><span>Operasyon</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal" id="exp-bank">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Kıdemli Stratejik Planlama Uzmanı</h3>
+                <p class="timeline-company">Türkiye'nin Büyük Bankalarından Birinin Fintech Birimi — İstanbul</p>
+              </div>
+              <span class="timeline-period">08/2018 — 09/2020</span>
+            </div>
+            <p class="timeline-desc">
+              Ödeme sistemleri, ATM stratejisi ve şube operasyonlarını kapsayan kritik finansal ürünlerin
+              stratejik planlamasını yürüttüm. Rakip analizinden strateji belirlemeye, operasyonel
+              dönüşümden müşteri kazanımına kadar geniş bir etki alanında çalıştım.
+            </p>
+            <ul class="timeline-achievements">
+              <li>Rakiplerin ATM ortaklığına yöneldiği dönemde olası pazar kaybını hesaplayarak karşı strateji
+                geliştirdim: hangi noktaya hangi ATM konuşlanacak ve hangi kurumlarla iş birliği yapılacak sorularını
+                veriye dayalı yanıtladım</li>
+              <li>Payroll ekibiyle birlikte, şirket büyüklüğüne ve beklenen getiriye göre <strong>otomatik teklif üreten
+                  algoritma</strong> tasarladım — bu sistem müşteri kazanımında <strong>%25 artış</strong> sağladı</li>
+              <li>Dijitalleşme inisiyatifleriyle operasyonel süreçleri hızlandırdım, verimlilik <strong>%25
+                  iyileşti</strong>; ATM veri analiziyle operasyonel etkinlik <strong>%10 arttı</strong></li>
+            </ul>
+            <div class="timeline-tags">
+              <span>Fintech</span><span>ATM Stratejisi</span><span>Ödeme Sistemleri</span><span>Payroll
+                Algoritması</span><span>Veri Analizi</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Projeler</span>
+        <h2 class="section-title">Öne Çıkan Çalışmalar</h2>
+        <p class="section-subtitle">Her proje bir problem, bir süreç ve ölçülebilir bir sonuçtu.</p>
+      </div>
+
+      <div class="projects-filter reveal">
+        <button class="filter-btn active" data-filter="all" id="filter-all">Tümü</button>
+        <button class="filter-btn" data-filter="saas" id="filter-saas">SaaS</button>
+        <button class="filter-btn" data-filter="ecommerce" id="filter-ecommerce">E-ticaret</button>
+        <button class="filter-btn" data-filter="mobile" id="filter-mobile">Mobil</button>
+        <button class="filter-btn" data-filter="banking" id="filter-banking">Bankacılık</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <div class="project-card reveal" data-category="banking" id="proj-yk-data">
+          <div class="project-label" data-i18n="proj-yk-data_label">Category Label</div>
+          <div class="project-icon">📊</div>
+          <h3 class="project-title" data-i18n="proj-yk-data_title">Data analiz</h3>
+          <p class="project-desc" data-i18n="proj-yk-data_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-yk-data_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-yk-data_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-yk-data_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-yk-data_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Data</span>
+            <span>Banking</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-yk-data" onclick="openSimulation('proj-yk-data')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="banking" id="proj-yk-atm">
+          <div class="project-label" data-i18n="proj-yk-atm_label">Category Label</div>
+          <div class="project-icon">🏧</div>
+          <h3 class="project-title" data-i18n="proj-yk-atm_title">ATM Stratejisi Algoritması</h3>
+          <p class="project-desc" data-i18n="proj-yk-atm_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-yk-atm_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-yk-atm_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-yk-atm_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-yk-atm_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Algorithm</span>
+            <span>Banking</span>
+            <span>Strategy</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-yk-atm" onclick="openSimulation('proj-yk-atm')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="banking" id="proj-yk-payroll">
+          <div class="project-label" data-i18n="proj-yk-payroll_label">Category Label</div>
+          <div class="project-icon">🤖</div>
+          <h3 class="project-title" data-i18n="proj-yk-payroll_title">Payroll Algoritması</h3>
+          <p class="project-desc" data-i18n="proj-yk-payroll_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-yk-payroll_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-yk-payroll_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-yk-payroll_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-yk-payroll_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Fintech</span>
+            <span>Algorithm</span>
+            <span>B2B</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-yk-payroll"
+            onclick="openSimulation('proj-yk-payroll')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="saas" id="proj-getir-warehouse-web">
+          <div class="project-label" data-i18n="proj-getir-warehouse-web_label">Category Label</div>
+          <div class="project-icon">🏪</div>
+          <h3 class="project-title" data-i18n="proj-getir-warehouse-web_title">Warehouse panel website</h3>
+          <p class="project-desc" data-i18n="proj-getir-warehouse-web_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-getir-warehouse-web_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-getir-warehouse-web_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-getir-warehouse-web_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-getir-warehouse-web_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>WMS</span>
+            <span>SaaS</span>
+            <span>Dashboard</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-getir-warehouse-web"
+            onclick="openSimulation('proj-getir-warehouse-web')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="mobile" id="proj-getir-warehouse-mobile">
+          <div class="project-label" data-i18n="proj-getir-warehouse-mobile_label">Category Label</div>
+          <div class="project-icon">📱</div>
+          <h3 class="project-title" data-i18n="proj-getir-warehouse-mobile_title">Warehouse terminal mobile app</h3>
+          <p class="project-desc" data-i18n="proj-getir-warehouse-mobile_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-getir-warehouse-mobile_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-getir-warehouse-mobile_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-getir-warehouse-mobile_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-getir-warehouse-mobile_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>WMS</span>
+            <span>Mobile</span>
+            <span>Scanner</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-getir-warehouse-mobile"
+            onclick="openSimulation('proj-getir-warehouse-mobile')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="mobile" id="proj-getir-courier">
+          <div class="project-label" data-i18n="proj-getir-courier_label">Category Label</div>
+          <div class="project-icon">🛵</div>
+          <h3 class="project-title" data-i18n="proj-getir-courier_title">Courier app and assigning algorithm</h3>
+          <p class="project-desc" data-i18n="proj-getir-courier_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-getir-courier_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-getir-courier_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-getir-courier_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-getir-courier_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Mobile</span>
+            <span>Algorithm</span>
+            <span>Logistics</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-getir-courier"
+            onclick="openSimulation('proj-getir-courier')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="saas" id="proj-feedapp-admin">
+          <div class="project-label" data-i18n="proj-feedapp-admin_label">Category Label</div>
+          <div class="project-icon">💻</div>
+          <h3 class="project-title" data-i18n="proj-feedapp-admin_title">Admin Panel (Inventory, Campaign, Order)</h3>
+          <p class="project-desc" data-i18n="proj-feedapp-admin_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-feedapp-admin_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-feedapp-admin_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-feedapp-admin_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-feedapp-admin_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Admin Panel</span>
+            <span>SaaS</span>
+            <span>E-commerce</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-feedapp-admin"
+            onclick="openSimulation('proj-feedapp-admin')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="mobile" id="proj-feedapp-vendor">
+          <div class="project-label" data-i18n="proj-feedapp-vendor_label">Category Label</div>
+          <div class="project-icon">🏬</div>
+          <h3 class="project-title" data-i18n="proj-feedapp-vendor_title">Vendor App</h3>
+          <p class="project-desc" data-i18n="proj-feedapp-vendor_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-feedapp-vendor_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-feedapp-vendor_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-feedapp-vendor_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-feedapp-vendor_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Mobile</span>
+            <span>B2B</span>
+            <span>Platform</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-feedapp-vendor"
+            onclick="openSimulation('proj-feedapp-vendor')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="ecommerce" id="proj-feedapp-eco-web">
+          <div class="project-label" data-i18n="proj-feedapp-eco-web_label">Category Label</div>
+          <div class="project-icon">🛒</div>
+          <h3 class="project-title" data-i18n="proj-feedapp-eco-web_title">E-commerce Website</h3>
+          <p class="project-desc" data-i18n="proj-feedapp-eco-web_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-feedapp-eco-web_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-feedapp-eco-web_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-feedapp-eco-web_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-feedapp-eco-web_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Web</span>
+            <span>B2C</span>
+            <span>Growth</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-feedapp-eco-web"
+            onclick="openSimulation('proj-feedapp-eco-web')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="mobile" id="proj-feedapp-courier">
+          <div class="project-label" data-i18n="proj-feedapp-courier_label">Category Label</div>
+          <div class="project-icon">📦</div>
+          <h3 class="project-title" data-i18n="proj-feedapp-courier_title">Courier App</h3>
+          <p class="project-desc" data-i18n="proj-feedapp-courier_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-feedapp-courier_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-feedapp-courier_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-feedapp-courier_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-feedapp-courier_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Mobile</span>
+            <span>Delivery</span>
+            <span>Logistics</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-feedapp-courier"
+            onclick="openSimulation('proj-feedapp-courier')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="mobile" id="proj-free-expat">
+          <div class="project-label" data-i18n="proj-free-expat_label">Category Label</div>
+          <div class="project-icon">✈️</div>
+          <h3 class="project-title" data-i18n="proj-free-expat_title">Expat App</h3>
+          <p class="project-desc" data-i18n="proj-free-expat_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-free-expat_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-free-expat_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-free-expat_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-free-expat_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Mobile</span>
+            <span>B2C</span>
+            <span>Community</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-free-expat"
+            onclick="openSimulation('proj-free-expat')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="mobile" id="proj-free-nav">
+          <div class="project-label" data-i18n="proj-free-nav_label">Category Label</div>
+          <div class="project-icon">🧭</div>
+          <h3 class="project-title" data-i18n="proj-free-nav_title">Navigation App</h3>
+          <p class="project-desc" data-i18n="proj-free-nav_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-free-nav_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-free-nav_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-free-nav_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-free-nav_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Mobile</span>
+            <span>Maps</span>
+            <span>Algorithm</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-free-nav" onclick="openSimulation('proj-free-nav')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="ecommerce" id="proj-free-lang">
+          <div class="project-label" data-i18n="proj-free-lang_label">Category Label</div>
+          <div class="project-icon">🗣️</div>
+          <h3 class="project-title" data-i18n="proj-free-lang_title">deutschtalk.cafe</h3>
+          <p class="project-desc" data-i18n="proj-free-lang_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-free-lang_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-free-lang_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-free-lang_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-free-lang_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>Platform</span>
+            <span>EdTech</span>
+            <span>B2C</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-free-lang"
+            onclick="openSimulation('proj-free-lang')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+        <div class="project-card reveal" data-category="saas" id="proj-free-logistics">
+          <div class="project-label" data-i18n="proj-free-logistics_label">Category Label</div>
+          <div class="project-icon">🚛</div>
+          <h3 class="project-title" data-i18n="proj-free-logistics_title">Logistics Product</h3>
+          <p class="project-desc" data-i18n="proj-free-logistics_desc">Description goes here.</p>
+          <div class="project-impact">
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-free-logistics_imp1_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-free-logistics_imp1_l">Impact Label</span>
+            </div>
+            <div class="impact-item">
+              <span class="impact-value" data-i18n="proj-free-logistics_imp2_v">+Value</span>
+              <span class="impact-label" data-i18n="proj-free-logistics_imp2_l">Impact Label</span>
+            </div>
+          </div>
+          <div class="project-tags">
+            <span>SaaS</span>
+            <span>Logistics</span>
+            <span>B2B</span>
+          </div>
+          <button class="btn btn-primary sim-btn" data-sim-id="proj-free-logistics"
+            onclick="openSimulation('proj-free-logistics')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M5 3l14 9-14 9V3z"></path>
+            </svg>
+            <span data-i18n="view_simulation">Simülasyonu Gör</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills-section section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Beceriler</span>
+        <h2 class="section-title">Araç Çantam</h2>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-category reveal" id="skill-pm">
+          <div class="skill-cat-icon">🧭</div>
+          <h3>Product Management</h3>
+          <div class="skill-list">
+            <div class="skill-item"><span class="skill-name">Roadmap Stratejisi</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="95"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Kullanıcı Araştırması</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="90"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">PRD / User Story Yazımı</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="95"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Önceliklendirme (RICE, MoSCoW)</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="90"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">OKR & KPI Yönetimi</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="85"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal" id="skill-process">
+          <div class="skill-cat-icon">⚙️</div>
+          <h3>Süreç & Metodoloji</h3>
+          <div class="skill-list">
+            <div class="skill-item"><span class="skill-name">Agile / Scrum</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="95"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Design Thinking</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="85"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">A/B Testing</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="88"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Jobs-to-be-Done</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="82"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Go-to-Market Stratejisi</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="80"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal" id="skill-tools">
+          <div class="skill-cat-icon">🛠️</div>
+          <h3>Araçlar</h3>
+          <div class="tools-grid">
+            <div class="tool-badge" id="tool-jira">Jira</div>
+            <div class="tool-badge" id="tool-figma">Figma</div>
+            <div class="tool-badge" id="tool-notion">Notion</div>
+            <div class="tool-badge" id="tool-mixpanel">Mixpanel</div>
+            <div class="tool-badge" id="tool-amplitude">Amplitude</div>
+            <div class="tool-badge" id="tool-ga">Google Analytics</div>
+            <div class="tool-badge" id="tool-sql">SQL</div>
+            <div class="tool-badge" id="tool-tableau">Tableau</div>
+            <div class="tool-badge" id="tool-miro">Miro</div>
+            <div class="tool-badge" id="tool-confluence">Confluence</div>
+            <div class="tool-badge" id="tool-hotjar">Hotjar</div>
+            <div class="tool-badge" id="tool-excel">Excel / Sheets</div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal" id="skill-soft">
+          <div class="skill-cat-icon">💡</div>
+          <h3>Liderlik & İletişim</h3>
+          <div class="skill-list">
+            <div class="skill-item"><span class="skill-name">Stakeholder Yönetimi</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="92"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Cross-functional Liderlik</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="90"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Sunum & Hikâye Anlatımı</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="88"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Müzakere & İkna</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="85"></div>
+              </div>
+            </div>
+            <div class="skill-item"><span class="skill-name">Mentorluk</span>
+              <div class="skill-bar">
+                <div class="skill-fill" data-width="80"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">İletişim</span>
+        <h2 class="section-title">Birlikte çalışalım</h2>
+        <p class="section-subtitle">Yeni fırsatlara ve ilginç konuşmalara açığım. Mesaj göndermekten çekinme.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <a href="https://linkedin.com/in/yunusemresakar" target="_blank" rel="noopener noreferrer"
+            class="contact-card" id="contact-linkedin">
+            <div class="contact-card-icon linkedin-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </div>
+            <div class="contact-card-content">
+              <h4>LinkedIn</h4>
+              <p>linkedin.com/in/yunusemresakar</p>
+              <span class="contact-cta">Profili Ziyaret Et →</span>
+            </div>
+          </a>
+          <a href="mailto:skrynsmr@gmail.com" class="contact-card" id="contact-email">
+            <div class="contact-card-icon email-icon">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,12 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="contact-card-content">
+              <h4>E-posta</h4>
+              <p>skrynsmr@gmail.com</p>
+              <span class="contact-cta">E-posta Gönder →</span>
+            </div>
+          </a>
+        </div>
+        <div class="contact-message reveal">
+          <div class="availability-card">
+            <div class="avail-dot"></div>
+            <h3>Şu an yeni fırsatlara açığım</h3>
+            <p>Özellikle ilgilendiğim alanlar:</p>
+            <ul>
+              <li>🚀 Erken ve büyüme aşasındaki product rolleri</li>
+              <li>🌍 Küresel bir etkisi olan B2B veya B2C ürünler</li>
+              <li>✈️ Remote veya hibrit çalışma imkânı</li>
+              <li>🤝 Güçlü ürün kültürüne sahip takımlar</li>
+            </ul>
+            <a href="mailto:skrynsmr@gmail.com" class="btn btn-primary btn-full" id="contact-btn">
+              Mesaj Gönder
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <p class="footer-name">Yunus Emre Sakar</p>
+        <p class="footer-copy">© 2026 — Tüm hakları saklıdır.</p>
+        <p class="footer-note">Bu portfolyo, genel metodoloji, kazanılan beceriler ve anonim tutulmuş iş sonuçlarını
+          yansıtmaktadır. Şirket isimleri ve gizli ticari veriler bilinçli olarak paylaşılmamıştır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Simulation Modal -->
+  <div id="sim-modal" class="sim-modal">
+    <div class="sim-modal-content">
+      <button class="sim-close-btn" onclick="closeSimulation()">×</button>
+      <div id="sim-container" class="sim-container"></div>
+    </div>
+  </div>
+
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+  <script src="simulations.js"></script>
+</body>
+
+</html>
