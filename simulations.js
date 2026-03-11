@@ -1,5 +1,569 @@
 // simulations.js - The Animated High-Fidelity Process Engine
 
+// ==========================================
+// SIMULATION TRANSLATIONS (simT)
+// ==========================================
+const simT = {
+  en: {
+    // ATM Strategy
+    atm_scan_title: 'Istanbul — Q3 2019 Scan',
+    atm_our_atms: 'Our ATMs',
+    atm_shared_zone: 'Shared Zone',
+    atm_high_overlap: '⚠ HIGH OVERLAP ZONE',
+    atm_district: 'Bağcılar — Center',
+    atm_3banks: '3 banks · 500m radius',
+    atm_opportunity: '💡 Shared ATM opportunity detected',
+    atm_our_label: 'Our ATMs',
+    atm_rival_label: 'Rival ATM (overlap)',
+    atm_zone_label: 'High-density shared zone',
+    atm_table_title: 'Partnership Opportunity — Cost/Benefit Analysis',
+    atm_col_zone: 'Zone', atm_col_bank: 'Candidate Bank', atm_col_overlap: 'Overlap', atm_col_maint: 'Maint. Cost', atm_col_save: 'Potential Saving', atm_col_rec: 'Recommendation',
+    atm_row1: ['Bağcılar', 'Bank X', '92%', '₺18,400/y', '₺9,200', '✅ Partnership'],
+    atm_row2: ['Kadıköy', 'Bank Y', '78%', '₺22,100/y', '₺8,800', '✅ Partnership'],
+    atm_row3: ['Şişli', 'Bank Z', '61%', '₺15,600/y', '₺4,200', '⚠️ Evaluate'],
+    atm_strategy_title: 'Strategy Recommendation — Shared ATM Agreements',
+    atm_exec_summary: 'Executive Summary',
+    atm_exec_text: 'Through Q3 geographic analysis of 4,250 ATMs in Istanbul, 38 high-overlap zones were identified where three or more banks operate ATMs within 500m radius. It is recommended to establish ATM-sharing agreements with Bank X and Bank Y through pilot partnership programs.',
+    atm_impacts: ['Total annual maintenance saving', 'Reduction in ATM operation cost', 'Coverage increase with fewer ATMs'],
+    atm_impact_vals: ['₺18M+', '-22%', '+15%'],
+    atm_next_label: 'Next Steps',
+    atm_next_items: ['Initiate pilot agreement with Bank X (Bağcılar)', 'Negotiate agreement terms with Bank Y (Kadıköy)', 'Technical integration study: shared card reader protocol', 'Q4 rollout plan: 12 pilot ATM locations'],
+
+    // Payroll Algo
+    payroll_engine_label: 'PAYROLL PROMO ALGO',
+    payroll_engine_sub: 'Corporate Payroll Proposal Engine — v2.4',
+    payroll_step1_title: 'Step 1 / 3 — Company Profile Input',
+    payroll_company_label: 'Company Name',
+    payroll_company_val: 'Arçelik A.Ş.',
+    payroll_sector_label: 'Sector',
+    payroll_sector_val: 'Manufacturing',
+    payroll_emp_label: 'Employee Count',
+    payroll_emp_val: '2,850 employees',
+    payroll_salary_label: 'Average Salary',
+    payroll_salary_val: '₺42,000 / month',
+    payroll_bank_label: 'Current Payroll Bank',
+    payroll_bank_val: 'Bank X (competitor)',
+    payroll_deposit_label: 'Deposit Turnover',
+    payroll_deposit_val: '₺126M / year',
+    payroll_vol_label: 'Estimated Deposit Volume',
+    payroll_vol_val: '₺38M (avg balance)',
+    payroll_segment_label: 'Preliminary Assessment',
+    payroll_segment_val: 'KURUMSAL A+ SEGMENT',
+    payroll_priority_label: 'Priority',
+    payroll_priority_val: '🔥 High',
+    payroll_return_label: 'Estimated Annual Return',
+    payroll_return_val: '₺2.1M',
+    payroll_btn: 'Run Algorithm →',
+
+    payroll_step2_title: 'Step 2 / 3 — Algorithm Breakdown',
+    payroll_algo_label: 'Scoring Algorithm — Parameter Analysis',
+    payroll_params: ['Employee Count', 'Deposit Turnover', 'Salary Mass', 'Sector Risk', 'Competition', 'Cross-sell Potential'],
+    payroll_band_label: 'Promotion Band',
+    payroll_band_val: 'BAND A — Premium',
+    payroll_score_label: 'Algorithm Score',
+
+    payroll_step3_title: 'Step 3 / 3 — Optimized Offer',
+    payroll_doc_title: 'CORPORATE PAYROLL PROPOSAL',
+    payroll_doc_sub: 'Arçelik A.Ş. — Prepared: March 2024',
+    payroll_offer_label: 'Promotion Offer',
+    payroll_per_person: 'Per Person',
+    payroll_total: 'Total',
+    payroll_schedule_label: 'Payment Schedule',
+    payroll_schedule_val: 'Paid in first payroll month',
+    payroll_duration_label: 'Contract Duration',
+    payroll_duration_val: '12 months',
+    payroll_bank_return_label: 'Estimated Bank Return (Annual)',
+    payroll_bank_return_val: '₺2.1M',
+    payroll_kpis: ['Win Probability', 'Payback Period', 'NPS Segment', 'Auto Renewal'],
+    payroll_kpi_vals: ['87%', '8 months', 'Premium', '✓ Eligible'],
+
+    // WMS Web
+    wms_web_title: 'WMS Panel',
+    wms_tab_orders: '🛒 Orders',
+    wms_tab_couriers: '🚴 Couriers',
+    wms_tab_count: '📋 Count',
+    wms_tab_expiry: '⚠ Expiry',
+    wms_live: '● LIVE',
+    wms_warehouse: 'Warehouse: Kadıköy-1',
+    wms_pending: 'PENDING',
+    wms_processing: 'PROCESSING',
+    wms_delivered: 'OUT FOR DEL.',
+    wms_problem: '⚠ PROBLEM',
+    wms_avg_prep: 'AVG. PREP TIME',
+    wms_col_order: 'ORDER NO', wms_col_customer: 'CUSTOMER', wms_col_items: 'ITEMS', wms_col_time: 'ACTIVE TIME', wms_col_picker: 'PICKER', wms_col_status: 'STATUS', wms_col_priority: 'PRIORITY',
+    wms_problem_badge: '❌ Problem',
+    wms_picking_badge: '🔄 Picking',
+    wms_missing_badge: '⚠ Missing',
+    wms_onway_badge: '🚴 On Way',
+    wms_waiting_badge: '📋 Waiting',
+    wms_urgent: 'URGENT',
+    wms_normal: 'Normal',
+    wms_courier_map_title: 'Courier Location Tracking',
+    wms_courier_map_sub: 'Live · Updated every 30s',
+    wms_count_title: 'Active Counting Tasks',
+    wms_count_col_sku: 'SKU', wms_count_col_product: 'PRODUCT', wms_count_col_status: 'STATUS', wms_count_col_system: 'SYSTEM', wms_count_col_physical: 'PHYSICAL', wms_count_col_diff: 'DIFF', wms_count_col_staff: 'STAFF',
+    wms_expiry_title: '⚠ Expiry Date Alerts',
+    wms_expiry_critical: '12 products critical',
+    wms_expiry_scan: 'Automatic scan: ran at 22:15',
+    wms_expiry_tab1: '● Expired (12)', wms_expiry_tab2: '● Expiring this week (27)', wms_expiry_tab3: '● Normal',
+    wms_expiry_col_sku: 'SKU', wms_expiry_col_name: 'PRODUCT', wms_expiry_col_qty: 'QTY', wms_expiry_col_loc: 'LOCATION', wms_expiry_col_lot: 'LOT NO', wms_expiry_col_date: 'EXPIRY', wms_expiry_col_action: 'ACTION',
+    wms_dispose_btn: '🗑 Dispose',
+    wms_expiry_footer: '🔴 12 products past expiry — Disposal approval required',
+    wms_expiry_loss: 'Estimated loss',
+    wms_expiry_approve_btn: '📋 Submit for Approval',
+
+    // WMS Mobile
+    mob_terminal: '📱 DEPOT TERMINAL',
+    mob_title: 'Select Task',
+    mob_task1_title: 'Order Picking', mob_task1_sub: '3 active orders pending',
+    mob_task2_title: 'Stock Count', mob_task2_sub: '2 count tasks',
+    mob_task3_title: 'Waste Sorting', mob_task3_sub: '12 expired products',
+    mob_task4_title: 'Goods Receipt', mob_task4_sub: '1 truck waiting',
+    mob_task5_title: 'Missing Item Report', mob_task5_sub: 'Quick report',
+
+    mob_pick_header: '📦 Order Picking',
+    mob_pick_scanning: 'Scanning Barcode...',
+    mob_pick_camera: 'Camera active · Aisle A-04',
+    mob_pick_scan_btn: 'SCAN',
+    mob_pick_next: 'Next Item',
+    mob_pick_aisle: 'Aisle A-04-07',
+    mob_pick_collected: '✓ Collected',
+    mob_pick_unavailable: '✗ Not found',
+    mob_pick_progress: 'Progress',
+    mob_pick_items: '3/7 items',
+
+    mob_count_header: '🔢 Stock Count',
+    mob_count_location: 'Location: B-01-04 · Yogurt shelf',
+    mob_count_lot: 'Lot',
+    mob_count_expiry: 'Expiry',
+    mob_count_shelf: 'Shelf',
+    mob_count_system: 'SYSTEM',
+    mob_count_physical: 'PHYSICAL',
+    mob_count_record: 'record',
+    mob_count_manual: 'manual count',
+    mob_count_diff: '⚠️ Difference: −3 units detected → Notify manager',
+    mob_count_save: '✓ Save Count',
+
+    mob_waste_header: '🗑️ Waste Sorting',
+    mob_waste_sub: 'Expired product disposal',
+    mob_waste_list_title: '📋 To Dispose (12/12)',
+    mob_waste_approved: 'APPROVED',
+    mob_waste_dispose_btn: '🗑 Dispose',
+    mob_waste_cancel: 'Cancel',
+    mob_waste_location: 'Disposal location:',
+    mob_waste_zone: 'Z-00 (Waste Zone)',
+    mob_waste_complete: 'Complete',
+
+    mob_receipt_header: '🚛 Goods Receipt',
+    mob_receipt_active: 'ACTIVE',
+    mob_receipt_supplier: 'Supplier',
+    mob_receipt_expected: 'Expected',
+    mob_receipt_list_title: '📝 Receipt List',
+    mob_receipt_placed: 'placed on shelf',
+    mob_receipt_accept: '✓ Accept',
+    mob_receipt_reject: '✗ Reject',
+    mob_receipt_damaged: 'Damaged packaging check',
+    mob_receipt_confirm: 'Confirm Waybill & Close',
+
+    mob_missing_header: '⚠️ Missing Item Report',
+    mob_missing_item_title: 'Missing Item',
+    mob_missing_sku: 'SKU',
+    mob_missing_order_qty: 'Order quantity',
+    mob_missing_shelf: 'Shelf',
+    mob_missing_stock: 'Stock',
+    mob_missing_reason_title: '📋 Select Reason',
+    mob_missing_reason1: '✓ Out of Stock',
+    mob_missing_reason2: 'Damaged Item',
+    mob_missing_reason3: 'Expired',
+    mob_missing_alt_title: '🔄 Alternative Suggestion',
+    mob_missing_alt_stock: 'stock',
+    mob_missing_same_price: 'same price',
+    mob_missing_substitute_btn: '↔ Suggest Substitute',
+    mob_missing_cancel: 'Cancel',
+    mob_missing_notify_btn: '📤 Notify Customer & Manager',
+  },
+  tr: {
+    // ATM Strategy
+    atm_scan_title: 'İstanbul İli — Q3 2019 Tarama',
+    atm_our_atms: 'Bizim ATM\'ler',
+    atm_shared_zone: 'Ortaklaşa Bölge',
+    atm_high_overlap: '⚠ YÜKSEK ÇAKIŞMA BÖLGE',
+    atm_district: 'Bağcılar — Merkez',
+    atm_3banks: '3 banka · 500m yarıçap',
+    atm_opportunity: '💡 Ortak ATM fırsatı tespit edildi',
+    atm_our_label: 'Kendi ATM\'lerimiz',
+    atm_rival_label: 'Rakip ATM (çakışma)',
+    atm_zone_label: 'Ortaklaşa yoğun bölge',
+    atm_table_title: 'Ortaklık Fırsatı — Maliyet/Fayda Analizi',
+    atm_col_zone: 'Bölge', atm_col_bank: 'Aday Banka', atm_col_overlap: 'Çakışma', atm_col_maint: 'Bakım Maliyeti', atm_col_save: 'Potansiyel Tasarruf', atm_col_rec: 'Öneri',
+    atm_row1: ['Bağcılar', 'X Bankası', '%92', '₺18.400/yıl', '₺9.200', '✅ Ortaklık'],
+    atm_row2: ['Kadıköy', 'Y Bankası', '%78', '₺22.100/yıl', '₺8.800', '✅ Ortaklık'],
+    atm_row3: ['Şişli', 'Z Bankası', '%61', '₺15.600/yıl', '₺4.200', '⚠️ Değerlendir'],
+    atm_strategy_title: 'Strateji Önerisi — Ortak ATM Anlaşmaları',
+    atm_exec_summary: 'Yönetici Özeti',
+    atm_exec_text: 'İstanbul\'daki 4.250 ATM\'nin Q3 coğrafi analizi sonucunda 3 veya daha fazla bankanın 500m yarıçapında ATM işlettiği 38 yüksek çakışma bölgesi tespit edildi. X Bankası ve Y Bankası ile pilot ortaklık programları çerçevesinde ATM paylaşım anlaşmaları kurulması önerilmektedir.',
+    atm_impacts: ['Yıllık bakım maliyet tasarrufu', 'ATM işletim maliyetinde düşüş', 'Daha az ATM ile kapsama artışı'],
+    atm_impact_vals: ['₺18M+', '-%22', '+%15'],
+    atm_next_label: 'Sonraki Adımlar',
+    atm_next_items: ['X Bankası ile pilot anlaşma başlatılması (Bağcılar)', 'Y Bankası ile anlaşma koşullarının müzakeresi (Kadıköy)', 'Teknik entegrasyon çalışması: ortak kart okuyucu protokolü', 'Q4 Rollout planı: 12 pilot ATM konumu'],
+
+    // Payroll Algo
+    payroll_engine_label: 'PAYROLL PROMO ALGO',
+    payroll_engine_sub: 'Kurumsal Maaş Teklif Motoru — v2.4',
+    payroll_step1_title: 'Adım 1 / 3 — Şirket Profili Girişi',
+    payroll_company_label: 'Şirket Adı',
+    payroll_company_val: 'Arçelik A.Ş.',
+    payroll_sector_label: 'Sektör',
+    payroll_sector_val: 'Üretim / İmalat',
+    payroll_emp_label: 'Çalışan Sayısı',
+    payroll_emp_val: '2.850 kişi',
+    payroll_salary_label: 'Ortalama Maaş',
+    payroll_salary_val: '₺42.000 / ay',
+    payroll_bank_label: 'Mevcut Maaş Bankası',
+    payroll_bank_val: 'X Bankası (rakip)',
+    payroll_deposit_label: 'Mevduat Cirosu',
+    payroll_deposit_val: '₺126M / yıl',
+    payroll_vol_label: 'Tahmini Mevduat Hacmi',
+    payroll_vol_val: '₺38M (ort. bakiye)',
+    payroll_segment_label: 'Ön Değerlendirme',
+    payroll_segment_val: 'KURUMSAL A+ SEGMENT',
+    payroll_priority_label: 'Öncelik',
+    payroll_priority_val: '🔥 Yüksek',
+    payroll_return_label: 'Tahmini Yıllık Getiri',
+    payroll_return_val: '₺2.1M',
+    payroll_btn: 'Algoritmayı Çalıştır →',
+
+    payroll_step2_title: 'Adım 2 / 3 — Algoritma Breakdown\'u',
+    payroll_algo_label: 'Puanlama Algoritması — Parametre Analizi',
+    payroll_params: ['Çalışan Sayısı', 'Mevduat Cirosu', 'Maaş Kütlesi', 'Sektör Riski', 'Rekabet', 'Çapraz Satış Potansiyeli'],
+    payroll_band_label: 'Promosyon Bandı',
+    payroll_band_val: 'BANT A — Premium',
+    payroll_score_label: 'Algoritma Skoru',
+
+    payroll_step3_title: 'Adım 3 / 3 — Optimize Edilmiş Teklif',
+    payroll_doc_title: 'KURUMSAL MAAŞ ÖDEME TEKLİFİ',
+    payroll_doc_sub: 'Arçelik A.Ş. — Hazırlanış: Mart 2024',
+    payroll_offer_label: 'Promosyon Teklifi',
+    payroll_per_person: 'Kişi Başı',
+    payroll_total: 'Toplam',
+    payroll_schedule_label: 'Ödeme Takvimi',
+    payroll_schedule_val: 'İlk maaş ayında ödenir',
+    payroll_duration_label: 'Sözleşme Süresi',
+    payroll_duration_val: '12 ay',
+    payroll_bank_return_label: 'Tahmini Banka Getirisi (Yıllık)',
+    payroll_bank_return_val: '₺2.1M',
+    payroll_kpis: ['Kazanma Olasılığı (algo skoru)', 'Geri Ödeme Süresi', 'NPS Segmenti', 'Otomatik Yenileme'],
+    payroll_kpi_vals: ['%87', '8 ay', 'Premium', '✓ Uygun'],
+
+    // WMS Web
+    wms_web_title: 'WMS Panel',
+    wms_tab_orders: '🛒 Siparişler',
+    wms_tab_couriers: '🚴 Kuryeler',
+    wms_tab_count: '📋 Sayım',
+    wms_tab_expiry: '⚠ SKT',
+    wms_live: '● CANLI',
+    wms_warehouse: 'Depo: Kadıköy-1',
+    wms_pending: 'BEKLEYEN',
+    wms_processing: 'HAZIRLANIYOR',
+    wms_delivered: 'KURYEDE',
+    wms_problem: '⚠ SORUNLU',
+    wms_avg_prep: 'ORT. HAZIRLIK',
+    wms_col_order: 'SİPARİŞ NO', wms_col_customer: 'MÜŞTERİ', wms_col_items: 'ÜRÜNLER', wms_col_time: 'AKTİF SÜRE', wms_col_picker: 'PİCKER', wms_col_status: 'DURUM', wms_col_priority: 'ÖNCELİK',
+    wms_problem_badge: '❌ Sorunlu',
+    wms_picking_badge: '🔄 Toplanıyor',
+    wms_missing_badge: '⚠ Eksik Ürün',
+    wms_onway_badge: '🚴 Yolda',
+    wms_waiting_badge: '📋 Bekliyor',
+    wms_urgent: 'ACİL',
+    wms_normal: 'Normal',
+    wms_courier_map_title: 'Kurye Konum Takibi',
+    wms_courier_map_sub: 'Canlı · 30sn\'de bir güncellenir',
+    wms_count_title: 'Aktif Sayım Görevleri',
+    wms_count_col_sku: 'SKU', wms_count_col_product: 'ÜRÜN', wms_count_col_status: 'DURUM', wms_count_col_system: 'SİSTEM', wms_count_col_physical: 'FİZİKSEL', wms_count_col_diff: 'FARK', wms_count_col_staff: 'PERSONEL',
+    wms_expiry_title: '⚠ Son Kullanma Tarihi Uyarıları',
+    wms_expiry_critical: '12 ürün kritik',
+    wms_expiry_scan: 'Otomatik tarama: 22:15\'te çalıştı',
+    wms_expiry_tab1: '● Geçmiş (12)', wms_expiry_tab2: '● Bu hafta biter (27)', wms_expiry_tab3: '● Normal',
+    wms_expiry_col_sku: 'SKU', wms_expiry_col_name: 'ÜRÜN ADI', wms_expiry_col_qty: 'MİKTAR', wms_expiry_col_loc: 'LOKASYON', wms_expiry_col_lot: 'LOT NO', wms_expiry_col_date: 'SKT', wms_expiry_col_action: 'İŞLEM',
+    wms_dispose_btn: '🗑 İmha',
+    wms_expiry_footer: '🔴 12 ürün SKT geçmiş — İmha onayı gerekiyor',
+    wms_expiry_loss: 'Tahmini kayıp',
+    wms_expiry_approve_btn: '📋 Tamamını Onaya Gönder',
+
+    // WMS Mobile
+    mob_terminal: '📱 DEPO TERMİNAL',
+    mob_title: 'Görev Seç',
+    mob_task1_title: 'Sipariş Toplama', mob_task1_sub: '3 aktif sipariş bekliyor',
+    mob_task2_title: 'Stok Sayımı', mob_task2_sub: '2 sayım görevi',
+    mob_task3_title: 'Atığa Ayırma', mob_task3_sub: '12 SKT geçmiş ürün',
+    mob_task4_title: 'Ürün Kabulü', mob_task4_sub: '1 TIR bekleniyor',
+    mob_task5_title: 'Eksik Ürün Bildirimi', mob_task5_sub: 'Hızlı bildirim',
+
+    mob_pick_header: '📦 Sipariş Toplama',
+    mob_pick_scanning: 'Barkod Taranıyor...',
+    mob_pick_camera: 'Kamera aktif · A-04 rafı',
+    mob_pick_scan_btn: 'TARA',
+    mob_pick_next: 'Sıradaki Ürün',
+    mob_pick_aisle: 'A-04-07 rafı',
+    mob_pick_collected: '✓ Toplandı',
+    mob_pick_unavailable: '✗ Yok',
+    mob_pick_progress: 'İlerleme',
+    mob_pick_items: '3/7 ürün',
+
+    mob_count_header: '🔢 Stok Sayımı',
+    mob_count_location: 'Lokasyon: B-01-04 · Yoğurt rafı',
+    mob_count_lot: 'Lot',
+    mob_count_expiry: 'SKT',
+    mob_count_shelf: 'Raf',
+    mob_count_system: 'SİSTEM',
+    mob_count_physical: 'FİZİKSEL',
+    mob_count_record: 'adet (kayıt)',
+    mob_count_manual: 'elle sayım',
+    mob_count_diff: '⚠️ Fark: −3 adet tespit edildi → Yöneticiye bildir',
+    mob_count_save: '✓ Sayımı Kaydet',
+
+    mob_waste_header: '🗑️ Atığa Ayırma',
+    mob_waste_sub: 'SKT geçmiş ürün imhası',
+    mob_waste_list_title: '📋 İmha Edilecek (12/12)',
+    mob_waste_approved: 'ONAYLANDI',
+    mob_waste_dispose_btn: '🗑 İmha Et',
+    mob_waste_cancel: 'İptal',
+    mob_waste_location: 'İmha lokasyonu:',
+    mob_waste_zone: 'Z-00 (Atık Bölgesi)',
+    mob_waste_complete: 'Tamamla',
+
+    mob_receipt_header: '🚛 Ürün Kabulü',
+    mob_receipt_active: 'AKTİF',
+    mob_receipt_supplier: 'Tedarikçi',
+    mob_receipt_expected: 'Beklenen',
+    mob_receipt_list_title: '📝 Kabul Listesi',
+    mob_receipt_placed: 'rafına yerleştirildi',
+    mob_receipt_accept: '✓ Kabul Et',
+    mob_receipt_reject: '✗ Ret Et',
+    mob_receipt_damaged: 'Hasarlı ambalaj kontrolü',
+    mob_receipt_confirm: 'İrsaliyeyi Onayla & Kapat',
+
+    mob_missing_header: '⚠️ Eksik Ürün Bildirimi',
+    mob_missing_item_title: 'Eksik Ürün',
+    mob_missing_sku: 'SKU',
+    mob_missing_order_qty: 'Sipariş miktarı',
+    mob_missing_shelf: 'Raf',
+    mob_missing_stock: 'Stok',
+    mob_missing_reason_title: '📋 Neden Seçici',
+    mob_missing_reason1: '✓ Stok Tükendi',
+    mob_missing_reason2: 'Hasarlı Ürün',
+    mob_missing_reason3: 'SKT Geçmiş',
+    mob_missing_alt_title: '🔄 Alternatif Öneri',
+    mob_missing_alt_stock: 'adet',
+    mob_missing_same_price: 'aynı fiyat',
+    mob_missing_substitute_btn: '↔ İkame Öner',
+    mob_missing_cancel: 'İptal',
+    mob_missing_notify_btn: '📤 Müşteriye & Yöneticiye Bildir',
+  },
+  de: {
+    // ATM Strategy
+    atm_scan_title: 'Istanbul — Q3 2019 Scan',
+    atm_our_atms: 'Unsere ATMs',
+    atm_shared_zone: 'Gemeinsame Zone',
+    atm_high_overlap: '⚠ HOHE ÜBERSCHNEIDUNGSZONE',
+    atm_district: 'Bağcılar — Zentrum',
+    atm_3banks: '3 Banken · 500m Radius',
+    atm_opportunity: '💡 Gemeinsamer ATM-Opportunität erkannt',
+    atm_our_label: 'Unsere ATMs',
+    atm_rival_label: 'Konkurrenz-ATM (Überschneidung)',
+    atm_zone_label: 'Hochdichte geteilte Zone',
+    atm_table_title: 'Partnerschafts-Opportunität — Kosten/Nutzen-Analyse',
+    atm_col_zone: 'Zone', atm_col_bank: 'Kandidatenbank', atm_col_overlap: 'Überschneidung', atm_col_maint: 'Wartungskosten', atm_col_save: 'Potenzielles Ersparnis', atm_col_rec: 'Empfehlung',
+    atm_row1: ['Bağcılar', 'Bank X', '92%', '₺18.400/J.', '₺9.200', '✅ Partnerschaft'],
+    atm_row2: ['Kadıköy', 'Bank Y', '78%', '₺22.100/J.', '₺8.800', '✅ Partnerschaft'],
+    atm_row3: ['Şişli', 'Bank Z', '61%', '₺15.600/J.', '₺4.200', '⚠️ Bewerten'],
+    atm_strategy_title: 'Strategieempfehlung — Gemeinsame ATM-Vereinbarungen',
+    atm_exec_summary: 'Zusammenfassung',
+    atm_exec_text: 'Die geografische Analyse von 4.250 ATMs in Istanbul im Q3 identifizierte 38 Hochüberschneidungszonen, in denen drei oder mehr Banken ATMs innerhalb eines 500m-Radius betreiben. Es wird empfohlen, ATM-Sharing-Vereinbarungen mit Bank X und Bank Y durch Pilotpartnerprogramme zu schließen.',
+    atm_impacts: ['Jährliche Wartungseinsparungen', 'Reduzierung der ATM-Betriebskosten', 'Abdeckungssteigerung mit weniger ATMs'],
+    atm_impact_vals: ['₺18M+', '-22%', '+15%'],
+    atm_next_label: 'Nächste Schritte',
+    atm_next_items: ['Pilotvereinbarung mit Bank X initiieren (Bağcılar)', 'Vereinbarungsbedingungen mit Bank Y verhandeln (Kadıköy)', 'Technische Integrationsstudie: gemeinsames Kartenleserprotokoll', 'Q4-Rollout-Plan: 12 Pilot-ATM-Standorte'],
+
+    // Payroll
+    payroll_engine_label: 'PAYROLL PROMO ALGO',
+    payroll_engine_sub: 'Unternehmens-Gehaltsabrechnungs-Engine — v2.4',
+    payroll_step1_title: 'Schritt 1 / 3 — Unternehmensprofil',
+    payroll_company_label: 'Unternehmensname',
+    payroll_company_val: 'Arçelik A.Ş.',
+    payroll_sector_label: 'Branche',
+    payroll_sector_val: 'Fertigung',
+    payroll_emp_label: 'Mitarbeiterzahl',
+    payroll_emp_val: '2.850 Mitarbeiter',
+    payroll_salary_label: 'Durchschnittsgehalt',
+    payroll_salary_val: '₺42.000 / Monat',
+    payroll_bank_label: 'Aktuelle Gehaltsbank',
+    payroll_bank_val: 'Bank X (Konkurrenz)',
+    payroll_deposit_label: 'Einlagenumsatz',
+    payroll_deposit_val: '₺126M / Jahr',
+    payroll_vol_label: 'Geschätztes Einlagenvolumen',
+    payroll_vol_val: '₺38M (Durchschn.)',
+    payroll_segment_label: 'Vorläufige Bewertung',
+    payroll_segment_val: 'UNTERNEHMENS A+ SEGMENT',
+    payroll_priority_label: 'Priorität',
+    payroll_priority_val: '🔥 Hoch',
+    payroll_return_label: 'Geschätzter Jahresertrag',
+    payroll_return_val: '₺2.1M',
+    payroll_btn: 'Algorithmus ausführen →',
+
+    payroll_step2_title: 'Schritt 2 / 3 — Algorithmus-Analyse',
+    payroll_algo_label: 'Bewertungsalgorithmus — Parameteranalyse',
+    payroll_params: ['Mitarbeiterzahl', 'Einlagenumsatz', 'Lohnmasse', 'Branchenrisiko', 'Wettbewerb', 'Cross-Sell-Potenzial'],
+    payroll_band_label: 'Prämienband',
+    payroll_band_val: 'BAND A — Premium',
+    payroll_score_label: 'Algorithmus-Score',
+
+    payroll_step3_title: 'Schritt 3 / 3 — Optimiertes Angebot',
+    payroll_doc_title: 'UNTERNEHMENS-GEHALTSABRECHNUNGSANGEBOT',
+    payroll_doc_sub: 'Arçelik A.Ş. — Erstellt: März 2024',
+    payroll_offer_label: 'Prämienangebot',
+    payroll_per_person: 'Pro Person',
+    payroll_total: 'Gesamt',
+    payroll_schedule_label: 'Zahlungsplan',
+    payroll_schedule_val: 'Im ersten Gehaltsmonat gezahlt',
+    payroll_duration_label: 'Vertragslaufzeit',
+    payroll_duration_val: '12 Monate',
+    payroll_bank_return_label: 'Geschätzter Bankertrag (Jährlich)',
+    payroll_bank_return_val: '₺2.1M',
+    payroll_kpis: ['Gewinnwahrscheinlichkeit', 'Amortisationszeit', 'NPS-Segment', 'Auto-Verlängerung'],
+    payroll_kpi_vals: ['87%', '8 Monate', 'Premium', '✓ Berechtigt'],
+
+    // WMS Web
+    wms_web_title: 'WMS Panel',
+    wms_tab_orders: '🛒 Bestellungen',
+    wms_tab_couriers: '🚴 Kuriere',
+    wms_tab_count: '📋 Inventur',
+    wms_tab_expiry: '⚠ MHD',
+    wms_live: '● LIVE',
+    wms_warehouse: 'Lager: Kadıköy-1',
+    wms_pending: 'AUSSTEHEND',
+    wms_processing: 'IN BEARBEITUNG',
+    wms_delivered: 'IN LIEFERUNG',
+    wms_problem: '⚠ PROBLEM',
+    wms_avg_prep: 'ø VORBEREITUNGSZEIT',
+    wms_col_order: 'BESTELLNR.', wms_col_customer: 'KUNDE', wms_col_items: 'ARTIKEL', wms_col_time: 'AKTIVE ZEIT', wms_col_picker: 'PICKER', wms_col_status: 'STATUS', wms_col_priority: 'PRIORITÄT',
+    wms_problem_badge: '❌ Problem',
+    wms_picking_badge: '🔄 Wird gesammelt',
+    wms_missing_badge: '⚠ Fehlend',
+    wms_onway_badge: '🚴 Unterwegs',
+    wms_waiting_badge: '📋 Wartend',
+    wms_urgent: 'DRINGEND',
+    wms_normal: 'Normal',
+    wms_courier_map_title: 'Kurier-Standortverfolgung',
+    wms_courier_map_sub: 'Live · Alle 30s aktualisiert',
+    wms_count_title: 'Aktive Inventuraufgaben',
+    wms_count_col_sku: 'SKU', wms_count_col_product: 'PRODUKT', wms_count_col_status: 'STATUS', wms_count_col_system: 'SYSTEM', wms_count_col_physical: 'PHYSISCH', wms_count_col_diff: 'DIFF.', wms_count_col_staff: 'PERSONAL',
+    wms_expiry_title: '⚠ Mindesthaltbarkeitsdatum-Warnungen',
+    wms_expiry_critical: '12 kritische Produkte',
+    wms_expiry_scan: 'Automatischer Scan: um 22:15 Uhr',
+    wms_expiry_tab1: '● Abgelaufen (12)', wms_expiry_tab2: '● Läuft diese Woche ab (27)', wms_expiry_tab3: '● Normal',
+    wms_expiry_col_sku: 'SKU', wms_expiry_col_name: 'PRODUKT', wms_expiry_col_qty: 'MENGE', wms_expiry_col_loc: 'STANDORT', wms_expiry_col_lot: 'LOT-NR.', wms_expiry_col_date: 'MHD', wms_expiry_col_action: 'AKTION',
+    wms_dispose_btn: '🗑 Entsorgen',
+    wms_expiry_footer: '🔴 12 Produkte abgelaufen — Entsorgungsgenehmigung erforderlich',
+    wms_expiry_loss: 'Geschätzter Verlust',
+    wms_expiry_approve_btn: '📋 Zur Genehmigung senden',
+
+    // WMS Mobile
+    mob_terminal: '📱 LAGER-TERMINAL',
+    mob_title: 'Aufgabe auswählen',
+    mob_task1_title: 'Kommissionierung', mob_task1_sub: '3 aktive Bestellungen',
+    mob_task2_title: 'Inventur', mob_task2_sub: '2 Inventuraufgaben',
+    mob_task3_title: 'Entsorgung', mob_task3_sub: '12 abgelaufene Produkte',
+    mob_task4_title: 'Wareneingang', mob_task4_sub: '1 LKW wartet',
+    mob_task5_title: 'Fehlmeldung', mob_task5_sub: 'Schnellmeldung',
+
+    mob_pick_header: '📦 Kommissionierung',
+    mob_pick_scanning: 'Barcode wird gescannt...',
+    mob_pick_camera: 'Kamera aktiv · Gang A-04',
+    mob_pick_scan_btn: 'SCANNEN',
+    mob_pick_next: 'Nächster Artikel',
+    mob_pick_aisle: 'Gang A-04-07',
+    mob_pick_collected: '✓ Entnommen',
+    mob_pick_unavailable: '✗ Nicht vorhanden',
+    mob_pick_progress: 'Fortschritt',
+    mob_pick_items: '3/7 Artikel',
+
+    mob_count_header: '🔢 Inventur',
+    mob_count_location: 'Standort: B-01-04 · Joghurtregal',
+    mob_count_lot: 'Lot',
+    mob_count_expiry: 'MHD',
+    mob_count_shelf: 'Regal',
+    mob_count_system: 'SYSTEM',
+    mob_count_physical: 'PHYSISCH',
+    mob_count_record: 'Stk. (Aufzeichnung)',
+    mob_count_manual: 'manuelle Zählung',
+    mob_count_diff: '⚠️ Differenz: −3 Einheiten → Manager benachrichtigen',
+    mob_count_save: '✓ Inventur speichern',
+
+    mob_waste_header: '🗑️ Entsorgung',
+    mob_waste_sub: 'Entsorgung abgelaufener Produkte',
+    mob_waste_list_title: '📋 Zu entsorgen (12/12)',
+    mob_waste_approved: 'GENEHMIGT',
+    mob_waste_dispose_btn: '🗑 Entsorgen',
+    mob_waste_cancel: 'Abbrechen',
+    mob_waste_location: 'Entsorgungsstandort:',
+    mob_waste_zone: 'Z-00 (Abfallbereich)',
+    mob_waste_complete: 'Abschließen',
+
+    mob_receipt_header: '🚛 Wareneingang',
+    mob_receipt_active: 'AKTIV',
+    mob_receipt_supplier: 'Lieferant',
+    mob_receipt_expected: 'Erwartet',
+    mob_receipt_list_title: '📝 Empfangsliste',
+    mob_receipt_placed: 'ins Regal gelegt',
+    mob_receipt_accept: '✓ Annehmen',
+    mob_receipt_reject: '✗ Ablehnen',
+    mob_receipt_damaged: 'Beschädigte Verpackung prüfen',
+    mob_receipt_confirm: 'Lieferschein bestätigen & schließen',
+
+    mob_missing_header: '⚠️ Fehlmeldung',
+    mob_missing_item_title: 'Fehlender Artikel',
+    mob_missing_sku: 'SKU',
+    mob_missing_order_qty: 'Bestellmenge',
+    mob_missing_shelf: 'Regal',
+    mob_missing_stock: 'Bestand',
+    mob_missing_reason_title: '📋 Grund auswählen',
+    mob_missing_reason1: '✓ Ausverkauft',
+    mob_missing_reason2: 'Beschädigter Artikel',
+    mob_missing_reason3: 'Abgelaufen',
+    mob_missing_alt_title: '🔄 Alternative Empfehlung',
+    mob_missing_alt_stock: 'Stk.',
+    mob_missing_same_price: 'gleicher Preis',
+    mob_missing_substitute_btn: '↔ Ersatz vorschlagen',
+    mob_missing_cancel: 'Abbrechen',
+    mob_missing_notify_btn: '📤 Kunden & Manager benachrichtigen',
+  }
+};
+
+// Apply simulation translations to data-sim-i18n elements
+function applySimTranslations(lang) {
+  const t = simT[lang] || simT['en'];
+  document.querySelectorAll('[data-sim-i18n]').forEach(el => {
+    const key = el.getAttribute('data-sim-i18n');
+    if (t[key] !== undefined) {
+      const attr = el.getAttribute('data-sim-attr');
+      if (attr) {
+        el.setAttribute(attr, t[key]);
+      } else {
+        el.textContent = t[key];
+      }
+    }
+  });
+  // Also handle data-sim-i18n-html (for innerHTML)
+  document.querySelectorAll('[data-sim-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-sim-i18n-html');
+    if (t[key] !== undefined) el.innerHTML = t[key];
+  });
+}
+
+// ==========================================
+// SIMULATION DATA
+// ==========================================
 const simData = {
   // ==========================================
   // YAPI KREDI (Banking)
@@ -95,11 +659,11 @@ const simData = {
           <div style="background:#1e293b; padding:10px 16px; border-bottom:1px solid #334155; display:flex; align-items:center; justify-content:space-between;">
             <div style="display:flex; align-items:center; gap:10px;">
               <div style="background:#0054a6; color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:4px;">ATM GEO ANALYSIS</div>
-              <span style="color:#94a3b8; font-size:12px;">İstanbul İli — Q3 2019 Tarama</span>
+              <span style="color:#94a3b8; font-size:12px;" data-sim-i18n="atm_scan_title">İstanbul İli — Q3 2019 Tarama</span>
             </div>
             <div style="display:flex; gap:16px; font-size:11px; color:#64748b;">
-              <span>🏦 Bizim ATM'ler: <strong style="color:#3b82f6;">142</strong></span>
-              <span>🔁 Ortaklaşa Bölge: <strong style="color:#f59e0b;">38</strong></span>
+              <span>🏦 <span data-sim-i18n="atm_our_atms">Bizim ATM'ler</span>: <strong style="color:#3b82f6;">142</strong></span>
+              <span>🔁 <span data-sim-i18n="atm_shared_zone">Ortaklaşa Bölge</span>: <strong style="color:#f59e0b;">38</strong></span>
             </div>
           </div>
 
@@ -144,10 +708,10 @@ const simData = {
 
             <!-- Tooltip popup -->
             <div class="sim-glass-panel anim-drop-down delay-3" style="position:absolute; top:12px; right:12px; width:210px; padding:14px; border-left:4px solid #f59e0b; background:rgba(15,23,42,0.95);">
-              <div style="font-size:11px; color:#f59e0b; font-weight:700; margin-bottom:6px;">⚠ YÜKSEK ÇAKIŞMA BÖLGE</div>
-              <div style="font-size:13px; font-weight:600; color:#f1f5f9; margin-bottom:4px;">Bağcılar — Merkez</div>
-              <div style="font-size:12px; color:#94a3b8;">3 banka · 500m yarıçap</div>
-              <div style="font-size:12px; color:#34d399; margin-top:6px;">💡 Ortak ATM fırsatı tespit edildi</div>
+              <div style="font-size:11px; color:#f59e0b; font-weight:700; margin-bottom:6px;" data-sim-i18n="atm_high_overlap">⚠ YÜKSEK ÇAKIŞMA BÖLGE</div>
+              <div style="font-size:13px; font-weight:600; color:#f1f5f9; margin-bottom:4px;" data-sim-i18n="atm_district">Bağcılar — Merkez</div>
+              <div style="font-size:12px; color:#94a3b8;" data-sim-i18n="atm_3banks">3 banka · 500m yarıçap</div>
+              <div style="font-size:12px; color:#34d399; margin-top:6px;" data-sim-i18n="atm_opportunity">💡 Ortak ATM fırsatı tespit edildi</div>
             </div>
 
             <!-- District labels -->
@@ -160,13 +724,13 @@ const simData = {
           <!-- Legend -->
           <div style="padding:10px 16px; display:flex; gap:24px; background:#0f172a; border-top:1px solid #1e293b;">
             <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#94a3b8;">
-              <div style="width:10px; height:10px; background:#3b82f6; border-radius:50%; box-shadow:0 0 6px #3b82f6;"></div> Kendi ATM'lerimiz
+              <div style="width:10px; height:10px; background:#3b82f6; border-radius:50%; box-shadow:0 0 6px #3b82f6;"></div> <span data-sim-i18n="atm_our_label">Kendi ATM'lerimiz</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#94a3b8;">
-              <div style="width:10px; height:10px; background:#f59e0b; border-radius:50%; box-shadow:0 0 6px #f59e0b; border:2px solid #fff;"></div> Rakip ATM (çakışma)
+              <div style="width:10px; height:10px; background:#f59e0b; border-radius:50%; box-shadow:0 0 6px #f59e0b; border:2px solid #fff;"></div> <span data-sim-i18n="atm_rival_label">Rakip ATM (çakışma)</span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; font-size:11px; color:#94a3b8;">
-              <div style="width:20px; height:10px; background:rgba(245,158,11,0.4); border-radius:4px;"></div> Ortaklaşa yoğun bölge
+              <div style="width:20px; height:10px; background:rgba(245,158,11,0.4); border-radius:4px;"></div> <span data-sim-i18n="atm_zone_label">Ortaklaşa yoğun bölge</span>
             </div>
           </div>
         </div>
@@ -626,13 +1190,13 @@ const simData = {
         <!-- TOP NAV BAR -->
         <div style="background:#1e293b; border-bottom:1px solid #334155; padding:0 20px; display:flex; align-items:center; gap:0; flex-shrink:0;">
           <div style="font-size:13px; font-weight:800; color:#a78bfa; padding:12px 16px 12px 0; border-right:1px solid #334155; margin-right:4px; letter-spacing:-0.3px;">🏭 WMS Panel</div>
-          <div class="anim-tab-active" style="font-size:12px; color:#fff; padding:12px 14px; border-bottom:2px solid #a78bfa; cursor:pointer; font-weight:600;">📦 Siparişler</div>
-          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;">🚴 Kuryeler</div>
-          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;">🔢 Sayım</div>
-          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;">⚠️ SKT</div>
+          <div class="anim-tab-active" style="font-size:12px; color:#fff; padding:12px 14px; border-bottom:2px solid #a78bfa; cursor:pointer; font-weight:600;" data-sim-i18n="wms_tab_orders">🛋️ Siparişler</div>
+          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;" data-sim-i18n="wms_tab_couriers">🚴 Kuryeler</div>
+          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;" data-sim-i18n="wms_tab_count">🔢 Sayım</div>
+          <div style="font-size:12px; color:#64748b; padding:12px 14px; cursor:pointer;" data-sim-i18n="wms_tab_expiry">⚠️ SKT</div>
           <div style="margin-left:auto; display:flex; align-items:center; gap:12px;">
-            <div style="font-size:11px; color:#34d399; display:flex; align-items:center; gap:5px;"><div style="width:6px;height:6px;background:#34d399;border-radius:50%;"></div>CANLI</div>
-            <div style="font-size:11px; color:#94a3b8;">Depo: Kadıköy-1</div>
+            <div style="font-size:11px; color:#34d399; display:flex; align-items:center; gap:5px;"><div style="width:6px;height:6px;background:#34d399;border-radius:50%;"></div><span data-sim-i18n="wms_live">CANLI</span></div>
+            <div style="font-size:11px; color:#94a3b8;" data-sim-i18n="wms_warehouse">Depo: Kadıköy-1</div>
           </div>
         </div>
 
@@ -643,13 +1207,13 @@ const simData = {
           <div style="display:flex; gap:1px; background:#334155; flex-shrink:0;">
             <div style="flex:1; background:#0f172a; padding:10px 16px; display:flex; align-items:center; gap:10px;">
               <div>
-                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Bekleyen</div>
+                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;" data-sim-i18n="wms_pending">Bekleyen</div>
                 <div style="font-size:22px; font-weight:800; color:#f59e0b;">47</div>
               </div>
             </div>
             <div style="flex:1; background:#0f172a; padding:10px 16px; display:flex; align-items:center; gap:10px;">
               <div>
-                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Hazırlanıyor</div>
+                <div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;" data-sim-i18n="wms_processing">Hazırlanıyor</div>
                 <div style="font-size:22px; font-weight:800; color:#3b82f6;">23</div>
               </div>
             </div>
@@ -933,7 +1497,7 @@ const simData = {
 
         <!-- STATUS BAR -->
         <div style="background:#1e293b; padding:6px 14px; display:flex; justify-content:space-between; align-items:center; flex-shrink:0; border-bottom:1px solid #334155;">
-          <div style="font-size:10px; font-weight:800; color:#a78bfa; letter-spacing:-0.3px;">📱 DEPO TERMİNAL</div>
+          <div style="font-size:10px; font-weight:800; color:#a78bfa; letter-spacing:-0.3px;" data-sim-i18n="mob_terminal">📱 DEPO TERMİNAL</div>
           <div style="display:flex; align-items:center; gap:8px;">
             <div style="font-size:9px; color:#34d399; display:flex; align-items:center; gap:3px;"><div style="width:5px;height:5px;background:#34d399;border-radius:50%;"></div>Kadıköy-1</div>
             <div style="font-size:9px; color:#94a3b8;">Mehmet A.</div>
@@ -942,14 +1506,14 @@ const simData = {
 
         <!-- ======= SCREEN 1: ANA MENÜ (0-2s) ======= -->
         <div class="wms-screen wms-s1" style="padding:12px; gap:8px;">
-          <div style="font-size:13px; font-weight:700; color:#e2e8f0; margin-bottom:4px;">Görev Seç</div>
+          <div style="font-size:13px; font-weight:700; color:#e2e8f0; margin-bottom:4px;" data-sim-i18n="mob_title">Görev Seç</div>
 
           <!-- Task 1: Order Picking -->
           <div style="background:linear-gradient(135deg, #1e1b4b, #312e81); border:1px solid #4f46e5; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
             <div style="width:36px; height:36px; background:#4f46e5; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">📦</div>
             <div style="flex:1;">
-              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Sipariş Toplama</div>
-              <div style="font-size:10px; color:#818cf8; margin-top:1px;">3 aktif sipariş bekliyor</div>
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;" data-sim-i18n="mob_task1_title">Sipariş Toplama</div>
+              <div style="font-size:10px; color:#818cf8; margin-top:1px;" data-sim-i18n="mob_task1_sub">3 aktif sipariş bekliyor</div>
             </div>
             <div style="background:#4f46e5; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">3</div>
           </div>
@@ -958,8 +1522,8 @@ const simData = {
           <div style="background:linear-gradient(135deg, #0c2a1e, #064e3b); border:1px solid #059669; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
             <div style="width:36px; height:36px; background:#059669; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">🔢</div>
             <div style="flex:1;">
-              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Stok Sayımı</div>
-              <div style="font-size:10px; color:#34d399; margin-top:1px;">2 sayım görevi</div>
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;" data-sim-i18n="mob_task2_title">Stok Sayımı</div>
+              <div style="font-size:10px; color:#34d399; margin-top:1px;" data-sim-i18n="mob_task2_sub">2 sayım görevi</div>
             </div>
             <div style="background:#059669; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">2</div>
           </div>
@@ -968,8 +1532,8 @@ const simData = {
           <div style="background:linear-gradient(135deg, #2d1515, #7f1d1d); border:1px solid #dc2626; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
             <div style="width:36px; height:36px; background:#dc2626; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">🗑️</div>
             <div style="flex:1;">
-              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Atığa Ayırma</div>
-              <div style="font-size:10px; color:#fca5a5; margin-top:1px;">12 SKT geçmiş ürün</div>
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;" data-sim-i18n="mob_task3_title">Atığa Ayırma</div>
+              <div style="font-size:10px; color:#fca5a5; margin-top:1px;" data-sim-i18n="mob_task3_sub">12 SKT geçmiş ürün</div>
             </div>
             <div style="background:#dc2626; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">12</div>
           </div>
@@ -978,8 +1542,8 @@ const simData = {
           <div style="background:linear-gradient(135deg, #0c1a2e, #1e3a5f); border:1px solid #3b82f6; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
             <div style="width:36px; height:36px; background:#3b82f6; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">🚛</div>
             <div style="flex:1;">
-              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Ürün Kabulü</div>
-              <div style="font-size:10px; color:#93c5fd; margin-top:1px;">1 TIR bekleniyor</div>
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;" data-sim-i18n="mob_task4_title">Ürün Kabulü</div>
+              <div style="font-size:10px; color:#93c5fd; margin-top:1px;" data-sim-i18n="mob_task4_sub">1 TIR bekleniyor</div>
             </div>
             <div style="background:#3b82f6; color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:12px;">1</div>
           </div>
@@ -988,8 +1552,8 @@ const simData = {
           <div style="background:linear-gradient(135deg, #1c1507, #431a00); border:1px solid #f59e0b; border-radius:10px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
             <div style="width:36px; height:36px; background:#f59e0b; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">⚠️</div>
             <div style="flex:1;">
-              <div style="font-size:13px; font-weight:700; color:#e2e8f0;">Eksik Ürün Bildirimi</div>
-              <div style="font-size:10px; color:#fcd34d; margin-top:1px;">Hızlı bildirim</div>
+              <div style="font-size:13px; font-weight:700; color:#e2e8f0;" data-sim-i18n="mob_task5_title">Eksik Ürün Bildirimi</div>
+              <div style="font-size:10px; color:#fcd34d; margin-top:1px;" data-sim-i18n="mob_task5_sub">Hızlı bildirim</div>
             </div>
           </div>
         </div>
@@ -1001,7 +1565,7 @@ const simData = {
           <div style="background:#1e1b4b; padding:10px 14px; display:flex; align-items:center; gap:8px; flex-shrink:0;">
             <div style="font-size:10px; color:#818cf8;">← Geri</div>
             <div style="flex:1; text-align:center;">
-              <div style="font-size:12px; font-weight:700; color:#e2e8f0;">📦 Sipariş Toplama</div>
+              <div style="font-size:12px; font-weight:700; color:#e2e8f0;" data-sim-i18n="mob_pick_header">📦 Sipariş Toplama</div>
               <div style="font-size:10px; color:#818cf8;">#D-9922 · Can B.</div>
             </div>
             <div style="font-size:10px; color:#34d399; font-weight:700;">3/7</div>
@@ -1011,8 +1575,8 @@ const simData = {
           <div style="background:#0a0f1e; margin:10px 12px 6px; border-radius:10px; padding:10px; border:1px dashed #334155; display:flex; align-items:center; gap:8px; flex-shrink:0;">
             <div style="font-size:20px;">📷</div>
             <div>
-              <div style="font-size:11px; font-weight:600; color:#a78bfa;">Barkod Taranıyor...</div>
-              <div style="font-size:10px; color:#475569;">Kamera aktif · A-04 rafı</div>
+              <div style="font-size:11px; font-weight:600; color:#a78bfa;" data-sim-i18n="mob_pick_scanning">Barkod Taranıyor...</div>
+              <div style="font-size:10px; color:#475569;" data-sim-i18n="mob_pick_camera">Kamera aktif · A-04 rafı</div>
             </div>
             <div style="margin-left:auto; background:#4f46e5; color:#fff; font-size:10px; padding:4px 10px; border-radius:6px; font-weight:600;">TARA</div>
           </div>
@@ -1662,9 +2226,13 @@ function openSimulation(simId) {
 
   container.appendChild(frame);
 
-  // Render HTML inside screen
+  // Render HTML inside screen (lang-aware if html is a function)
   const screen = document.getElementById('sim-screen');
-  screen.innerHTML = data.html;
+  const lang = (typeof currentLang !== 'undefined') ? currentLang : 'en';
+  screen.innerHTML = typeof data.html === 'function' ? data.html(lang) : data.html;
+
+  // Apply simulation translations (data-sim-i18n attributes)
+  applySimTranslations(lang);
 
   // Apply Automated Process Animation
   applyAutomatedProcess(data.device, frame);
