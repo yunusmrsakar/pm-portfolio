@@ -123,9 +123,13 @@ function applyLanguage(lang) {
   s('#contact .section-title', 'contact_title');
   s('#contact .section-subtitle', 'contact_subtitle');
   s('#contact-linkedin .contact-cta', 'linkedin_visit');
-  s('#contact-email h4', null);
-  const emailH4 = document.querySelector('#contact-email h4'); if (emailH4) emailH4.textContent = 'Email';
   s('#contact-email .contact-cta', 'email_send');
+  s('#contact-youtube h4', 'podcast_yt_label');
+  s('#contact-youtube p', 'podcast_yt_desc');
+  s('#contact-youtube .contact-cta', 'podcast_yt_cta');
+  s('#contact-spotify h4', 'podcast_spot_label');
+  s('#contact-spotify p', 'podcast_spot_desc');
+  s('#contact-spotify .contact-cta', 'podcast_spot_cta');
   s('.availability-card h3', 'avail_title');
   s('.availability-card > p', 'avail_sub');
   const avItems = document.querySelectorAll('.availability-card ul li');

@@ -8,7 +8,8 @@ const translations = {
         hero_stat_years: "Years Experience", hero_stat_projects: "Projects Completed", hero_stat_sectors: "Sectors",
         hero_scroll: "Scroll down",
         typed_phrases: ["Senior Product Manager", "User-Centric Product Builder", "Data-Driven Decision Maker", "Cross-Functional Team Leader", "0-to-1 Builder"],
-        view_simulation: "View Simulation", // MISSING KEY ADDED
+        view_simulation: "View Simulation",
+        proj_live_link: "Visit Website",
 
         about_tag: "About", about_title: "Bridging product and people",
         about_para1: "Starting my career as a <strong>Senior Strategic Planning Specialist</strong> at a leading bank, I built a solid foundation in data-driven decision making and corporate strategy development.",
@@ -58,6 +59,7 @@ const translations = {
         "proj-getir-warehouse-mobile_label": "WMS / MOBILE", "proj-getir-warehouse-mobile_title": "Terminal Mobile App", "proj-getir-warehouse-mobile_desc": "Scanner-based picking app for warehouse staff efficiency.", "proj-getir-warehouse-mobile_imp1_v": "+30%", "proj-getir-warehouse-mobile_imp1_l": "Picking Speed", "proj-getir-warehouse-mobile_imp2_v": "-50%", "proj-getir-warehouse-mobile_imp2_l": "Error Rate",
         "proj-getir-courier_label": "LOGISTICS", "proj-getir-courier_title": "Courier Assigning Algo", "proj-getir-courier_desc": "Intelligent matching system for couriers and missing item scenarios.", "proj-getir-courier_imp1_v": "-60%", "proj-getir-courier_imp1_l": "Blocker Time", "proj-getir-courier_imp2_v": "Dynamic", "proj-getir-courier_imp2_l": "Routing",
         "proj-feedapp-admin_label": "B2B SAAS", "proj-feedapp-admin_title": "Global Admin Panel", "proj-feedapp-admin_desc": "End-to-end management for Inventory, Campaigns, and Orders.", "proj-feedapp-admin_imp1_v": "1,240", "proj-feedapp-admin_imp1_l": "Vendors", "proj-feedapp-admin_imp2_v": "$84K", "proj-feedapp-admin_imp2_l": "Daily GMV",
+        "proj-global-admin-web_label": "SaaS & E-commerce", "proj-global-admin-web_title": "Global Admin Panel", "proj-global-admin-web_desc": "Comprehensive dashboard for managing multi-regional e-commerce operations. Features real-time KPI tracking, order issue resolution workflows, and dynamic campaign/product management tools.", "proj-global-admin-web_imp1_v": "+45%", "proj-global-admin-web_imp1_l": "Operational Efficiency", "proj-global-admin-web_imp2_v": "-30%", "proj-global-admin-web_imp2_l": "Resolution Time",
         "proj-feedapp-vendor_label": "VENDOR TECH", "proj-feedapp-vendor_title": "Vendor Mobile App", "proj-feedapp-vendor_desc": "Self-serve platform for local sellers to manage their business.", "proj-feedapp-vendor_imp1_v": "+35%", "proj-feedapp-vendor_imp1_l": "Sales Growth", "proj-feedapp-vendor_imp2_v": "Live", "proj-feedapp-vendor_imp2_l": "Stok Tracking",
         "proj-feedapp-eco-web_label": "ECOMMERCE", "proj-feedapp-eco-web_title": "Storefront Website", "proj-feedapp-eco-web_desc": "B2C e-commerce platform with growth-driven UX optimizations.", "proj-feedapp-eco-web_imp1_v": "+50%", "proj-feedapp-eco-web_imp1_l": "SEO Traffic", "proj-feedapp-eco-web_imp2_v": "Optimized", "proj-feedapp-eco-web_imp2_l": "Checkout",
         "proj-feedapp-courier_label": "DELIVERY", "proj-feedapp-courier_title": "FeedApp Courier", "proj-feedapp-courier_desc": "Last-mile delivery app with real-time tracking.", "proj-feedapp-courier_imp1_v": "Real-time", "proj-feedapp-courier_imp1_l": "Tracking", "proj-feedapp-courier_imp2_v": "Paperless", "proj-feedapp-courier_imp2_l": "Operation",
@@ -79,6 +81,8 @@ const translations = {
         avail_1: "🚀 Early-stage and growth-phase product roles", avail_2: "🌍 B2B or B2C products with global impact",
         avail_3: "✈️ Remote or hybrid working arrangements", avail_4: "🤝 Teams with a strong product culture",
         avail_btn: "Send Message",
+        podcast_yt_label: "YouTube", podcast_yt_desc: "Producman Podcast", podcast_yt_cta: "Watch on YouTube →",
+        podcast_spot_label: "Spotify", podcast_spot_desc: "Producman Podcast", podcast_spot_cta: "Listen on Spotify →",
         footer_copy: "© 2026 — All rights reserved.",
         footer_note: "This portfolio reflects general methodology, acquired skills and anonymised business outcomes. Company names and confidential commercial data have been intentionally omitted."
     },
@@ -93,6 +97,7 @@ const translations = {
         hero_scroll: "Aşağı kaydır",
         typed_phrases: ["Kıdemli Ürün Müdürü", "Kullanıcı Odaklı Ürün Geliştirici", "Veri Odaklı Karar Alıcı", "Cross-Functional Ekip Lideri", "0'dan 1'e Ürün Kurucusu"],
         view_simulation: "Simülasyonu Gör",
+        proj_live_link: "Siteyi Ziyaret Et",
 
         about_tag: "Hakkımda", about_title: "Ürünü insanla buluşturan köprü",
         about_para1: "Bankacılık sektöründe <strong>Stratejik Planlama Uzmanı</strong> olarak başladığım kariyerimde, veriye dayalı karar alma ve kurumsal strateji geliştirme konularında sağlam bir temel oluşturdum.",
@@ -142,6 +147,7 @@ const translations = {
         "proj-getir-warehouse-mobile_label": "WMS / MOBİL", "proj-getir-warehouse-mobile_title": "Terminal Mobil Uygulama", "proj-getir-warehouse-mobile_desc": "Depo personeli için barkod okuyucu tabanlı toplama uygulaması.", "proj-getir-warehouse-mobile_imp1_v": "+%30", "proj-getir-warehouse-mobile_imp1_l": "Toplama Hızı", "proj-getir-warehouse-mobile_imp2_v": "-%50", "proj-getir-warehouse-mobile_imp2_l": "Hata Oranı",
         "proj-getir-courier_label": "LOJİSTİK", "proj-getir-courier_title": "Kurye Atama Algoritması", "proj-getir-courier_desc": "Eksik ürün senaryoları için akıllı kurye eşleştirme sistemi.", "proj-getir-courier_imp1_v": "-%60", "proj-getir-courier_imp1_l": "Bloklanma Süresi", "proj-getir-courier_imp2_v": "Dinamik", "proj-getir-courier_imp2_l": "Rotasyon",
         "proj-feedapp-admin_label": "B2B SAAS", "proj-feedapp-admin_title": "Global Yönetim Paneli", "proj-feedapp-admin_desc": "Stok, Kampanya ve Sipariş yönetimi için uçtan uca platform.", "proj-feedapp-admin_imp1_v": "1.240", "proj-feedapp-admin_imp1_l": "Restoran/Market", "proj-feedapp-admin_imp2_v": "$84B", "proj-feedapp-admin_imp2_l": "Günlük Ciro",
+        "proj-global-admin-web_label": "SaaS & E-ticaret", "proj-global-admin-web_title": "Global Yönetim Paneli", "proj-global-admin-web_desc": "Çok bölgeli e-ticaret operasyonlarını yönetmek için kapsamlı panel. Gerçek zamanlı KPI takibi, sipariş iade işlemleri ve dinamik kampanya/ürün yönetimi içerir.", "proj-global-admin-web_imp1_v": "+%45", "proj-global-admin-web_imp1_l": "Operasyonel Verimlilik", "proj-global-admin-web_imp2_v": "-%30", "proj-global-admin-web_imp2_l": "Çözüm Süresi",
         "proj-feedapp-vendor_label": "SATICI TEKN.", "proj-feedapp-vendor_title": "Satıcı Mobil Uygulaması", "proj-feedapp-vendor_desc": "Yerel satıcıların işlerini yönetebileceği self-serve platform.", "proj-feedapp-vendor_imp1_v": "+%35", "proj-feedapp-vendor_imp1_l": "Satış Artışı", "proj-feedapp-vendor_imp2_v": "Canlı", "proj-feedapp-vendor_imp2_l": "Stok Takibi",
         "proj-feedapp-eco-web_label": "E-TİCARET", "proj-feedapp-eco-web_title": "Mağaza Web Sitesi", "proj-feedapp-eco-web_desc": "Büyüme odaklı UX optimizasyonlarına sahip B2C e-ticaret platformu.", "proj-feedapp-eco-web_imp1_v": "+%50", "proj-feedapp-eco-web_imp1_l": "SEO Trafiği", "proj-feedapp-eco-web_imp2_v": "Optimize", "proj-feedapp-eco-web_imp2_l": "Ödeme Akışı",
         "proj-feedapp-courier_label": "TESLİMAT", "proj-feedapp-courier_title": "FeedApp Kurye", "proj-feedapp-courier_desc": "Gerçek zamanlı takip özellikli son kilometre teslimat uygulaması.", "proj-feedapp-courier_imp1_v": "Anlık", "proj-feedapp-courier_imp1_l": "Takip", "proj-feedapp-courier_imp2_v": "Dijital", "proj-feedapp-courier_imp2_l": "Operasyon",
@@ -163,6 +169,8 @@ const translations = {
         avail_1: "🚀 Erken ve büyüme aşasındaki product rolleri", avail_2: "🌍 Küresel bir etkisi olan B2B veya B2C ürünler",
         avail_3: "✈️ Remote veya hibrit çalışma imkânı", avail_4: "🤝 Güçlü ürün kültürüne sahip takımlar",
         avail_btn: "Mesaj Gönder",
+        podcast_yt_label: "YouTube", podcast_yt_desc: "Producman Podcast", podcast_yt_cta: "YouTube'da İzle →",
+        podcast_spot_label: "Spotify", podcast_spot_desc: "Producman Podcast", podcast_spot_cta: "Spotify'da Dinle →",
         footer_copy: "© 2026 — Tüm hakları saklıdır.",
         footer_note: "Bu portfolyo, genel metodoloji, kazanılan beceriler ve anonim tutulmuş iş sonuçlarını yansıtmaktadır. Şirket isimleri ve gizli ticari veriler bilinçli olarak paylaşılmamıştır."
     },
@@ -177,6 +185,7 @@ const translations = {
         hero_scroll: "Nach unten scrollen",
         typed_phrases: ["Senior Product Manager", "Nutzerzentrierter Produktentwickler", "Datengetriebener Entscheidungsträger", "Cross-Funktionaler Teamleiter", "0-to-1 Produktentwickler"],
         view_simulation: "Simulation ansehen",
+        proj_live_link: "Zur Website",
 
         about_tag: "Über mich", about_title: "Die Brücke zwischen Produkt und Menschen",
         about_para1: "Meine Karriere begann als <strong>Senior Strategic Planning Specialist</strong> bei einer führenden Bank, wo ich eine starke Basis in datengetriebener Entscheidungsfindung und Unternehmensstrategie aufbaute.",
@@ -226,6 +235,7 @@ const translations = {
         "proj-getir-warehouse-mobile_label": "WMS / MOBILE", "proj-getir-warehouse-mobile_title": "Terminal Mobile App", "proj-getir-warehouse-mobile_desc": "Scanner-App für die Effizienz des Lagerpersonals.", "proj-getir-warehouse-mobile_imp1_v": "+30%", "proj-getir-warehouse-mobile_imp1_l": "Picking-Speed", "proj-getir-warehouse-mobile_imp2_v": "-50%", "proj-getir-warehouse-mobile_imp2_l": "Fehlerrate",
         "proj-getir-courier_label": "LOGISTIK", "proj-getir-courier_title": "Kurier-Zuweisungsalgo", "proj-getir-courier_desc": "Intelligentes Matching-System für Kuriere und Fehlartikel-Szenarien.", "proj-getir-courier_imp1_v": "-60%", "proj-getir-courier_imp1_l": "Blockierzeit", "proj-getir-courier_imp2_v": "Dynamisch", "proj-getir-courier_imp2_l": "Routing",
         "proj-feedapp-admin_label": "B2B SAAS", "proj-feedapp-admin_title": "Global Admin Panel", "proj-feedapp-admin_desc": "End-to-End-Management für Bestand, Kampagnen und Bestellungen.", "proj-feedapp-admin_imp1_v": "1.240", "proj-feedapp-admin_imp1_l": "Händler", "proj-feedapp-admin_imp2_v": "$84K", "proj-feedapp-admin_imp2_l": "Tages-GMV",
+        "proj-global-admin-web_label": "SaaS & E-Commerce", "proj-global-admin-web_title": "Globales Admin-Panel", "proj-global-admin-web_desc": "Umfassendes Dashboard zur Verwaltung multiregionaler E-Commerce-Aktivitäten. Mit Echtzeit-KPI-Tracking, Workflows für Bestellprobleme und dynamischer Kampagnen-/Produktverwaltung.", "proj-global-admin-web_imp1_v": "+45%", "proj-global-admin-web_imp1_l": "Betriebliche Effizienz", "proj-global-admin-web_imp2_v": "-30%", "proj-global-admin-web_imp2_l": "Lösungszeit",
         "proj-feedapp-vendor_label": "HÄNDLER-TECH", "proj-feedapp-vendor_title": "Händler Mobile App", "proj-feedapp-vendor_desc": "Self-Service-Plattform für lokale Verkäufer zur Geschäftsverwaltung.", "proj-feedapp-vendor_imp1_v": "+35%", "proj-feedapp-vendor_imp1_l": "Umsatzwachstum", "proj-feedapp-vendor_imp2_v": "Live", "proj-feedapp-vendor_imp2_l": "Bestandstracking",
         "proj-feedapp-eco-web_label": "ECOMMERCE", "proj-feedapp-eco-web_title": "Storefront Website", "proj-feedapp-eco-web_desc": "B2C E-Commerce Plattform mit wachstumsorientierten UX-Optimierungen.", "proj-feedapp-eco-web_imp1_v": "+50%", "proj-feedapp-eco-web_imp1_l": "SEO-Traffic", "proj-feedapp-eco-web_imp2_v": "Optimiert", "proj-feedapp-eco-web_imp2_l": "Checkout",
         "proj-feedapp-courier_label": "LIEFERUNG", "proj-feedapp-courier_title": "FeedApp Kurier", "proj-feedapp-courier_desc": "App für die letzte Meile mit Echtzeit-Tracking.", "proj-feedapp-courier_imp1_v": "Live", "proj-feedapp-courier_imp1_l": "Tracking", "proj-feedapp-courier_imp2_v": "Digital", "proj-feedapp-courier_imp2_l": "Betrieb",
@@ -247,6 +257,8 @@ const translations = {
         avail_1: "🚀 Produktrollen in frühen und Wachstumsphasen", avail_2: "🌍 B2B- oder B2C-Produkte mit globalem Einfluss",
         avail_3: "✈️ Remote- oder hybride Arbeitsmöglichkeiten", avail_4: "🤝 Teams mit starker Produktkultur",
         avail_btn: "Nachricht senden",
+        podcast_yt_label: "YouTube", podcast_yt_desc: "Producman Podcast", podcast_yt_cta: "Auf YouTube ansehen →",
+        podcast_spot_label: "Spotify", podcast_spot_desc: "Producman Podcast", podcast_spot_cta: "Auf Spotify anhören →",
         footer_copy: "© 2026 — Alle Rechte vorbehalten.",
         footer_note: "Dieses Portfolio spiegelt allgemeine Methodik, erworbene Fähigkeiten und anonymisierte Geschäftsergebnisse wider. Firmennamen und vertrauliche Geschäftsdaten wurden bewusst weggelassen."
     }

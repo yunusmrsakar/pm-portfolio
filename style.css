@@ -185,8 +185,56 @@ h4 {
   color: white;
 }
 
+/* Nav Social Links */
+.nav-social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 8px;
+  padding-right: 12px;
+  border-right: 1px solid var(--border);
+}
+
+.nav-social-link {
+  color: var(--text-3);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-social-link:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.nav-social-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.mobile-social-wrap {
+  display: flex;
+  gap: 12px;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1PX solid var(--border);
+  align-items: center;
+}
+
+.mobile-social-link {
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+}
+
+.mobile-social-link:hover {
+  color: var(--text);
+}
+
 .mobile-lang-switcher {
   display: flex;
+  align-items: center;
   gap: 4px;
   margin-bottom: 12px;
   padding: 4px;
@@ -1239,9 +1287,21 @@ h4 {
 }
 
 .linkedin-icon {
-  background: rgba(10, 102, 194, 0.15);
+  background: rgba(10, 102, 194, 0.1);
   color: #0a66c2;
-  border: 1px solid rgba(10, 102, 194, 0.2);
+  border-color: rgba(10, 102, 194, 0.2);
+}
+
+.youtube-icon {
+  background: rgba(255, 0, 0, 0.1);
+  color: #FF0000;
+  border-color: rgba(255, 0, 0, 0.2);
+}
+
+.spotify-icon {
+  background: rgba(29, 185, 84, 0.1);
+  color: #1DB954;
+  border-color: rgba(29, 185, 84, 0.2);
 }
 
 .email-icon {
