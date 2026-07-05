@@ -42,7 +42,7 @@ const translations = {
         exp3_a2: "Launched Courier App v2; in \"missing item\" scenarios, couriers were blocked until process completion — redesigning the assignment mechanism reduced resolution time by <strong>60%</strong> and field complaints by <strong>50%</strong>",
         exp3_a3: "Recognized as the <strong>first person promoted</strong> on the product team due to high-impact contributions",
 
-        exp4_role: "Senior Strategic Planning Specialist", exp4_company: "Fintech Division of One of Turkey's Major Banks — Istanbul", exp4_period: "08/2018 — 09/2020",
+        exp4_role: "Product Manager", exp4_company: "Fintech Division of One of Turkey's Major Banks — Istanbul", exp4_period: "08/2018 — 09/2020",
         exp4_desc: "I led strategic planning for critical financial products including payment systems, ATM strategy and branch operations, working across a broad impact area from competitor analysis to customer acquisition.",
         exp4_a1: "When competitors moved toward ATM partnerships, I calculated potential market loss and developed a counter-strategy: data-driven answers to ATM placement and institutional partnership questions",
         exp4_a2: "Together with the payroll team, I designed an <strong>algorithm that automatically generates proposals</strong> based on company size and expected revenue — driving a <strong>25% increase</strong> in customer acquisition",
@@ -130,7 +130,7 @@ const translations = {
         exp3_a2: "Kurye Uygulaması v2'yi hayata geçirdim; \"missing item\" senaryosunda kuryenin bloklandığı sorun, kurye atama mekanizması yeniden tasarlanarak çözüldü — çözüm süresi <strong>%60 kısaldı</strong>, şikayetler <strong>%50 azaldı</strong>",
         exp3_a3: "Yüksek etki katkıları nedeniyle ürün ekibinde <strong>ilk terfi alan kişi</strong> olarak tanındım",
 
-        exp4_role: "Kıdemli Stratejik Planlama Uzmanı", exp4_company: "Türkiye'nin Büyük Bankalarından Birinin Fintech Birimi — İstanbul", exp4_period: "08/2018 — 09/2020",
+        exp4_role: "Product Manager", exp4_company: "Türkiye'nin Büyük Bankalarından Birinin Fintech Birimi — İstanbul", exp4_period: "08/2018 — 09/2020",
         exp4_desc: "Ödeme sistemleri, ATM stratejisi ve şube operasyonlarını kapsayan kritik finansal ürünlerin stratejik planlamasını yürüttüm. Rakip analizinden strateji belirlemeye, operasyonel dönüşümden müşteri kazanımına kadar geniş bir etki alanında çalıştım.",
         exp4_a1: "Rakiplerin ATM ortaklığına yöneldiği dönemde olası pazar kaybını hesaplayarak karşı strateji geliştirdim: hangi noktaya hangi ATM konuşlanacak ve kimlerle iş birliği yapılacak sorularını veriye dayalı yanıtladım",
         exp4_a2: "Payroll ekibiyle birlikte, şirket büyüklüğüne ve beklenen getiriye göre <strong>otomatik teklif üreten algoritma</strong> tasarladım — müşteri kazanımında <strong>%25 artış</strong> sağladı",
@@ -218,7 +218,7 @@ const translations = {
         exp3_a2: "Startete Courier App v2; beim \"Missing Item\"-Szenario wurden Kuriere blockiert — Redesign des Zuweisungsmechanismus reduzierte Lösungszeit um <strong>60%</strong> und Beschwerden um <strong>50%</strong>",
         exp3_a3: "Als <strong>erste beförderte Person</strong> im Produktteam aufgrund von High-Impact-Beiträgen anerkannt",
 
-        exp4_role: "Senior Strategic Planning Specialist", exp4_company: "Fintech-Abteilung einer türkischen Großbank — Istanbul", exp4_period: "08/2018 — 09/2020",
+        exp4_role: "Product Manager", exp4_company: "Fintech-Abteilung einer türkischen Großbank — Istanbul", exp4_period: "08/2018 — 09/2020",
         exp4_desc: "Ich leitete die strategische Planung für Zahlungssysteme, ATM-Strategie und Filialoperationen und arbeitete von der Wettbewerbsanalyse bis zur Kundengewinnung.",
         exp4_a1: "Als Wettbewerber ATM-Partnerschaften eingingen, berechnete ich den potenziellen Marktanteilsverlust und entwickelte eine Gegenstrategie mit datengesteuerten ATM-Platzierungs- und Partnerschaftsentscheidungen",
         exp4_a2: "Mit dem Payroll-Team entwickelte ich einen <strong>Algorithmus zur automatischen Angebotserstellung</strong> basierend auf Unternehmensgröße und erwartetem Umsatz — <strong>25% Steigerung</strong> der Kundengewinnung",
