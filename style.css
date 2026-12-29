@@ -848,7 +848,7 @@ h4 {
 
 .timeline {
   position: relative;
-  max-width: 860px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
@@ -942,9 +942,8 @@ h4 {
 }
 
 .timeline-achievements li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  position: relative;
+  padding-left: 20px;
   font-size: 0.9rem;
   color: var(--text-2);
 }
@@ -952,8 +951,9 @@ h4 {
 .timeline-achievements li::before {
   content: '▸';
   color: var(--primary-light);
-  flex-shrink: 0;
-  margin-top: 1px;
+  position: absolute;
+  left: 0;
+  top: 0;
 }
 
 .timeline-tags {

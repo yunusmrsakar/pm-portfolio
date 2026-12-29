@@ -2,21 +2,39 @@
 <title>PrimeLister Billing Prototypes</title>
 <style>
 *{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;margin:0;background:#f2f5f8;color:#122b45}
-header{background:#122b45;color:#fff;padding:42px 6vw}header h1{font-size:clamp(28px,5vw,52px);margin:.2em 0}header p{color:#c9d6e3;max-width:760px;line-height:1.55}
-main{max-width:1100px;margin:auto;padding:28px 20px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+header{background:#122b45;color:#fff;padding:42px 20px}header>*{max-width:1100px;margin-left:auto;margin-right:auto}header h1{font-size:clamp(28px,5vw,52px);margin:.2em 0}header p{color:#c9d6e3;max-width:760px;line-height:1.55}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
 .card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px #122b4514}.card h2{margin-top:0}.muted{color:#5a6b7b;line-height:1.5}
 .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e5ebf0}.total{font-size:22px;font-weight:800}
 button{background:#0e7c7b;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
-button.ghost{background:#fff;color:#122b45;border:1px solid #cbd6df}input,select{width:100%;padding:11px;border:1px solid #cbd6df;border-radius:10px;margin:6px 0 12px}
+button.ghost{background:#fff;color:#122b45;border:1px solid #cbd6df}input[type=number],select{width:100%;}input[type=checkbox]{width:auto;margin-right:8px;vertical-align:top}input,select{padding:11px;border:1px solid #cbd6df;border-radius:10px;margin:6px 0 12px}
 .notice{background:#e8f6f5;border-left:4px solid #0e7c7b;padding:13px;border-radius:10px;line-height:1.5}.warn{background:#fff3e6;border-color:#e88b2e}
 .chat{background:#f2f5f8;border-radius:14px;padding:14px;min-height:130px;line-height:1.55}.chat p{margin:.4em 0}.small{font-size:13px;color:#5a6b7b}
 </style></head><body>
 <header><div>PRIMELISTER CASE PROTOTYPES</div><h1>Remove the causes, not just the tickets.</h1>
 <p>Interactive concepts by Yunus Emre Sakar for the Beta.Limited Senior Product Manager assignment. Illustrative data only.</p></header>
 <main><div class="grid">
-<section class="card"><h2>1. One billing screen, one payment</h2><p class="muted">Toggle modules. The customer always sees one total and one next charge.</p>
-<div id="mods"></div><div class="row total"><span>One monthly payment</span><span id="total"></span></div>
-<p class="notice">Next charge: <b id="nextTotal"></b> on 15 Jan 2027. We will email you 3 days before.</p></section>
+<section class="card" style="grid-column:1/-1"><h2>1. One billing screen, one payment</h2>
+<p class="muted">Everything in one place: adjust modules, see the prorated effect instantly, and always know the single next charge. Try changing closets or toggling a module.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
+<div>
+<div class="row"><label><input type="checkbox" id="m-cross" checked onchange="billing()"> <b>Cross-Lister</b><br><span class="small">Cross-listing, delist sync, bulk edits</span></label><b>$49.99/mo</b></div>
+<div class="row"><label><input type="checkbox" id="m-posh" checked onchange="billing()"> <b>Poshmark Automation</b><br><span class="small">Sharing, offers, closet following</span></label><span style="text-align:right"><select id="closets" onchange="billing()" style="width:auto;margin:0"><option value="1">1 closet</option><option value="2">2 closets</option><option value="3" selected>3 closets</option><option value="5">5 closets</option></select><br><b id="poshPrice"></b></span></div>
+<div class="row"><label><input type="checkbox" id="m-ebay" onchange="billing()"> <b>eBay Automation</b><br><span class="small">Relisting and offer automation</span></label><b>$15.00/mo</b></div>
+<div class="row"><label><input type="checkbox" id="m-depop" onchange="billing()"> <b>Depop Automation</b><br><span class="small">Refresh and boost automation</span></label><b>$15.00/mo</b></div>
+<div class="row"><span>Billing cycle</span><select id="cycle" onchange="billing()" style="width:auto;margin:0"><option value="monthly" selected>Monthly</option><option value="annual">Annual, 2 months free</option></select></div>
+</div>
+<div>
+<div class="notice" id="summary"></div>
+<p class="small" id="proration"></p>
+<button onclick="alert('Changes saved. One confirmation email with the new total and next charge date is on its way.')">Save changes</button>
+<button class="ghost" onclick="alert('Pause stops the next charge and keeps your listings and settings for up to 3 months.')">Pause plan</button>
+<button class="ghost" onclick="document.querySelectorAll('.card')[1].scrollIntoView({behavior:'smooth'})">Cancel</button>
+<div class="row" style="margin-top:14px"><span>Payment method</span><b>Visa ending 4242</b></div>
+<div class="row"><span>Last invoice</span><b>$114.99, 15 Dec 2026</b></div>
+<div class="row"><span>Renewal warning</span><b>Email 7 and 3 days before</b></div>
+</div>
+</div></section>
 
 <section class="card"><h2>2. Cancellation that completes</h2><p class="muted">Two clear steps, then proof. No retention wall before confirmation.</p>
 <div id="cancelBox"><p><b>Step 1 of 2:</b> Cancel Cross-Lister?</p>
@@ -45,12 +63,24 @@ button.ghost{background:#fff;color:#122b45;border:1px solid #cbd6df}input,select
 <p class="small">Guardrails: refund rate and trial-to-paid conversion monitored weekly.</p></section>
 </div></main>
 <script>
-const modules=[["Cross-Lister",49.99,true],["Poshmark Automation, 3 closets",65,true],["eBay Automation",15,false],["Depop Automation",15,false]];
-function renderMods(){const box=document.getElementById('mods');box.innerHTML='';let total=0;
-modules.forEach((m,i)=>{if(m[2])total+=m[1];const d=document.createElement('div');d.className='row';
-d.innerHTML=`<label><input type="checkbox" ${m[2]?'checked':''} onchange="modules[${i}][2]=this.checked;renderMods()"> ${m[0]}</label><b>$${m[1].toFixed(2)}</b>`;box.appendChild(d);});
-document.getElementById('total').textContent='$'+total.toFixed(2);document.getElementById('nextTotal').textContent='$'+total.toFixed(2);}
-renderMods();
+function billing(){
+const poshPrices={1:25,2:45,3:65,5:95};
+const closets=+document.getElementById('closets').value;
+const posh=poshPrices[closets];
+document.getElementById('poshPrice').textContent='$'+posh.toFixed(2)+'/mo';
+let total=0;const lines=[];
+if(document.getElementById('m-cross').checked){total+=49.99;lines.push('Cross-Lister $49.99');}
+if(document.getElementById('m-posh').checked){total+=posh;lines.push('Poshmark Automation ('+closets+' closets) $'+posh.toFixed(2));}
+if(document.getElementById('m-ebay').checked){total+=15;lines.push('eBay Automation $15.00');}
+if(document.getElementById('m-depop').checked){total+=15;lines.push('Depop Automation $15.00');}
+const annual=document.getElementById('cycle').value==='annual';
+const charge=annual?total*10:total;
+const oldTotal=114.99;
+document.getElementById('summary').innerHTML='<b>One '+(annual?'annual':'monthly')+' payment: $'+charge.toFixed(2)+'</b><br>'+(lines.length?lines.join('<br>'):'No modules selected')+'<br><br>Next charge: <b>$'+charge.toFixed(2)+' on 15 Jan 2027</b>. We email you 7 and 3 days before, with a direct link to change or cancel.';
+const diff=total-oldTotal;
+document.getElementById('proration').textContent=diff===0?'No change to your current plan.':('Change vs current plan: '+(diff>0?'+':'')+'$'+diff.toFixed(2)+' per month. Any difference for the remaining 17 days of this cycle is prorated on the next single invoice, never as a surprise separate charge.');
+}
+billing();
 function cancelStep(){document.getElementById('cancelBox').innerHTML=`<p><b>Step 2 of 2:</b> Confirm cancellation?</p><p class="muted">Access continues until 14 Feb 2027. No further charges after that.</p><button onclick="cancelDone()">Confirm cancellation</button>`;}
 function cancelDone(){document.getElementById('cancelBox').innerHTML=`<p class="notice"><b>Cancelled. Proof sent to your email.</b><br>Effective date: 14 Feb 2027. Confirmation code: CNL-2027-0142.</p><button class="ghost" onclick="resetCancel()">Restart demo</button>`;}
 function resetCancel(){document.getElementById('cancelBox').innerHTML=`<p><b>Step 1 of 2:</b> Cancel Cross-Lister?</p><button onclick="cancelStep()">Yes, continue</button><button class="ghost" onclick="resetCancel()">Keep my plan</button>`;}
