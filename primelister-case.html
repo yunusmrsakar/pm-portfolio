@@ -353,12 +353,26 @@ footer{border-top:1px solid var(--line);background:#fff}
       <p class="section-sub">Warnings before money moves, with the exact amount, the date, an estimated local-currency total and a direct way out.</p>
       <section class="card concept grow" aria-label="Renewal warning prototype">
         <div class="notice-mail">
-          <div class="mail-head">From <b>PrimeLister Billing</b> · 8 Jan 2027<br>Subject: <b>Your annual plan renews in 7 days</b></div>
+          <div class="mail-head">From <b>PrimeLister Billing</b> · 8 Jan 2027<br>Subject: <b>Your year with Cross-Lister, and your renewal on 15 Jan</b></div>
           <div class="mail-body">
-            <span class="warn-tag">Action only if you want to change</span>
-            <div class="big">$399.96 on 15 Jan 2027</div>
-            <p style="margin:10px 0 0;color:var(--muted)">Cross-Lister annual plan, Visa ending 4242. Estimated local amount <b style="color:var(--ink)">€367.96</b> including conversion, so there is no surprise on your statement. We will remind you again on 12 Jan.</p>
-            <p style="margin:10px 0 0;color:var(--muted)">In the last 12 months Cross-Lister kept <b style="color:var(--ink)">1,240 listings</b> in sync across your marketplaces and delisted sold items automatically.</p>
+            <span class="warn-tag">Renews in 7 days</span>
+            <div class="big">What Cross-Lister did for you this year</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0">
+              <div style="background:#f6faf9;border:1px solid #cfe6e3;border-radius:12px;padding:14px">
+                <div style="font-size:24px;font-weight:850;letter-spacing:-.01em">1,240</div>
+                <div style="color:var(--muted);font-size:13px;line-height:1.45;margin-top:3px">listings kept in sync across your marketplaces</div>
+              </div>
+              <div style="background:#f6faf9;border:1px solid #cfe6e3;border-radius:12px;padding:14px">
+                <div style="font-size:24px;font-weight:850;letter-spacing:-.01em">318</div>
+                <div style="color:var(--muted);font-size:13px;line-height:1.45;margin-top:3px">sold items delisted automatically, no double sales</div>
+              </div>
+              <div style="background:#f6faf9;border:1px solid #cfe6e3;border-radius:12px;padding:14px">
+                <div style="font-size:24px;font-weight:850;letter-spacing:-.01em">~26h</div>
+                <div style="color:var(--muted);font-size:13px;line-height:1.45;margin-top:3px">of manual relisting and checking saved</div>
+              </div>
+            </div>
+            <p style="margin:0;color:var(--muted)">Your Cross-Lister annual plan renews on <b style="color:var(--ink)">15 Jan 2027</b> for <b style="color:var(--ink)">$399.96</b> on Visa ending 4242, an estimated <b style="color:var(--ink)">€367.96</b> including conversion, so there is no surprise on your statement. We will remind you again on 12 Jan.</p>
+            <p style="margin:12px 0 0;font-size:13px;color:var(--faint);line-height:1.6">Changed your mind? You can <a href="#concept-cancel" style="color:var(--muted);text-decoration:underline">cancel or pause anytime before 15 Jan</a>, in two steps with written proof, and nothing will be charged.</p>
           </div>
         </div>
         <div class="timeline" aria-hidden="true">
@@ -368,7 +382,7 @@ footer{border-top:1px solid var(--line);background:#fff}
         </div>
         <div class="btn-row">
           <button class="btn" onclick="renewalChoice(true)">Keep renewal</button>
-          <button class="btn danger-ghost" onclick="renewalChoice(false)">Cancel before renewal</button>
+          <button class="btn danger-ghost" onclick="renewalChoice(false)">Cancel or pause</button>
         </div>
         <div class="toast info" id="renewal-toast" role="status"></div>
       </section>
