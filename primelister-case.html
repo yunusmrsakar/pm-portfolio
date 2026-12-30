@@ -1,95 +1,592 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PrimeLister Billing Prototypes</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimeLister Billing Prototypes · Yunus Emre Sakar</title>
+<meta name="description" content="Interactive billing experience concepts for the Beta.Limited Senior Product Manager assignment. Illustrative data only.">
 <style>
-*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;margin:0;background:#f2f5f8;color:#122b45}
-header{background:#122b45;color:#fff;padding:42px 20px}header>*{max-width:1100px;margin-left:auto;margin-right:auto}header h1{font-size:clamp(28px,5vw,52px);margin:.2em 0}header p{color:#c9d6e3;max-width:760px;line-height:1.55}
-main{max-width:1100px;margin:auto;padding:28px 20px 60px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
-.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px #122b4514}.card h2{margin-top:0}.muted{color:#5a6b7b;line-height:1.5}
-.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #e5ebf0}.total{font-size:22px;font-weight:800}
-button{background:#0e7c7b;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
-button.ghost{background:#fff;color:#122b45;border:1px solid #cbd6df}input[type=number],select{width:100%;}input[type=checkbox]{width:auto;margin-right:8px;vertical-align:top}input,select{padding:11px;border:1px solid #cbd6df;border-radius:10px;margin:6px 0 12px}
-.notice{background:#e8f6f5;border-left:4px solid #0e7c7b;padding:13px;border-radius:10px;line-height:1.5}.warn{background:#fff3e6;border-color:#e88b2e}
-.chat{background:#f2f5f8;border-radius:14px;padding:14px;min-height:130px;line-height:1.55}.chat p{margin:.4em 0}.small{font-size:13px;color:#5a6b7b}
-</style></head><body>
-<header><div>PRIMELISTER CASE PROTOTYPES</div><h1>Remove the causes, not just the tickets.</h1>
-<p>Interactive concepts by Yunus Emre Sakar for the Beta.Limited Senior Product Manager assignment. Illustrative data only.</p></header>
-<main><div class="grid">
-<section class="card" style="grid-column:1/-1"><h2>1. One billing screen, one payment</h2>
-<p class="muted">Everything in one place: adjust modules, see the prorated effect instantly, and always know the single next charge. Try changing closets or toggling a module.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px">
-<div>
-<div class="row"><label><input type="checkbox" id="m-cross" checked onchange="billing()"> <b>Cross-Lister</b><br><span class="small">Cross-listing, delist sync, bulk edits</span></label><b>$49.99/mo</b></div>
-<div class="row"><label><input type="checkbox" id="m-posh" checked onchange="billing()"> <b>Poshmark Automation</b><br><span class="small">Sharing, offers, closet following</span></label><span style="text-align:right"><select id="closets" onchange="billing()" style="width:auto;margin:0"><option value="1">1 closet</option><option value="2">2 closets</option><option value="3" selected>3 closets</option><option value="5">5 closets</option></select><br><b id="poshPrice"></b></span></div>
-<div class="row"><label><input type="checkbox" id="m-ebay" onchange="billing()"> <b>eBay Automation</b><br><span class="small">Relisting and offer automation</span></label><b>$15.00/mo</b></div>
-<div class="row"><label><input type="checkbox" id="m-depop" onchange="billing()"> <b>Depop Automation</b><br><span class="small">Refresh and boost automation</span></label><b>$15.00/mo</b></div>
-<div class="row"><span>Billing cycle</span><select id="cycle" onchange="billing()" style="width:auto;margin:0"><option value="monthly" selected>Monthly</option><option value="annual">Annual, 2 months free</option></select></div>
-</div>
-<div>
-<div class="notice" id="summary"></div>
-<p class="small" id="proration"></p>
-<button onclick="alert('Changes saved. One confirmation email with the new total and next charge date is on its way.')">Save changes</button>
-<button class="ghost" onclick="alert('Pause stops the next charge and keeps your listings and settings for up to 3 months.')">Pause plan</button>
-<button class="ghost" onclick="document.querySelectorAll('.card')[1].scrollIntoView({behavior:'smooth'})">Cancel</button>
-<div class="row" style="margin-top:14px"><span>Payment method</span><b>Visa ending 4242</b></div>
-<div class="row"><span>Last invoice</span><b>$114.99, 15 Dec 2026</b></div>
-<div class="row"><span>Renewal warning</span><b>Email 7 and 3 days before</b></div>
-</div>
-</div></section>
-
-<section class="card"><h2>2. Cancellation that completes</h2><p class="muted">Two clear steps, then proof. No retention wall before confirmation.</p>
-<div id="cancelBox"><p><b>Step 1 of 2:</b> Cancel Cross-Lister?</p>
-<button onclick="cancelStep()">Yes, continue</button><button class="ghost" onclick="resetCancel()">Keep my plan</button></div></section>
-
-<section class="card"><h2>3. Self-serve refund calculator</h2><p class="muted">Annual plan goodwill rule: pay the monthly rate for months used, refund the rest.</p>
-<label>Annual amount paid ($)<input id="paid" type="number" value="400"></label>
-<label>Monthly rate ($)<input id="monthly" type="number" value="49.99"></label>
-<label>Months used<input id="used" type="number" value="2" min="0" max="12"></label>
-<button onclick="refund()">Calculate my refund</button><p id="refundOut" class="notice" style="display:none"></p></section>
-
-<section class="card"><h2>4. No surprise renewal</h2><p class="notice warn"><b>Your annual plan renews in 7 days.</b><br>Amount: $400.00 on 5 Jan 2027. Estimated local amount: €368.40 including conversion.</p>
-<button onclick="alert('Renewal reminder set. You can cancel or pause anytime before 5 Jan.')">Keep renewal</button>
-<button class="ghost" onclick="alert('You would go to the two step cancellation flow, with instant proof.')">Cancel before renewal</button></section>
-
-<section class="card"><h2>5. Weekend help with rules</h2><p class="muted">The assistant applies published rules instantly and escalates exceptions to the on-call human.</p>
-<div class="chat" id="chat"><p><b>Assistant:</b> Hi, I can check a charge, start a refund, or confirm a cancellation. What happened?</p></div>
-<button onclick="chatReply('refund')">I want a refund</button><button onclick="chatReply('charge')">I do not recognise a charge</button>
-<button class="ghost" onclick="chatReply('human')">Talk to a human</button></section>
-
-<section class="card"><h2>Expected result in one quarter</h2>
-<div class="row"><span>Chargeback rate</span><b>0.46% to below 0.30%</b></div>
-<div class="row"><span>Billing ticket share</span><b>27% to below 19%</b></div>
-<div class="row"><span>Renewal refund requests</span><b>58% to 35-40%</b></div>
-<div class="row"><span>Refund first response</span><b>38h to under 4h</b></div>
-<p class="small">Guardrails: refund rate and trial-to-paid conversion monitored weekly.</p></section>
-</div></main>
-<script>
-function billing(){
-const poshPrices={1:25,2:45,3:65,5:95};
-const closets=+document.getElementById('closets').value;
-const posh=poshPrices[closets];
-document.getElementById('poshPrice').textContent='$'+posh.toFixed(2)+'/mo';
-let total=0;const lines=[];
-if(document.getElementById('m-cross').checked){total+=49.99;lines.push('Cross-Lister $49.99');}
-if(document.getElementById('m-posh').checked){total+=posh;lines.push('Poshmark Automation ('+closets+' closets) $'+posh.toFixed(2));}
-if(document.getElementById('m-ebay').checked){total+=15;lines.push('eBay Automation $15.00');}
-if(document.getElementById('m-depop').checked){total+=15;lines.push('Depop Automation $15.00');}
-const annual=document.getElementById('cycle').value==='annual';
-const charge=annual?total*10:total;
-const oldTotal=114.99;
-document.getElementById('summary').innerHTML='<b>One '+(annual?'annual':'monthly')+' payment: $'+charge.toFixed(2)+'</b><br>'+(lines.length?lines.join('<br>'):'No modules selected')+'<br><br>Next charge: <b>$'+charge.toFixed(2)+' on 15 Jan 2027</b>. We email you 7 and 3 days before, with a direct link to change or cancel.';
-const diff=total-oldTotal;
-document.getElementById('proration').textContent=diff===0?'No change to your current plan.':('Change vs current plan: '+(diff>0?'+':'')+'$'+diff.toFixed(2)+' per month. Any difference for the remaining 17 days of this cycle is prorated on the next single invoice, never as a surprise separate charge.');
+:root{
+  --navy:#10263d; --navy-2:#16324f; --ink:#1d2f42; --muted:#5b6d7f; --faint:#8496a8;
+  --teal:#0b6e6d; --teal-bright:#0e8584; --teal-soft:#e6f4f3;
+  --amber:#b96a12; --amber-soft:#fdf1e2; --red:#b3372a; --green:#1c7c4d; --green-soft:#e7f5ec;
+  --bg:#eef2f6; --card:#ffffff; --line:#dde6ee; --line-strong:#c6d3df;
+  --radius:16px; --shadow:0 1px 2px rgba(16,38,61,.05),0 10px 30px rgba(16,38,61,.07);
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid rgba(14,133,132,.45);outline-offset:2px;border-radius:6px}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(16,38,61,.97);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.topbar-inner{max-width:1140px;margin:0 auto;padding:0 24px;height:58px;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px;color:#fff;text-decoration:none}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--teal-bright),#14a3a2);display:grid;place-items:center;font-size:15px;font-weight:900}
+.topnav{display:flex;gap:22px;font-size:14px;color:#b9c9d9}
+.topnav span{padding:6px 2px}
+.topnav .active{color:#fff;font-weight:700;border-bottom:2px solid var(--teal-bright)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13.5px;color:#b9c9d9}
+.badge{border:1px solid rgba(255,255,255,.35);color:#dce8f2;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;letter-spacing:.02em}
+.avatar{width:32px;height:32px;border-radius:50%;background:#e8b34b;color:#4a3503;display:grid;place-items:center;font-weight:800;font-size:13px}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,#1a425f 100%);color:#fff}
+.hero-inner{max-width:1140px;margin:0 auto;padding:52px 24px 46px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:#5fd3d1;text-transform:uppercase;margin:0 0 14px}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;font-weight:850}
+.hero p.lead{color:#c3d4e4;font-size:17px;line-height:1.6;margin:0;max-width:600px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 13px;font-size:13px;color:#dce8f2}
+.hero-stats{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:20px 22px}
+.hero-stats h2{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#9fb8cc;margin:0 0 14px}
+.hero-stats .stat{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:#c3d4e4}
+.hero-stats .stat:first-of-type{border-top:0}
+.hero-stats .stat b{color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+
+/* ---------- Layout ---------- */
+main{max-width:1140px;margin:0 auto;padding:34px 24px 70px}
+.section-head{display:flex;align-items:baseline;gap:14px;margin:0 0 6px}
+.section-head .num{flex:none;width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;transform:translateY(6px)}
+.section-head h2{font-size:23px;letter-spacing:-.01em;margin:0}
+.section-sub{color:var(--muted);line-height:1.6;margin:0 0 20px 44px;max-width:760px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.grid-2 .section-sub{margin-bottom:18px}
+.stack{display:flex;flex-direction:column}
+.grow{flex:1}
+
+/* ---------- Billing screen ---------- */
+.billing{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);overflow:hidden}
+.billing-main{padding:26px 28px}
+.billing-side{background:var(--navy);color:#fff;padding:26px 28px;display:flex;flex-direction:column}
+.account-line{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:13.5px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--line)}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}
+.module{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.module:last-of-type{border-bottom:0}
+.module-info{flex:1;min-width:0}
+.module-info b{font-size:16px}
+.module-info span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.45}
+.module-price{text-align:right;font-variant-numeric:tabular-nums}
+.module-price b{font-size:16px}
+.module-price span{display:block;color:var(--faint);font-size:12.5px;margin-top:2px}
+.switch{position:relative;flex:none;width:48px;height:28px}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch .track{position:absolute;inset:0;background:#c9d6e2;border-radius:999px;transition:background .18s;pointer-events:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(16,38,61,.35);transition:transform .18s}
+.switch input:checked + .track{background:var(--teal-bright)}
+.switch input:checked + .track::after{transform:translateX(20px)}
+.switch input:focus-visible + .track{outline:3px solid rgba(14,133,132,.45);outline-offset:2px}
+.module.off .module-info,.module.off .module-price{opacity:.45}
+select,input[type=number]{font:inherit;color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;padding:9px 11px;background:#fff}
+select{font-size:14px}
+.cycle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;flex-wrap:wrap}
+.cycle-row label{font-weight:700;font-size:14.5px}
+.segmented{display:inline-flex;background:#e8eef4;border-radius:11px;padding:4px}
+.segmented button{border:0;background:transparent;padding:8px 16px;border-radius:8px;font-weight:650;font-size:14px;color:var(--muted)}
+.segmented button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(16,38,61,.18)}
+.segmented .save{color:var(--teal);font-weight:800}
+
+.side-label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8fb0c9;margin:0 0 10px}
+.next-charge{font-size:38px;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.next-date{color:#c3d4e4;font-size:14.5px;margin:6px 0 20px;line-height:1.55}
+.line-items{border-top:1px solid rgba(255,255,255,.14);padding-top:14px;display:flex;flex-direction:column;gap:9px;font-size:14.5px}
+.line-items .li{display:flex;justify-content:space-between;gap:14px;color:#dce8f2;font-variant-numeric:tabular-nums}
+.line-items .li span:last-child{font-weight:700;color:#fff}
+.proration{font-size:13.5px;line-height:1.6;color:#a9c2d8;margin:16px 0 0}
+.sync{margin-top:20px;background:rgba(28,124,77,.16);border:1px solid rgba(94,209,154,.45);border-radius:12px;padding:13px 15px;font-size:13.5px;line-height:1.55;color:#d9f2e4}
+.sync b{color:#fff}
+.side-actions{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:10px}
+.btn{border:0;border-radius:11px;padding:13px 18px;font-weight:750;font-size:15px;background:var(--teal-bright);color:#fff;transition:background .15s,transform .05s}
+.btn:hover{background:#0c7473}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:#dce8f2;border:1px solid rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.light-ghost{background:#fff;color:var(--navy);border:1px solid var(--line-strong)}
+.btn.light-ghost:hover{background:#f4f8fb}
+.btn.danger-ghost{background:#fff;color:var(--red);border:1px solid #ecc4bf}
+.btn.danger-ghost:hover{background:#fdf3f2}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.toast{display:none;margin-top:14px;border-radius:11px;padding:13px 15px;font-size:14px;line-height:1.55}
+.toast.show{display:block}
+.toast.ok{background:var(--green-soft);border:1px solid #bfe3cf;color:#14532d}
+.toast.info{background:var(--teal-soft);border:1px solid #bfe0df;color:#0a4a49}
+.billing-side .toast.ok{background:rgba(28,124,77,.18);border-color:rgba(94,209,154,.5);color:#d9f2e4}
+.meta-rows{margin-top:22px;border-top:1px solid var(--line)}
+.meta-rows .row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.meta-rows .row span{color:var(--muted)}
+.meta-rows .row b{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- Concept cards ---------- */
+.concept{padding:26px 28px;display:flex;flex-direction:column}
+.progress{display:flex;gap:8px;margin-bottom:20px}
+.progress i{height:5px;flex:1;border-radius:99px;background:#e2eaf1}
+.progress i.done{background:var(--teal-bright)}
+.step-label{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.concept h3{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.concept p.body{color:var(--muted);line-height:1.6;margin:0 0 18px}
+.proof{background:var(--green-soft);border:1px solid #bfe3cf;border-radius:12px;padding:16px 18px;line-height:1.6;font-size:14.5px;color:#14532d}
+.proof code{background:#fff;border:1px solid #bfe3cf;border-radius:6px;padding:1px 7px;font-weight:750}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+.field input{width:100%;font-variant-numeric:tabular-nums}
+.field .hint{font-size:12.5px;color:var(--faint);margin-top:5px}
+.result-box{display:none;margin-top:18px;background:#f6faf9;border:1px solid #cfe6e3;border-radius:12px;padding:16px 18px}
+.result-box.show{display:block}
+.result-box .amount{font-size:28px;font-weight:850;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.result-box p{color:var(--muted);line-height:1.6;font-size:14px;margin:8px 0 0}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#e2eaf1;margin-top:14px}
+.bar i{display:block;height:100%}
+.bar .used{background:#c9d6e2}
+.bar .back{background:var(--teal-bright)}
+.bar-legend{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:7px}
+.notice-mail{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.notice-mail .mail-head{background:#f6f9fc;border-bottom:1px solid var(--line);padding:12px 16px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.notice-mail .mail-head b{color:var(--ink)}
+.notice-mail .mail-body{padding:16px;font-size:14.5px;line-height:1.65}
+.notice-mail .mail-body .big{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.warn-tag{display:inline-block;background:var(--amber-soft);color:var(--amber);border:1px solid #f0d9b8;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.timeline{display:flex;gap:0;margin:4px 0 20px}
+.timeline .t{flex:1;text-align:center;position:relative;padding-top:16px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.timeline .t::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#c9d6e2}
+.timeline .t::after{content:"";position:absolute;top:8px;left:calc(-50% + 8px);right:calc(50% + 8px);height:2px;background:#e2eaf1}
+.timeline .t:first-child::after{display:none}
+.timeline .t.now{color:var(--ink);font-weight:700}
+.timeline .t.now::before{background:var(--amber)}
+.chat{display:flex;flex-direction:column;gap:10px;background:#f6f9fc;border:1px solid var(--line);border-radius:14px;padding:16px;min-height:190px;margin-bottom:16px}
+.bubble{max-width:86%;padding:11px 14px;border-radius:14px;font-size:14.5px;line-height:1.55}
+.bubble.assistant{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.bubble.user{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.bubble .who{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.bubble.user .who{color:#9fb8cc}
+.quick{display:flex;gap:9px;flex-wrap:wrap}
+.quick button{border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:9px 15px;font-weight:650;font-size:14px;color:var(--navy)}
+.quick button:hover{border-color:var(--teal-bright);color:var(--teal)}
+
+/* ---------- Results band ---------- */
+.results{margin-top:52px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px 32px}
+.results h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+.results p.sub{color:#a9c2d8;margin:0 0 24px;line-height:1.6}
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.metric{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:13px;padding:18px}
+.metric .from-to{font-size:23px;font-weight:850;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.metric .from-to .arrow{color:#5fd3d1}
+.metric span{display:block;color:#a9c2d8;font-size:13.5px;line-height:1.5;margin-top:7px}
+.results .guard{color:#8fb0c9;font-size:13.5px;margin:20px 0 0;line-height:1.6}
+
+footer{border-top:1px solid var(--line);background:#fff}
+.footer-inner{max-width:1140px;margin:0 auto;padding:26px 24px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr;padding:40px 24px 36px}
+  .billing{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr 1fr}
+  .topnav{display:none}
+  .section-sub{margin-left:0}
+}
+@media (max-width:560px){
+  .results-grid{grid-template-columns:1fr}
+  .billing-main,.billing-side,.concept{padding:22px 20px}
+  .module{flex-wrap:wrap}
+  .topbar-right .badge{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#"><span class="brand-mark">P</span>PrimeLister</a>
+    <nav class="topnav" aria-label="Product">
+      <span>Listings</span><span>Automation</span><span class="active">Billing</span><span>Support</span>
+    </nav>
+    <div class="topbar-right">
+      <span class="badge">Case prototype</span>
+      <span>reseller@example.com</span>
+      <span class="avatar" aria-hidden="true">YS</span>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="kicker">PrimeLister · Billing experience</p>
+      <h1>Remove the causes, not just the tickets.</h1>
+      <p class="lead">Five interactive concepts for what billing should feel like when something goes wrong: one screen, one payment, proof when you cancel, refunds you can calculate yourself, and help that answers on weekends.</p>
+      <div class="hero-meta">
+        <span class="chip">By Yunus Emre Sakar</span>
+        <span class="chip">Beta.Limited Senior PM assignment</span>
+        <span class="chip">Illustrative data only</span>
+      </div>
+    </div>
+    <div class="hero-stats" aria-label="Expected result in one quarter">
+      <h2>Expected result · one quarter</h2>
+      <div class="stat"><span>Chargeback rate</span><b>0.46% → &lt;0.30%</b></div>
+      <div class="stat"><span>Billing share of tickets</span><b>27% → &lt;19%</b></div>
+      <div class="stat"><span>Refund first response</span><b>38h → &lt;4h</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1 · One billing screen -->
+  <div class="section-head"><span class="num">1</span><h2>One billing screen, one payment</h2></div>
+  <p class="section-sub">All modules, the total, the next charge and your access status in one place. Adjust anything and the single next payment updates instantly. No separate charges to decode later.</p>
+
+  <section class="card billing" aria-label="Billing screen prototype">
+    <div class="billing-main">
+      <div class="account-line">
+        <span><span class="status-dot"></span><b>Plan active</b></span>
+        <span>Account reseller@example.com</span>
+        <span>Customer since 2024</span>
+      </div>
+
+      <div class="module" id="mod-cross">
+        <label class="switch"><input type="checkbox" id="m-cross" checked onchange="billing()" aria-label="Cross-Lister module"><span class="track"></span></label>
+        <div class="module-info"><b>Cross-Lister</b><span>Cross-listing, delist sync and bulk edits across marketplaces.</span></div>
+        <div class="module-price"><b id="price-cross">$49.99</b><span id="per-cross">per month</span></div>
+      </div>
+
+      <div class="module" id="mod-posh">
+        <label class="switch"><input type="checkbox" id="m-posh" checked onchange="billing()" aria-label="Poshmark Automation module"><span class="track"></span></label>
+        <div class="module-info"><b>Poshmark Automation</b><span>Sharing, offers and closet following.</span>
+          <span style="margin-top:8px"><label for="closets" class="sr" style="font-weight:650;color:var(--ink)">Connected closets</label>
+          <select id="closets" onchange="billing()">
+            <option value="1">1 closet</option>
+            <option value="2">2 closets</option>
+            <option value="3" selected>3 closets</option>
+            <option value="5">5 closets</option>
+          </select></span>
+        </div>
+        <div class="module-price"><b id="price-posh">$65.00</b><span id="per-posh">per month</span></div>
+      </div>
+
+      <div class="module off" id="mod-ebay">
+        <label class="switch"><input type="checkbox" id="m-ebay" onchange="billing()" aria-label="eBay Automation module"><span class="track"></span></label>
+        <div class="module-info"><b>eBay Automation</b><span>Relisting and offer automation.</span></div>
+        <div class="module-price"><b id="price-ebay">$15.00</b><span id="per-ebay">per month</span></div>
+      </div>
+
+      <div class="module off" id="mod-depop">
+        <label class="switch"><input type="checkbox" id="m-depop" onchange="billing()" aria-label="Depop Automation module"><span class="track"></span></label>
+        <div class="module-info"><b>Depop Automation</b><span>Refresh and boost automation.</span></div>
+        <div class="module-price"><b id="price-depop">$15.00</b><span id="per-depop">per month</span></div>
+      </div>
+
+      <div class="cycle-row">
+        <label id="cycle-label">Billing cycle</label>
+        <div class="segmented" role="group" aria-labelledby="cycle-label">
+          <button type="button" id="cycle-monthly" aria-pressed="true" onclick="setCycle('monthly')">Monthly</button>
+          <button type="button" id="cycle-annual" aria-pressed="false" onclick="setCycle('annual')">Annual <span class="save">save up to 33%</span></button>
+        </div>
+      </div>
+
+      <div class="meta-rows">
+        <div class="row"><span>Payment method</span><b>Visa ending 4242</b></div>
+        <div class="row"><span>Last invoice</span><b>$114.99 · 15 Dec 2026 · Paid</b></div>
+        <div class="row"><span>Renewal warnings</span><b>Email on 8 Jan and 12 Jan</b></div>
+      </div>
+    </div>
+
+    <aside class="billing-side" aria-label="Next payment summary">
+      <p class="side-label" id="side-label">Your one monthly payment</p>
+      <div class="next-charge" id="next-charge">$114.99</div>
+      <p class="next-date" id="next-date">Next charge on <b>15 Jan 2027</b> to Visa ending 4242. We email you on 8 Jan and 12 Jan, with a direct link to change or cancel.</p>
+      <div class="line-items" id="line-items"></div>
+      <p class="proration" id="proration"></p>
+      <div class="sync" id="sync-status"><b>Payment and access in sync.</b><br>Last payment received 15 Dec, access active for every module above. If they ever disagree, we fix it automatically and tell you, before you have to write to us.</div>
+      <div class="side-actions">
+        <button class="btn" onclick="saveChanges()">Save changes</button>
+        <div class="btn-row">
+          <button class="btn ghost" style="flex:1" onclick="pausePlan()">Pause plan</button>
+          <button class="btn ghost" style="flex:1" onclick="document.getElementById('concept-cancel').scrollIntoView({behavior:'smooth'})">Cancel</button>
+        </div>
+        <div class="toast ok" id="billing-toast" role="status"></div>
+      </div>
+    </aside>
+  </section>
+
+  <div class="grid-2">
+    <!-- 2 · Cancellation -->
+    <div class="stack">
+      <div class="section-head"><span class="num">2</span><h2>Cancellation that completes</h2></div>
+      <p class="section-sub">Two clear steps, then proof. No retention wall before confirmation, no charge after a cancellation you completed.</p>
+      <section class="card concept grow" id="concept-cancel" aria-label="Cancellation prototype">
+        <div id="cancel-box"></div>
+      </section>
+    </div>
+
+    <!-- 3 · Refund calculator -->
+    <div class="stack">
+      <div class="section-head"><span class="num">3</span><h2>Self-serve refund calculator</h2></div>
+      <p class="section-sub">A published goodwill rule for annual plans replaces the subjective "feature usage" decline: pay the monthly rate for the months you used, get the rest back.</p>
+      <section class="card concept grow" aria-label="Refund calculator prototype">
+        <div class="field">
+          <label for="paid">Annual amount paid (USD)</label>
+          <input id="paid" type="number" value="399.96" min="0" step="0.01">
+          <div class="hint">Cross-Lister annual plan, charged 15 Dec 2026.</div>
+        </div>
+        <div class="field">
+          <label for="monthly">Monthly rate (USD)</label>
+          <input id="monthly" type="number" value="49.99" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label for="used">Months used</label>
+          <input id="used" type="number" value="2" min="0" max="12" step="1">
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="refund()">Calculate my refund</button>
+        </div>
+        <div class="result-box" id="refund-out" role="status"></div>
+      </section>
+    </div>
+
+    <!-- 4 · Renewal warning -->
+    <div class="stack">
+      <div class="section-head"><span class="num">4</span><h2>No surprise renewal</h2></div>
+      <p class="section-sub">Warnings before money moves, with the exact amount, the date, an estimated local-currency total and a direct way out.</p>
+      <section class="card concept grow" aria-label="Renewal warning prototype">
+        <div class="notice-mail">
+          <div class="mail-head">From <b>PrimeLister Billing</b> · 8 Jan 2027<br>Subject: <b>Your annual plan renews in 7 days</b></div>
+          <div class="mail-body">
+            <span class="warn-tag">Action only if you want to change</span>
+            <div class="big">$399.96 on 15 Jan 2027</div>
+            <p style="margin:10px 0 0;color:var(--muted)">Cross-Lister annual plan, Visa ending 4242. Estimated local amount <b style="color:var(--ink)">€367.96</b> including conversion, so there is no surprise on your statement. We will remind you again on 12 Jan.</p>
+          </div>
+        </div>
+        <div class="timeline" aria-hidden="true">
+          <div class="t now">8 Jan<br>First warning</div>
+          <div class="t">12 Jan<br>Second warning</div>
+          <div class="t">15 Jan<br>Charge</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="renewalChoice(true)">Keep renewal</button>
+          <button class="btn danger-ghost" onclick="renewalChoice(false)">Cancel before renewal</button>
+        </div>
+        <div class="toast info" id="renewal-toast" role="status"></div>
+      </section>
+    </div>
+
+    <!-- 5 · Weekend help -->
+    <div class="stack">
+      <div class="section-head"><span class="num">5</span><h2>Weekend help with rules</h2></div>
+      <p class="section-sub">A quarter of refund requests arrive between Friday evening and Monday morning. The assistant applies published rules instantly and escalates exceptions to the on-call human.</p>
+      <section class="card concept grow" aria-label="Weekend assistant prototype">
+        <div class="chat" id="chat" aria-live="polite">
+          <div class="bubble assistant"><span class="who">Assistant · Sat 10:24</span>Hi, I can check a charge, start a refund, or confirm a cancellation. What happened?</div>
+        </div>
+        <div class="quick">
+          <button type="button" onclick="chatReply('refund','I want a refund')">I want a refund</button>
+          <button type="button" onclick="chatReply('charge','I do not recognise a charge')">I do not recognise a charge</button>
+          <button type="button" onclick="chatReply('human','Talk to a human')">Talk to a human</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <section class="results" aria-label="Expected results">
+    <h2>Expected result in one quarter</h2>
+    <p class="sub">Each target is anchored to a baseline in the assignment brief, and ticket reduction only counts if chargebacks and response time improve at the same time.</p>
+    <div class="results-grid">
+      <div class="metric"><div class="from-to">0.46% <span class="arrow">→</span> &lt;0.30%</div><span>Chargeback rate, below Stripe's monitoring threshold and near the 0.28% of six months ago.</span></div>
+      <div class="metric"><div class="from-to">27% <span class="arrow">→</span> &lt;19%</div><span>Billing share of support tickets, tracked per customer as well as as a share.</span></div>
+      <div class="metric"><div class="from-to">58% <span class="arrow">→</span> 35–40%</div><span>Refund requests arriving within 72 hours of annual renewal, as warnings remove the surprise.</span></div>
+      <div class="metric"><div class="from-to">38h <span class="arrow">→</span> &lt;4h</div><span>Refund first response, through self-serve, the assistant and weekend on-call.</span></div>
+    </div>
+    <p class="guard">Guardrails: refund rate and trial-to-paid conversion monitored weekly. Public-review sentiment lags 4–8 weeks, so the program is judged on disputes, tickets and response time first.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span><b style="color:var(--ink)">PrimeLister billing prototypes</b> · Concepts by Yunus Emre Sakar for the Beta.Limited Senior Product Manager assignment.</span>
+    <span>Illustrative data only. Not affiliated with PrimeLister.</span>
+  </div>
+</footer>
+
+<script>
+var cycle = 'monthly';
+var CURRENT_MONTHLY = 114.99; /* Cross-Lister 49.99 + Poshmark 3 closets 65.00 */
+/* Monthly / annual-equivalent prices. Annual follows the brief:
+   Cross-Lister $33.33/mo billed yearly, Poshmark 3 closets $52/mo,
+   eBay and Depop from $12/mo. */
+var PRICES = {
+  cross: {monthly: 49.99, annualMonthly: 33.33, name: 'Cross-Lister'},
+  ebay:  {monthly: 15.00, annualMonthly: 12.00, name: 'eBay Automation'},
+  depop: {monthly: 15.00, annualMonthly: 12.00, name: 'Depop Automation'}
+};
+var POSH = {1:{monthly:25, annualMonthly:20}, 2:{monthly:45, annualMonthly:36},
+            3:{monthly:65, annualMonthly:52}, 5:{monthly:95, annualMonthly:76}};
+
+function money(n){ return '$' + n.toFixed(2); }
+function el(id){ return document.getElementById(id); }
+
+function setCycle(next){
+  cycle = next;
+  el('cycle-monthly').setAttribute('aria-pressed', next === 'monthly');
+  el('cycle-annual').setAttribute('aria-pressed', next === 'annual');
+  billing();
+}
+
+function modulePrice(key){
+  var p = key === 'posh' ? POSH[+el('closets').value] : PRICES[key];
+  return cycle === 'annual' ? p.annualMonthly * 12 : p.monthly;
+}
+
+function billing(){
+  var annual = cycle === 'annual';
+  var keys = ['cross','posh','ebay','depop'];
+  var total = 0, monthlyEquivalent = 0, lines = [];
+
+  keys.forEach(function(key){
+    var on = el('m-' + key).checked;
+    el('mod-' + key).classList.toggle('off', !on);
+    var price = modulePrice(key);
+    el('price-' + key).textContent = money(price);
+    el('per-' + key).textContent = annual ? 'per year' : 'per month';
+    if (on){
+      total += price;
+      monthlyEquivalent += annual ? price / 12 : price;
+      var name = key === 'posh'
+        ? 'Poshmark Automation (' + el('closets').value + ' closets)'
+        : PRICES[key].name;
+      lines.push('<div class="li"><span>' + name + '</span><span>' + money(price) + '</span></div>');
+    }
+  });
+
+  el('side-label').textContent = annual ? 'Your one annual payment' : 'Your one monthly payment';
+  el('next-charge').textContent = money(total);
+  el('next-date').innerHTML = lines.length
+    ? 'Next charge on <b>15 Jan 2027</b> to Visa ending 4242. We email you on 8 Jan and 12 Jan, with a direct link to change or cancel.'
+    : 'No modules selected. Nothing will be charged on 15 Jan 2027, and your listings and settings stay saved.';
+  el('line-items').innerHTML = lines.length ? lines.join('') :
+    '<div class="li"><span>No modules selected</span><span>$0.00</span></div>';
+
+  var diff = monthlyEquivalent - CURRENT_MONTHLY;
+  el('proration').textContent = !lines.length
+    ? 'Cancelling everything is allowed here, in the open. You will get written proof and access until 14 Jan 2027.'
+    : Math.abs(diff) < 0.005
+      ? 'This matches your current plan. No change, no surprise.'
+      : 'Change vs your current plan: ' + (diff > 0 ? '+' : '−') + money(Math.abs(diff)).slice(0) +
+        ' per month equivalent. The difference for the remaining 17 days of this cycle is prorated on the next single invoice, never as a separate surprise charge.';
+  hideToast('billing-toast');
+}
+
+function showToast(id, html){
+  var t = el(id); t.innerHTML = html; t.classList.add('show');
+}
+function hideToast(id){ el(id).classList.remove('show'); }
+
+function saveChanges(){
+  showToast('billing-toast',
+    '<b>Changes saved.</b> One confirmation email is on its way with the new total, ' +
+    el('next-charge').textContent + ', and the next charge date, 15 Jan 2027. Nothing else will be charged.');
+}
+function pausePlan(){
+  showToast('billing-toast',
+    '<b>Plan paused.</b> The next charge is stopped and your listings and settings are kept for up to 3 months. ' +
+    'We will email you 7 days before the pause ends, and restarting takes one click.');
+}
+
+/* Cancellation */
+var cancelState = 0;
+function renderCancel(){
+  var box = el('cancel-box');
+  if (cancelState === 0){
+    box.innerHTML =
+      '<div class="progress"><i class="done"></i><i></i></div>' +
+      '<p class="step-label">Step 1 of 2</p>' +
+      '<h3>Cancel Cross-Lister?</h3>' +
+      '<p class="body">Access continues until <b style="color:var(--ink)">14 Jan 2027</b>, the end of the period you already paid for. No further charges after that. Poshmark Automation stays active unless you cancel it too.</p>' +
+      '<div class="btn-row"><button class="btn danger-ghost" onclick="cancelState=1;renderCancel()">Yes, continue</button>' +
+      '<button class="btn light-ghost" onclick="keepPlan()">Keep my plan</button></div>' +
+      '<div class="toast info" id="cancel-toast" role="status"></div>';
+  } else if (cancelState === 1){
+    box.innerHTML =
+      '<div class="progress"><i class="done"></i><i class="done"></i></div>' +
+      '<p class="step-label">Step 2 of 2</p>' +
+      '<h3>Confirm cancellation</h3>' +
+      '<p class="body">This is the final step, and it works. You will see proof on this screen and receive it by email immediately.</p>' +
+      '<div class="btn-row"><button class="btn" onclick="cancelState=2;renderCancel()">Confirm cancellation</button>' +
+      '<button class="btn light-ghost" onclick="cancelState=0;renderCancel()">Back</button></div>';
+  } else {
+    box.innerHTML =
+      '<div class="progress"><i class="done"></i><i class="done"></i></div>' +
+      '<p class="step-label">Done</p>' +
+      '<h3>Cancelled, with proof</h3>' +
+      '<div class="proof"><b>No further charges.</b><br>Effective date: 14 Jan 2027.<br>' +
+      'Confirmation code: <code>CNL-2027-0142</code><br>Proof sent to reseller@example.com just now. ' +
+      'If a charge ever appears after this date, this code settles it without a support ticket.</div>' +
+      '<div class="btn-row" style="margin-top:16px"><button class="btn light-ghost" onclick="cancelState=0;renderCancel()">Restart demo</button></div>';
+  }
+}
+function keepPlan(){
+  showToast('cancel-toast', '<b>Nothing changed.</b> Your plan continues as it is, and cancelling later takes the same two steps.');
+}
+renderCancel();
+
+/* Refund calculator */
+function refund(){
+  var paid = parseFloat(el('paid').value), rate = parseFloat(el('monthly').value),
+      used = parseFloat(el('used').value), out = el('refund-out');
+  out.classList.add('show');
+  if (isNaN(paid) || isNaN(rate) || isNaN(used) || paid < 0 || rate < 0 || used < 0 || used > 12){
+    out.innerHTML = '<p style="margin:0">Please check the numbers: amounts cannot be negative and months used is between 0 and 12.</p>';
+    return;
+  }
+  var due = Math.min(paid, rate * used), back = Math.max(0, paid - due);
+  var usedPct = paid > 0 ? (due / paid) * 100 : 0;
+  out.innerHTML =
+    '<div class="amount">' + money(back) + ' back to your card</div>' +
+    '<div class="bar" aria-hidden="true"><i class="used" style="width:' + usedPct + '%"></i>' +
+    '<i class="back" style="width:' + (100 - usedPct) + '%"></i></div>' +
+    '<div class="bar-legend"><span>' + money(due) + ' for ' + used + ' month' + (used === 1 ? '' : 's') + ' used</span><span>' + money(back) + ' refunded</span></div>' +
+    '<p>Calculation: ' + money(paid) + ' paid, minus ' + used + ' month' + (used === 1 ? '' : 's') +
+    ' at the monthly rate (' + money(due) + '). No "feature usage" judgement, the rule is the same for everyone. ' +
+    'Refund lands in 5–10 business days and you can track it on this screen.</p>';
+}
+
+/* Renewal */
+function renewalChoice(keep){
+  if (keep){
+    showToast('renewal-toast',
+      '<b>Renewal kept.</b> $399.96 on 15 Jan 2027, and we will still remind you on 12 Jan. You can change your mind until the charge.');
+  } else {
+    showToast('renewal-toast',
+      '<b>No problem.</b> This takes you to the two-step cancellation in concept 2, with instant proof. Access continues until 14 Jan 2027.');
+    setTimeout(function(){ el('concept-cancel').scrollIntoView({behavior:'smooth'}); }, 900);
+  }
+}
+
+/* Weekend assistant */
+var chatAnswers = {
+  refund: 'I found your annual Cross-Lister payment from 15 Dec. Under the published goodwill rule you are eligible for a refund of the unused part, calculated in concept 3. I can start it now, no need to wait for Monday, and you will get a tracking link by email.',
+  charge: 'I see one combined charge of $114.99 on 15 Dec: Cross-Lister $49.99 plus Poshmark Automation $65.00 for 3 closets. I have emailed you the itemised receipt. If any part of it is wrong, I can open a case instantly.',
+  human: 'Of course. The weekend on-call billing specialist will reply within 4 hours. I have attached your account and charge details, so you do not need to repeat anything.'
+};
+function chatReply(kind, userText){
+  var chat = el('chat');
+  var u = document.createElement('div');
+  u.className = 'bubble user';
+  u.innerHTML = '<span class="who">You</span>';
+  u.appendChild(document.createTextNode(userText));
+  chat.appendChild(u);
+  var a = document.createElement('div');
+  a.className = 'bubble assistant';
+  a.innerHTML = '<span class="who">Assistant</span>';
+  a.appendChild(document.createTextNode(chatAnswers[kind]));
+  setTimeout(function(){ chat.appendChild(a); chat.scrollTop = chat.scrollHeight; }, 450);
+  chat.scrollTop = chat.scrollHeight;
+}
+
 billing();
-function cancelStep(){document.getElementById('cancelBox').innerHTML=`<p><b>Step 2 of 2:</b> Confirm cancellation?</p><p class="muted">Access continues until 14 Feb 2027. No further charges after that.</p><button onclick="cancelDone()">Confirm cancellation</button>`;}
-function cancelDone(){document.getElementById('cancelBox').innerHTML=`<p class="notice"><b>Cancelled. Proof sent to your email.</b><br>Effective date: 14 Feb 2027. Confirmation code: CNL-2027-0142.</p><button class="ghost" onclick="resetCancel()">Restart demo</button>`;}
-function resetCancel(){document.getElementById('cancelBox').innerHTML=`<p><b>Step 1 of 2:</b> Cancel Cross-Lister?</p><button onclick="cancelStep()">Yes, continue</button><button class="ghost" onclick="resetCancel()">Keep my plan</button>`;}
-function refund(){const paid=+document.getElementById('paid').value,m=+document.getElementById('monthly').value,u=+document.getElementById('used').value;
-const due=Math.min(paid,m*u),back=Math.max(0,paid-due),out=document.getElementById('refundOut');out.style.display='block';
-out.innerHTML=`<b>You would receive $${back.toFixed(2)}.</b><br>Calculation: $${paid.toFixed(2)} paid, minus ${u} month(s) at the monthly rate ($${due.toFixed(2)}). Refund to your card in 5-10 business days, with tracking in this screen.`;}
-function chatReply(kind){const c=document.getElementById('chat');const text={
-refund:"I found your annual renewal from 2 days ago. Under the published rule you are eligible for a full refund. I can start it now, no need to wait for Monday.",
-charge:"I see one combined charge of $114.99: Cross-Lister $49.99 plus Poshmark Automation $65.00. Here is the itemised receipt. If any part is wrong, I can open a case instantly.",
-human:"Of course. The weekend on-call billing specialist will reply within 4 hours. I have attached your account and charge details so you do not need to repeat anything."}[kind];
-c.innerHTML+=`<p><b>Assistant:</b> ${text}</p>`;}
-</script></body></html>
+</script>
+</body>
+</html>
