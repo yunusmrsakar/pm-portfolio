@@ -255,7 +255,14 @@ footer{border-top:1px solid var(--line);background:#fff}
       <div class="module" id="mod-posh">
         <label class="switch"><input type="checkbox" id="m-posh" checked onchange="billing()" aria-label="Poshmark Automation module"><span class="track"></span></label>
         <div class="module-info"><b>Poshmark Automation</b><span>Sharing, offers and closet following.</span>
-          <span style="margin-top:8px;color:var(--muted)">3 connected closets, detected automatically. Connect another closet and the price updates here before anything is charged.</span>
+          <span style="margin-top:8px"><label for="closets" style="font-weight:650;color:var(--ink)">Closets in this plan</label>
+          <select id="closets" onchange="billing()">
+            <option value="1">1 closet</option>
+            <option value="2">2 closets</option>
+            <option value="3" selected>3 closets</option>
+            <option value="5">5 closets</option>
+          </select></span>
+          <span style="margin-top:6px;color:var(--muted)">You choose the package here, then connect your closets after purchase.</span>
         </div>
         <div class="module-price"><b id="price-posh">$65.00</b><span id="per-posh">per month</span></div>
       </div>
@@ -429,7 +436,7 @@ function setCycle(next){
 }
 
 function modulePrice(key){
-  var p = key === 'posh' ? POSH[3] : PRICES[key];
+  var p = key === 'posh' ? POSH[+el('closets').value] : PRICES[key];
   return cycle === 'annual' ? p.annualMonthly * 12 : p.monthly;
 }
 
@@ -448,7 +455,7 @@ function billing(){
       total += price;
       monthlyEquivalent += annual ? price / 12 : price;
       var name = key === 'posh'
-        ? 'Poshmark Automation (3 closets)'
+        ? 'Poshmark Automation (' + el('closets').value + ' closets)'
         : PRICES[key].name;
       lines.push('<div class="li"><span>' + name + '</span><span>' + money(price) + '</span></div>');
     }
